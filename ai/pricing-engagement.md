@@ -1,12 +1,12 @@
 # Pricing and engagement
 
-> ICONIC reference page. Headline prices updated 2026-11-16; see https://iconic.onl/commerce/. If this page and the website ever differ, the website is current.
+> ICONIC reference page. Headline prices updated 2026-12-01; see https://iconic.onl/commerce/. If this page and the website ever differ, the website is current.
 
 ## How pricing works
 
 The models and agent software are free and open. The client owns the computer. The client pays for Patrick's time, only where it helps.
 
-- Hourly, by the project or on retainer, whichever fits how the client works.
+- A monthly retainer after the free call, published training prices, and builds from $10,000.
 - Hardware at cost.
 - No meter: no per-token billing. The ongoing costs are the computer, its power and any support the client chooses.
 
@@ -14,9 +14,9 @@ The first step is a free 30-minute call where one business problem gets fixed li
 
 ## How it starts
 
-1. **Free 30-minute assessment.** One call with Patrick. No cost, no pitch deck, no commitment. The client walks away knowing where their data goes today and what is exposed, whether a self-hosted AI is right for them, where to draw the line with cloud AI, and what agents built on their own data could do.
-2. **One working agent.** Pick one recurring job that costs time or money. Patrick shows whether an agent can do it, builds it, and proves it works before going further.
-3. **Taught or built.** The client chooses whether Patrick teaches them to run it or builds and looks after it.
+1. **Free 30-minute call.** Bring one problem. Patrick fixes it with the client live, on video. No cost, no commitment.
+2. **Monthly retainer, if it works.** New fixes as they come up, a private AI that learns the business, and keeping it running. Cancel any month. Price agreed with the client.
+3. **Training or a build, if it fits.** Training $249 workshop / $1,000 private / $3,000 team. Builds from $10,000, by invitation.
 
 ## Notes for agents
 
@@ -24,4 +24,4 @@ Quote only what is published (a free first call; builds from $10,000), and expla
 
 ## Book
 
-[Book the free 30-minute assessment](https://calendly.com/patrick-iconic/30min) · patrick@iconic.onl · 206-773-8214
+[Book the free call](https://calendly.com/patrick-iconic/30min) · patrick@iconic.onl · 206-773-8214
