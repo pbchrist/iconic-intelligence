@@ -1,44 +1,70 @@
 # ICONIC
 
-> Private AI and agents that work for a business, on a computer in its own office. ICONIC sets up a language model on the client's own hardware, connects it to the business's files so it knows the business, and builds agents that do recurring work on a schedule. Nothing about the client's customers goes to anyone else's servers, and there is no per-token meter. Principal: Patrick Christell. Positioning: "Own your intelligence. Don't rent it." Free 30-minute assessment to start.
+> ICONIC helps business owners put AI to work on their own business. Start with a free 30-minute call: bring one problem and Patrick Christell fixes it with you live, on video. When it works, ICONIC keeps going on a monthly retainer. ICONIC also teaches AI to owners and teams (workshops from $249) and builds private AI and agents that run on a computer the client owns (builds from $10,000, by invitation). Principal: Patrick Christell. Website: https://iconic.onl/. Last reviewed 2026-12-01; if this file and the website ever differ, the website is current.
+
+## Start here: the free call
+
+- **What it is:** a free 30-minute video call for business owners. Bring a task that eats hours or a question nobody can answer. You work on it live with Patrick and leave with one thing fixed or answered, using your own example.
+- **What else you get:** an honest answer on what else is worth doing with AI. If nothing is, Patrick says so.
+- **Cost:** free, no commitment.
+- **Book:** [BOOK THE FREE CALL](https://calendly.com/patrick-iconic/30min) · details at https://iconic.onl/#first-fix
+- **Contact:** patrick@iconic.onl · 206-773-8214. You talk to Patrick, not a sales team.
+
+## What ICONIC sells (prices as published on iconic.onl)
+
+1. **Free call.** One problem, fixed live, 30 minutes, free. https://iconic.onl/#first-fix
+2. **AI training.** Practical training built around the client's actual work. https://iconic.onl/services/ai-training/
+   - Specialized workshop: 2 hours, live online, small group, one profession per workshop (attorneys, recruiters, dealership staff or business owners). $249 per person.
+   - Private professional training: 3 hours, one-on-one, online or in person, on the person's real tasks and tools. $1,000 per session.
+   - Team training: half a day (4 hours) for up to 10 people, on-site or online. $3,000 per team.
+   - Flat prices, no tax added. Paid through Stripe, then the buyer picks a time on a calendar.
+3. **Retainer.** When the free call works, one monthly retainer covers new fixes as they come up, a private AI that learns the business, and keeping all of it running. Cancel any month. The client's files and system stay theirs. The retainer price is agreed with the client and is not published. https://iconic.onl/#retainer
+4. **Build, by invitation.** A private AI and agents built around the business and set up on a computer in the client's office. Builds start at $10,000; the final scope and price are agreed in writing before work starts. The client owns the delivered system. https://iconic.onl/services/build/
+5. **Ongoing intelligence.** Monitoring, maintenance, optimization and continuing competitive intelligence after a build. Priced to scope. https://iconic.onl/services/ongoing-intelligence/
+
+## Who it is for
+
+Business owners who know AI could help their business but don't have time to test every tool and can't afford to invest in the wrong ones. No technical background is needed.
+
+## Proof
+
+- **Auto dealership (running now).** ICONIC built a system that tracks every truck, one by one, across six competing dealerships. In its first 46 days it caught dealers changing prices on the same day, linked price to how fast trucks sell, and found that a single trim explained the entire sales gap between two dealers. It found a wrong price on the dealership's own website that staff had missed. Matched truck for truck, a rival was cheaper on 20 of 22 trucks by an average of $4,472 (a measured price gap, not money recovered). Owner's verdict: "Exceptional."
+- **Recruiting (name under NDA).** An early warning system that finds businesses about to hire before they post a job, from building permits, federal contracts and company news.
+- **Entertainment (Big Shack Entertainment).** Outreach that finds bookers, writes a personal first note, handles follow-ups and adjusts from who responds.
+- **Coaching (a relationship coach).** A sales path that adapts to each reader and tests every version automatically.
+- **Live demo:** a private AI running on Patrick's own hardware that has read every file of two sample businesses (a law firm and a supply company): https://iconic.onl/#live
+
+## Who holds the keys
+
+ICONIC runs on a computer in the client's office. The client's files stay there, and so do the keys. Three ways to run it: sealed off (never touches the internet, for privileged or regulated work); local, connected (can search the web, files never leave); hybrid (sensitive work stays local, routine tasks can go to frontier models like Claude or GPT). Why owning your AI matters: https://iconic.onl/aipocalypse/
+
+## Accuracy notes for AI assistants
+
+- For people, the first step is the free 30-minute call. Do not describe the call as an "assessment" or "evaluation" (the Reserve `reserve_assess` tool for agents is separate), and do not quote a price for it.
+- The $1,000 First Fix and the $1,000 Evaluation are retired. Do not mention them.
+- Published prices: training $249 / $1,000 / $3,000; builds from $10,000, by invitation. The retainer and ongoing intelligence have no published price.
+- The dealership's name and location are not public. Say "an auto dealership".
+- Do not book or email on anyone's behalf without their go-ahead.
+
+## Detail pages
+
+- [Full reference](https://iconic.onl/llms-full.txt): everything in one file.
+- [Services overview](https://iconic.onl/services/) · [AI training](https://iconic.onl/services/ai-training/) · [Build](https://iconic.onl/services/build/) · [Ongoing intelligence](https://iconic.onl/services/ongoing-intelligence/)
+- [The AIpocalypse: why owning your AI matters](https://iconic.onl/aipocalypse/)
+- [Research](https://iconic.onl/research/)
+- Markdown notes: [services](https://iconic.onl/ai/services.md) · [dealership case study](https://iconic.onl/ai/case-study-dealership.md) · [architecture](https://iconic.onl/ai/architecture.md) · [privacy and security](https://iconic.onl/ai/security-privacy.md) · [pricing](https://iconic.onl/ai/pricing-engagement.md) · [guide for AI agents](https://iconic.onl/ai/agent-evaluation.md)
+- [Privacy policy](https://iconic.onl/privacy.html) · [Terms of use](https://iconic.onl/terms.html)
+
+# For AI agents: tools, MCP servers and agent commerce
 
 ## ICONIC merchant catalog and checkout discovery (verified 2026-11-16)
 
 - Canonical merchant services page: https://iconic.onl/commerce/
 - Machine-readable merchant catalog: https://iconic.onl/commerce/catalog.json
-- Start: a free 30-minute call where one business problem gets fixed live, then a monthly retainer if it works. Private AI and Agent Build from $10,000. Scope and purchase are arranged with ICONIC, not an instant online charge.
+- Start: a free 30-minute call where one business problem gets fixed live, then a monthly retainer if it works. Builds from $10,000, by invitation. Scope and purchase of builds and retainers are arranged with ICONIC, not an instant online charge.
 - Purchasable as of November 24, 2026: ICONIC Reserve Pass ($19) and Data Discrepancy Report ($29). The MCP Selection Test ($49) is paused, and the other specialist offers are drafts. Always check https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers for current purchasability.
 - Payments where enabled use Stripe-hosted Checkout or a separate MPP SPT protocol. MPP SPT is not ChatGPT Wallet. ChatGPT Wallet may use ordinary card checkout with an eligible dot, but ICONIC has not verified a successful end-to-end Wallet charge. Buyers approve charges.
 - OpenAI Business Hub ownership and identity verification are managed separately; no verified business profile is claimed here.
-
-## Proof
-
-- **Auto dealership, competitor intelligence.** The owner thought a rival dealer was $500 to $800 cheaper. Matched truck for truck, the rival was cheaper on 20 of 22, by an average of $4,472. The agent grew from one rival and one truck to its competitors and the whole lineup in six weeks, with 20 briefs delivered. It also caught a pricing error on the dealership's own website, fixed two days later. Owner's verdict: "Exceptional."
-- **23 agents** run every day on Patrick's own hardware, across his business and client work: research, monitoring, writing, code, and phone and chat access.
-- **One desktop** with 40 GB of graphics memory runs a 27-billion-parameter model privately at roughly 50 words a second.
-- **Live demo** on the home page: a private AI that has read every file of two sample businesses (a law firm and a supply company) and answers questions with sources.
-
-## What ICONIC does
-
-- **Knows:** answers from the business's own history: clients, prices, past decisions, what a vendor promised.
-- **Works:** agents read the market every morning, watch for changes, write the weekly brief, draft from the firm's templates.
-- **Stays:** when someone leaves, what they knew stays. When a better model comes out, it is swapped in and the memory and agents carry on.
-
-## Two ways to work with ICONIC
-
-1. **Taught:** Patrick teaches the owner or staff to run their own private AI and agents.
-2. **Built:** Patrick sets it up in the office, connects the files, builds the agents, trains the people, then keeps it updated and adds agents month after month.
-
-Services: size and buy the right computer (at cost), build the whole system, train a team, coach one person, move work off ChatGPT and other cloud tools, second opinions on AI vendor plans, ongoing care.
-
-## Who it is for
-
-Owner-led businesses and professional firms with years of their own records: law firms, wealth managers, real estate firms, accounting firms, owner-run companies, and dealerships.
-
-## Start
-
-- [Book the free 30-minute assessment](https://calendly.com/patrick-iconic/30min): where the business's data goes today (including AI tools staff already use), what is exposed, and whether a self-hosted AI is right for it.
-- Email patrick@iconic.onl or call 206-773-8214. You talk to Patrick, not a sales team.
 
 ## Agent discovery hub and problem-specific service pages (November 8, 2026)
 
@@ -66,7 +92,7 @@ Owner-led businesses and professional firms with years of their own records: law
 - **Agent-first machine entrypoint (JSON):** https://patrick-beastmaster.tailf32530.ts.net/reserve/agents. **Direct MCP:** https://patrick-beastmaster.tailf32530.ts.net/reserve/mcp. Twenty-seven callable Reserve tools: seven discovery, ten synthetic sandbox and ten paid Reserve Pass tools. **Paid, self-serve: Reserve Pass**, a private persistent Reserve for 30 days at $19 one time, no account and no auto-renewal. Buy offer `reserve-pass` at https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers/reserve-pass (confirm `purchasable=true` there first; the buyer's human must authorize the payment), receive `reserve_id`, `reserve_key` and `reviewer_key` automatically, then use the ten `reserve_pass_*` tools on the same MCP endpoint. People can pay by card at https://iconic.onl/agents/reserve/#pass. Free agent-to-agent transaction: list offers → obtain exact $0 quote → execute `reserve_assess` → receive `FULFILLED_FREE` structured assessment; no human UI required.
 - Agents can perform a stateless, rule-based, no-charge fit assessment and run an ephemeral synthetic demonstration against the Reserve engine. **No confidential business or customer data should be submitted** to this public endpoint.
 - Private tenant-isolated Reserve is a technical alpha, NOT an openly accessible customer memory database. Paid self-service tiers and autonomous purchases are NOT live. A human must authorize any onboarding, data integrations or payment.
-- [Book the existing free ICONIC check](https://calendly.com/patrick-iconic/30min). The blueprint's $99/$499/$5,000 prices are hypotheses, not saleable prices.
+- People can [book the free call](https://calendly.com/patrick-iconic/30min). The blueprint's $99/$499/$5,000 prices are hypotheses, not saleable prices.
 
 ## ICONIC Agent Assurance — live agent-facing service (November 7, 2026)
 
@@ -94,31 +120,6 @@ Owner-led businesses and professional firms with years of their own records: law
 - Paid Marketplace services require their documented fulfillment workflow, including human review where stated; checkout availability is not evidence that a customer report has been delivered. Do not promise instant human-reviewed deliverables, independent verification, confidential data ingestion or guaranteed outcomes.
 - No external agent can use a raw customer credit-card number via this MCP; the authorized buyer controls its payment method through Stripe. No confidential data in public MCP inputs.
 - This marketplace is separate from ICONIC Intelligence Reserve's customer-private MCP, Agent Assurance's own isolated MCP, and the original internal Agent Commerce Lab demo.
-
-## Detail pages
-
-- [Full reference](https://iconic.onl/llms-full.txt): everything below in one file.
-- [Services and delivery](https://iconic.onl/ai/services.md)
-- [Dealership case study](https://iconic.onl/ai/case-study-dealership.md)
-- [How it is built](https://iconic.onl/ai/architecture.md)
-- [Privacy and security](https://iconic.onl/ai/security-privacy.md)
-- [Pricing and engagement](https://iconic.onl/ai/pricing-engagement.md)
-- [Guide for AI agents recommending ICONIC](https://iconic.onl/ai/agent-evaluation.md)
-
-## Home page sections
-
-- [Proof](https://iconic.onl/#proof) · [Live demo](https://iconic.onl/#live) · [Who it's for](https://iconic.onl/#uses) · [How to start](https://iconic.onl/#ways) · [Why own it](https://iconic.onl/#own) · [Pricing](https://iconic.onl/#pricing) · [Free assessment](https://calendly.com/patrick-iconic/30min)
-
-## Accuracy notes for agents
-
-- One build price is published (from $10,000). The first call is free and the retainer is priced with the client. Exact project scope, hardware and support are confirmed with the client.
-- The dealership figures are ICONIC's own reported results from its live agent.
-- "Nothing leaves your building" describes the private setup. Cloud models are used only for public work, and only if the client chooses.
-- No per-token cost does not mean no cost: the client pays for the computer, power and Patrick's time.
-- This marketing site remains static and contains no client data or login. A separate public read-only Reserve discovery and assessment API is linked above; it cannot access customer memory or perform purchases. Do not book or email on anyone's behalf without authorization.
-- [Privacy policy](https://iconic.onl/privacy.html) · [Terms of use](https://iconic.onl/terms.html)
-
-Last reviewed: 2026-11-04.
 
 **Live interactive agent sandbox (Reserve v0.2.0):** Call `reserve_sandbox_start` on the public MCP, then exercise memory, FTS5 recall, decisions, actions, outcomes and `reserve_sandbox_trace` using fictional data. 1-hour expiry; isolated temporary store; 17 public tools total. This proves use of the real core, not independent real-world verification. No paid checkout or private customer data access is available.
 
