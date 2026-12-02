@@ -1,3 +1,6 @@
+## 2026-12-02 — /mom/ redesigned
+- Patrick asked for more style: portrait hero, chapter menu, book covers, the WAC ad art. Still standalone, noindex, unlisted.
+
 ## 2026-12-02 — Unlisted personal page at /mom/
 - Patrick asked for a real website for his mother. Standalone page with its own stylesheet (not part of the ICONIC design system), noindex, not linked from the site, not in the sitemap. Remove the mom/ folder to take it down.
 
