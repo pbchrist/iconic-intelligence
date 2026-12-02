@@ -152,3 +152,7 @@ p{margin:0 0 1rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .ch.dark#market{margin-top:2.4rem}
 h3.flush{margin-top:0}
+.headline-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:1.6rem 0;padding:1.4rem 1.3rem;border:3px solid var(--brass-light);border-radius:18px}
+.headline-stat b{font-family:var(--display);font-size:4.2rem;line-height:1;color:var(--brass-light);font-variant-numeric:lining-nums}
+.headline-stat span{font-size:1.3rem;font-weight:700;color:var(--on-deep)}
+.stats li{grid-template-columns:6rem 1fr}
