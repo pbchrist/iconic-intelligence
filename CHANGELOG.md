@@ -1,3 +1,6 @@
+## 2026-12-02 — Unlisted personal page at /mom/
+- Patrick asked for a real website for his mother. Standalone page with its own stylesheet (not part of the ICONIC design system), noindex, not linked from the site, not in the sitemap. Remove the mom/ folder to take it down.
+
 ## 2026-11-24 — Homepage proof: Patrick's final wording for four clients
 - Dealership (not named): market intelligence that compounds every day, 46-day research findings, owner asks it questions from his phone.
 - Recruiting (name under NDA), Big Shack Entertainment (named), a relationship coach (unnamed): wording approved by Patrick in chat.
