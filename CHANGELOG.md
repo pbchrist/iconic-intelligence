@@ -1,3 +1,6 @@
+## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
+- Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
+
 ## 2026-12-02 — /mom/ redesigned
 - Patrick asked for more style: portrait hero, chapter menu, book covers, the WAC ad art. Still standalone, noindex, unlisted.
 
