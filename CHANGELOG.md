@@ -1,3 +1,7 @@
+## 2026-12-03 — Count every booking and paid training
+- The research pages (including the dealership white paper the homepage sends people to) and /commerce/ had no analytics, and their booking links opened Calendly in a new tab, so bookings from them were never counted. They now carry GA and open the same Calendly popup as the rest of the site, which reports `calendly_booking`.
+- /training-booked/ (where Stripe sends people after paying for training) had no analytics, so paid training never showed up. It now records `training_paid` with the format, once per visit, plus the booking made on that page.
+
 ## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
 - Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
 

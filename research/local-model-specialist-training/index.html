@@ -76,6 +76,23 @@
 @media(max-width:700px){.sl-metrics{grid-template-columns:1fr}.sl-metric{padding:16px}.sl-pair{grid-template-columns:53px minmax(0,1fr) 60px;gap:8px}.sl-chart{padding:17px 13px}.sl-code-link a{width:100%}}
 @media print{.sl-metric,.sl-chart,.sl-outline{background:white;border-color:#bbb}.sl-metric b,.sl-chart figcaption,.sl-outline strong,.sl-faq summary{color:#111}.sl-row>strong,.sl-val{color:#222}.sl-pair{color:#333}.sl-note,.sl-metric span,.sl-faq p{color:#333!important}.sl-track{background:#ddd}}
 </style>
+<!-- GA4: page analytics only. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0G5007D0F7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0G5007D0F7');
+  // Measure confirmed Calendly bookings, without visitor-entered content.
+  window.addEventListener('message', function(event) {
+    if (event.origin === 'https://calendly.com' &&
+        event.data && event.data.event === 'calendly.event_scheduled') {
+      gtag('event', 'calendly_booking', { page: location.pathname });
+    }
+  });
+</script>
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
 </head>
 <body class="rs-page">
 <canvas id="field" aria-hidden="true"></canvas>
@@ -295,5 +312,17 @@ send exceptions to the stronger model</code></pre></div>
 <div class="section-shell rs-foot"><footer><span>© 2026 ICONIC. · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="/research/">Research</a> · <a href="https://www.linkedin.com/in/becomeiconic/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span><span>PRIVATE AI FOR YOUR BUSINESS</span><a href="#top">BACK TO TOP ↑</a></footer></div>
 <script src="/app.js?v=20261102a" defer></script>
 <script src="/research/research.js" defer></script>
+<script>
+// Keep booking on ICONIC so the booking is counted; the href remains a working fallback if the widget is blocked.
+document.addEventListener('click', function (event) {
+  var link = event.target.closest('a[href^="https://calendly.com/patrick-iconic/30min"]');
+  if (!link) return;
+  if (typeof gtag === 'function') gtag('event', 'offer_cta', { offer: 'free-call', page: location.pathname });
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!window.Calendly || typeof window.Calendly.initPopupWidget !== 'function') return;
+  event.preventDefault();
+  window.Calendly.initPopupWidget({ url: 'https://calendly.com/patrick-iconic/30min?background_color=ffffff&text_color=070912&primary_color=8d98ff' });
+});
+</script>
 </body>
 </html>
