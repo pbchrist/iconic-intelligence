@@ -142,7 +142,7 @@ img { max-width: 100%; }
   padding-bottom: 90px;
 }
 .section-heading { margin-top: 18px; }
-.section-heading h2, .agentic-copy h2, .contact-copy h2 { font-size: clamp(42px, 12vw, 54px); line-height: .97; }
+.section-heading h2, .agentic-copy h2, .contact-copy h2, .hero h1.h1-section { font-size: clamp(42px, 12vw, 54px); line-height: .97; }
 .split-heading, .dashboard-heading, .lab-heading, .agentic-layout, .contact-inner { grid-template-columns: 1fr; gap: 24px; }
 .split-heading p, .dashboard-heading p, .lab-heading p { margin: 0; font-size: 17px; }
 .capability-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
@@ -286,7 +286,7 @@ footer { flex-direction: column; margin-top: 65px; gap: 10px; }
   .map-signals { display: grid; grid-template-columns: repeat(2, 1fr); }
   .map-signals div:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.07); }
   .capability-section, .dashboard-section, .models-section, .agentic-section, .lab-section, .offer-section, .contact-section { padding-top: 120px; padding-bottom: 120px; }
-  .section-heading h2, .agentic-copy h2, .contact-copy h2 { font-size: clamp(54px, 7.5vw, 78px); }
+  .section-heading h2, .agentic-copy h2, .contact-copy h2, .hero h1.h1-section { font-size: clamp(54px, 7.5vw, 78px); }
   .capability-grid { grid-template-columns: repeat(3, 1fr); }
   .capability-card { min-height: 360px; }
   .dashboard-shell { margin-top: 58px; }
@@ -788,7 +788,8 @@ h1, h2, h3 { overflow-wrap: break-word; text-wrap: balance; }
 main > section { overflow-x: clip; }
 @media (max-width: 899px) {
   .hero h1 { font-size: min(clamp(3rem, 15vw, 4rem), calc((100vw - 32px) / 4.9 / var(--tz, 1))); max-width: 12ch; }
-  .section-heading h2, .use-case-copy h2, .contact-copy h2, .proof-copy h2 { font-size: min(clamp(2rem, 9.5vw, 2.9rem), calc((100vw - 32px) / 4.6 / var(--tz, 1))); }
+  .section-heading h2, .use-case-copy h2, .contact-copy h2, .proof-copy h2, .hero h1.h1-section { font-size: min(clamp(2rem, 9.5vw, 2.9rem), calc((100vw - 32px) / 4.6 / var(--tz, 1))); }
+  .hero h1.h1-section { max-width: none; }
   #own .section-heading h2 { font-size: min(clamp(2rem, 9.5vw, 2.9rem), calc((100vw - 32px) / 6.9 / var(--tz, 1))); }
   .compound-intro h2 { font-size: min(clamp(2.1rem, 10vw, 2.9rem), calc((100vw - 32px) / 7.5 / var(--tz, 1))); letter-spacing: -.04em; }
   .check-copy h2 { font-size: min(clamp(2rem, 9.5vw, 2.75rem), calc((100vw - 84px) / 4.1 / var(--tz, 1))); }
