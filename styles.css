@@ -343,7 +343,7 @@ button { color: inherit; }
 }
 
 .section-heading { margin-top: 22px; }
-.section-heading h2, .agentic-copy h2, .contact-copy h2 { font-size: clamp(50px, 6vw, 98px); }
+.section-heading h2, .agentic-copy h2, .contact-copy h2, .hero h1.h1-section { font-size: clamp(50px, 6vw, 98px); }
 .split-heading {
   display: grid;
   grid-template-columns: 1.25fr .75fr;
@@ -798,7 +798,7 @@ footer a:hover { color:var(--pearl); }
   .r3 { width:230px; height:230px; }
   .r2 { width:190px; }
   .capability-section, .dashboard-section, .models-section, .agentic-section, .lab-section, .offer-section, .contact-section { padding-top:105px; padding-bottom:105px; }
-  .section-heading h2, .agentic-copy h2, .contact-copy h2 { font-size:48px; }
+  .section-heading h2, .agentic-copy h2, .contact-copy h2, .hero h1.h1-section { font-size:48px; }
   .capability-card h3 { font-size:64px; }
   .dashboard-shell { border-radius:20px; }
   .dash-topbar strong { font-size:8px; }
