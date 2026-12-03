@@ -1,3 +1,6 @@
+## 2026-12-03 — Search indexing sitemap cleanup
+- Limit the search sitemap to canonical public HTML pages; add the MCP Selection Test. Keep AI discovery files accessible through robots.txt, llms.txt, and existing links. Preserve intentional noindex directives.
+
 ## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
 - Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
 
