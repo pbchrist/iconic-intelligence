@@ -247,3 +247,34 @@ body.home-v2 .live-callback b { color: var(--accent); font-size: 23px; }
     @media(max-width:899px){.ff-body{grid-template-columns:1fr}.ff-price-side{border-left:0;border-top:1px solid rgba(181,191,255,.18);padding:27px 0 0}.ff-price-side .ff-price{font-size:clamp(54px,8.4vw,72px)}.ff-principle-inner{grid-template-columns:1fr;gap:20px}}
     @media(max-width:600px){.hero-problem{font-size:clamp(26px,7.1vw,36px)}.hero.hero-knight-layout .hero-buyer{font-size:15px}.ff-topline{flex-wrap:wrap;gap:5px}.ff-body{padding:26px 21px}.ff-copy h2{font-size:clamp(37px,10.6vw,54px)}.ff-price-side .button{width:100%}#first-fix{padding-top:20px}}
     @media(prefers-reduced-motion:reduce){.ff-panel,.ff-panel *{transition:none!important}}
+
+/* ===== Navy and brass look (2026-12-04, Patrick: "buying colors, not browsing colors").
+   Scoped to body.look-brass so only /preview/ uses it until Patrick approves it for the site. ===== */
+body.look-brass {
+  --ink: #081020;
+  --ink-2: #0c1528;
+  --ink-3: #121d36;
+  --card: #1a2747;
+  --card-2: #2a3a63;
+  --accent: #d9bd7a;
+  --accent-2: #e8d5a6;
+  --line: rgba(217, 189, 122, .16);
+  --line-strong: rgba(217, 189, 122, .38);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(42, 58, 99, .45), transparent 34rem),
+    radial-gradient(circle at 90% 30%, rgba(217, 189, 122, .07), transparent 30rem),
+    var(--ink);
+}
+body.look-brass ::selection { background: var(--accent); color: var(--ink); }
+body.look-brass .button-primary,
+body.look-brass .header-cta,
+body.look-brass .sticky-cta { color: var(--ink); background: linear-gradient(135deg, var(--accent-2), var(--accent)); border-color: transparent; box-shadow: 0 14px 36px rgba(217, 189, 122, .22); }
+body.look-brass .button-primary:hover { box-shadow: 0 18px 50px rgba(217, 189, 122, .36); }
+body.look-brass .button-ghost { border-color: var(--line-strong); color: var(--pearl); }
+body.look-brass .button-ghost:hover { border-color: var(--accent); background: rgba(217, 189, 122, .08); }
+body.look-brass :is(h1, h2, h3) em,
+body.look-brass .hero-problem strong { color: var(--accent); }
+body.look-brass :is(.eyebrow, .case-label, .ff-caption, .ff-topline, .of-card small, .of-step > span, .section-kicker, .card-identity) { color: var(--accent); }
+body.look-brass :is(.of-card, .of-step, .case, .ff-panel, .site-header) { border-color: var(--line); background-color: rgba(18, 29, 54, .55); }
+body.look-brass :is(.of-note a, .ff-below a, .sv-list li a, .hero a:not(.button)) { color: var(--accent-2); text-decoration-color: rgba(217, 189, 122, .45); }
+body.look-brass .noise { opacity: .35; }

@@ -318,5 +318,6 @@ code_rules:
 
 open_questions:
   # Shown on the page as undecided. Not rules yet.
+  - "Navy and brass look (2026-12-04): Patrick called the lavender accent boring browsing colors. /preview/ uses body.look-brass (offers.css): ink #081020, accent #d9bd7a, soft accent #e8d5a6, brass primary buttons. Not on the live site until he approves."
   - "Patrick called the pulsing dot badge, caps eyebrows and serif-with-italic-word headlines part of the \"Claude look\" (2026-11-22). They are documented here as they are today. Nothing is removed until he decides."
   - "STYLE_GUIDE.md once asked for 0 to 4px button corners. The site uses 12px. This guide shows 12px because that is what is live."
