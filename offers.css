@@ -47,7 +47,7 @@
 .of-step h3 { margin: 30px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 400; letter-spacing: -.03em; line-height: 1; }
 .of-step p { margin: 12px 0 0; color: #a7adc1; font-size: 14px; line-height: 1.6; }
 .of-note { max-width: 820px; margin: 22px 0 0; color: #8d94a9; font-size: 13px; line-height: 1.6; }
-.of-note a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(192,198,255,.4); }
+.of-note a, .of-step p a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(192,198,255,.4); }
 
 /* Proof: every piece of evidence says what kind of evidence it is. */
 .ev-tag { display: inline-block; padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 999px; color: #c9ccda; font-family: Inter, ui-sans-serif, Arial, sans-serif; font-size: 9px; font-style: normal; font-weight: 800; letter-spacing: .14em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
@@ -294,4 +294,4 @@ html body.look-green .ff-price-side :is(p, .ff-note) { color: var(--muted) !impo
 html body.look-green :is(.case-verdict) { background: rgba(217, 189, 122, .08) !important; border-color: var(--line) !important; }
 html body.look-green .ff-panel::before { background: var(--accent) !important; }
 html body.look-green :is(.of-price i, footer, footer span, footer a, .cta-note) { color: var(--muted) !important; }
-html body.look-green :is(footer a:hover, .cta-note a) { color: var(--accent-2) !important; }
+html body.look-green :is(footer a:hover, .cta-note a, .of-step p a) { color: var(--accent-2) !important; }
