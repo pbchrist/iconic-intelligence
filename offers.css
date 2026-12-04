@@ -247,3 +247,47 @@ body.home-v2 .live-callback b { color: var(--accent); font-size: 23px; }
     @media(max-width:899px){.ff-body{grid-template-columns:1fr}.ff-price-side{border-left:0;border-top:1px solid rgba(181,191,255,.18);padding:27px 0 0}.ff-price-side .ff-price{font-size:clamp(54px,8.4vw,72px)}.ff-principle-inner{grid-template-columns:1fr;gap:20px}}
     @media(max-width:600px){.hero-problem{font-size:clamp(26px,7.1vw,36px)}.hero.hero-knight-layout .hero-buyer{font-size:15px}.ff-topline{flex-wrap:wrap;gap:5px}.ff-body{padding:26px 21px}.ff-copy h2{font-size:clamp(37px,10.6vw,54px)}.ff-price-side .button{width:100%}#first-fix{padding-top:20px}}
     @media(prefers-reduced-motion:reduce){.ff-panel,.ff-panel *{transition:none!important}}
+
+/* ===== Green and gold look (2026-12-04, Patrick: "buying colors, not browsing colors", then "green and gold").
+   Scoped to body.look-green so only /preview/ uses it until Patrick approves it for the site. ===== */
+body.look-green {
+  --ink: #0e2a21;
+  --ink-2: #123327;
+  --ink-3: #174033;
+  --card: #174033;
+  --card-2: #1f5040;
+  --accent: #d9bd7a;
+  --accent-2: #e8d5a6;
+  --pearl: #f3ecd9;
+  --muted: #bfc6b8;
+  --lede-color: #bfc6b8;
+  --body-color: #bfc6b8;
+  --line: rgba(243, 236, 217, .14);
+  --line-strong: rgba(243, 236, 217, .4);
+  color: var(--pearl);
+  background: radial-gradient(circle at 20% 0%, #174033, transparent 40rem), var(--ink);
+}
+body.look-green :is(#field, .noise, .cursor-glow) { display: none; }
+body.look-green ::selection { background: var(--accent); color: var(--ink); }
+body.look-green .site-header { background: rgba(14, 42, 33, .92); border-color: var(--line); }
+body.look-green .nav a { color: var(--pearl); }
+body.look-green :is(h1, h2, h3, .hero-problem) { color: var(--pearl); }
+body.look-green :is(h1, h2, h3) em,
+body.look-green .hero-problem strong { color: var(--accent); }
+body.look-green :is(.hero-buyer, .section-heading p, .of-step p, .of-card p, .case p, .sv-list li, .ff-copy p, .ff-price-side p, .ff-below, .of-note, .principal-line, .compound-note) { color: var(--muted); }
+body.look-green :is(.hero-buyer strong, .ff-copy strong) { color: var(--pearl); }
+body.look-green :is(.eyebrow, .case-label, .of-card small, .of-step > span, .ff-topline, .ff-caption, .section-kicker, .card-identity) { color: var(--accent); }
+body.look-green :is(.button-primary, .header-cta, .sticky-cta) { color: var(--ink); background: linear-gradient(135deg, var(--accent-2), var(--accent)); border-color: transparent; box-shadow: 0 14px 36px rgba(0, 0, 0, .25); }
+body.look-green .button-primary:hover { box-shadow: 0 18px 50px rgba(217, 189, 122, .3); }
+body.look-green .button-ghost { color: var(--pearl); border-color: var(--line-strong); background: transparent; }
+body.look-green .button-ghost:hover { border-color: var(--accent); background: rgba(217, 189, 122, .08); }
+body.look-green :is(.of-note a, .ff-below a, .sv-list li a, .hero a:not(.button)) { color: var(--accent-2); text-decoration-color: rgba(217, 189, 122, .45); }
+body.look-green :is(.of-card, .of-step, .case, .ff-panel) { background: rgba(243, 236, 217, .04); border-color: var(--line); }
+/* The base sheets set these with high-specificity selectors; the green look must win on /preview/. */
+html body.look-green .site-header { background: rgba(14, 42, 33, .92) !important; border-color: var(--line) !important; }
+html body.look-green main :is(.hero .hero-buyer, .section-heading p, .compound-note, .principal-line, .of-step p, .of-card p) { color: var(--muted) !important; }
+html body.look-green main :is(.hero .hero-buyer strong, .ff-price) { color: var(--pearl) !important; }
+html body.look-green .ff-index { color: var(--accent-2) !important; }
+html body.look-green .ff-price-side { border-color: var(--line) !important; }
+html body.look-green .ff-price-side .ff-caption { color: var(--accent) !important; }
+html body.look-green .ff-price-side :is(p, .ff-note) { color: var(--muted) !important; }
