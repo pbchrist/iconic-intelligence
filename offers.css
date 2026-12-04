@@ -291,3 +291,7 @@ html body.look-green .ff-index { color: var(--accent-2) !important; }
 html body.look-green .ff-price-side { border-color: var(--line) !important; }
 html body.look-green .ff-price-side .ff-caption { color: var(--accent) !important; }
 html body.look-green .ff-price-side :is(p, .ff-note) { color: var(--muted) !important; }
+html body.look-green :is(.case-verdict) { background: rgba(217, 189, 122, .08) !important; border-color: var(--line) !important; }
+html body.look-green .ff-panel::before { background: var(--accent) !important; }
+html body.look-green :is(.of-price i, footer, footer span, footer a, .cta-note) { color: var(--muted) !important; }
+html body.look-green :is(footer a:hover, .cta-note a) { color: var(--accent-2) !important; }
