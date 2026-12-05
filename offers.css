@@ -307,6 +307,8 @@ html body.look-green :is(.button-primary, .header-cta, .sticky-cta) { background
    with room on the right and below so italic overhangs and question marks are not clipped. */
 html body.look-green :is(h1, h2, h3) em,
 html body.look-green .hero-problem strong { background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold-bright) 50%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; -webkit-box-decoration-break: slice; box-decoration-break: slice; padding: .1em .15em .28em 0; margin-right: -.15em; }
+/* Gold heading phrases are one box so the italic overhang at every line end sits inside the padding and is never clipped (Patrick, 2026-12-05). */
+html body.look-green :is(h1, h2, h3) em { display: inline-block; padding-right: .2em; margin-right: -.2em; }
 html body.look-green .of-price { color: var(--accent-2); }
 /* Green and gold on the subpages (Patrick, 2026-12-05: subpages match the homepage). Leftover lavender recolored. */
 html body.look-green :is(.ev-item, .ci-shell, .sv-cta, .ev-tag, .rs-ev, .rs-cta, .summary) { border-color: var(--line-strong) !important; }
