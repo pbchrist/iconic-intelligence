@@ -308,3 +308,11 @@ html body.look-green :is(.button-primary, .header-cta, .sticky-cta) { background
 html body.look-green :is(h1, h2, h3) em,
 html body.look-green .hero-problem strong { background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold-bright) 50%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; -webkit-box-decoration-break: slice; box-decoration-break: slice; padding: .1em .15em .28em 0; margin-right: -.15em; }
 html body.look-green .of-price { color: var(--accent-2); }
+/* Green and gold on the subpages (Patrick, 2026-12-05: subpages match the homepage). Leftover lavender recolored. */
+html body.look-green :is(.ev-item, .ci-shell, .sv-cta, .ev-tag, .rs-ev, .rs-cta, .summary) { border-color: var(--line-strong) !important; }
+html body.look-green .path-view-tab.is-active { background: rgba(217, 189, 122, .16) !important; }
+html body.look-green :is(.path-progress, .path-progress span) { color: var(--muted) !important; }
+html body.look-green :is(.ct-fill, .sl-fill, .ct-fill + i, i.ct-key) { background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)) !important; }
+html body.look-green main a:not(.button):not([class*="cta"]):not(.brand) { color: var(--accent-2); }
+html body.look-green .kicker { color: var(--accent) !important; }
+html body.look-green .ct-legend span:last-child i { background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)) !important; }
