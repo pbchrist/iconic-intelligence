@@ -300,3 +300,9 @@ html body.look-green :is(footer a:hover, .cta-note a, .of-step p a) { color: var
 .own-copy .pricing-actions { margin-top: 26px; }
 /* Patrick (2026-12-05): "I'll teach you AI." stays on one line on laptops and desktops. */
 @media (min-width: 900px) { body.look-green .hero h1 { white-space: nowrap; } }
+/* Richer two-tone gold (Patrick, 2026-12-05: "not pale", "two tone, like the buttons"). Deep gold to bright highlight. */
+body.look-green { --accent: #d4a53a; --accent-2: #f2cf6b; --gold-deep: #a8761c; --gold-bright: #f6d97c; }
+html body.look-green :is(.button-primary, .header-cta, .sticky-cta) { background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-bright) 48%, var(--accent) 100%) !important; color: #1a1305 !important; box-shadow: inset 0 1px 0 rgba(255, 240, 190, .55), 0 14px 36px rgba(0, 0, 0, .3) !important; }
+html body.look-green :is(h1, h2, h3) em,
+html body.look-green .hero-problem strong { background: linear-gradient(180deg, var(--gold-bright) 0%, var(--accent) 55%, var(--gold-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; }
+html body.look-green .of-price { color: var(--accent-2); }
