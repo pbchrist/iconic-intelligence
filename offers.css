@@ -295,3 +295,6 @@ html body.look-green :is(.case-verdict) { background: rgba(217, 189, 122, .08) !
 html body.look-green .ff-panel::before { background: var(--accent) !important; }
 html body.look-green :is(.of-price i, footer, footer span, footer a, .cta-note) { color: var(--muted) !important; }
 html body.look-green :is(footer a:hover, .cta-note a, .of-step p a) { color: var(--accent-2) !important; }
+/* "Own your intelligence" section on /preview/: paragraph rhythm and button gap (existing 14px and 26px values). */
+.own-copy p + p { margin-top: 14px; }
+.own-copy .pricing-actions { margin-top: 26px; }
