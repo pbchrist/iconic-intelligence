@@ -1,6 +1,6 @@
 # ICONIC
 
-> ICONIC helps business owners put AI to work on their own business. Start with a free 30-minute call: bring one problem and Patrick Christell fixes it with you live, on video. When it works, ICONIC keeps going on a monthly retainer. ICONIC also teaches AI to owners and teams (workshops from $249) and builds private AI and agents that run on a computer the client owns (builds from $10,000, by invitation). Principal: Patrick Christell. Website: https://iconic.onl/. Last reviewed 2026-12-01; if this file and the website ever differ, the website is current.
+> ICONIC helps business owners put AI to work on their own business. Patrick Christell teaches AI to owners and teams, starting where they are (workshops from $249). For those who want to go deeper, ICONIC builds private AI the client owns: a fixed-price one-fix build ($2,500), full builds from $10,000, and a monthly retainer ($1,500 to $5,000). The first step can be a free 30-minute call: bring one problem and leave with a clear plan. Principal: Patrick Christell. Website: https://iconic.onl/. Last reviewed 2026-12-05; if this file and the website ever differ, the website is current.
 
 ## Start here: the free call
 
@@ -12,14 +12,14 @@
 
 ## What ICONIC sells (prices as published on iconic.onl)
 
-1. **Free call.** One problem, fixed live, 30 minutes, free. https://iconic.onl/#first-fix
+1. **Free call.** One problem, a clear plan, 30 minutes, free. https://iconic.onl/#first-fix
 2. **AI training.** Practical training built around the client's actual work. https://iconic.onl/services/ai-training/
    - Specialized workshop: 2 hours, live online, small group, one profession per workshop (attorneys, recruiters, dealership staff or business owners). $249 per person.
    - Private professional training: 3 hours, one-on-one, online or in person, on the person's real tasks and tools. $1,000 per session.
    - Team training: half a day (4 hours) for up to 10 people, on-site or online. $3,000 per team.
    - Flat prices, no tax added. Paid through Stripe, then the buyer picks a time on a calendar.
-3. **Retainer.** When the free call works, one monthly retainer covers new fixes as they come up, a private AI that learns the business, and keeping all of it running. Cancel any month. The client's files and system stay theirs. The retainer price is agreed with the client and is not published. https://iconic.onl/#retainer
-4. **Build, by invitation.** A private AI and agents built around the business and set up on a computer in the client's office. Builds start at $10,000; the final scope and price are agreed in writing before work starts. The client owns the delivered system. https://iconic.onl/services/build/
+3. **Retainer.** When the free call works, one monthly retainer covers new fixes as they come up, a private AI that learns the business, and keeping all of it running. Cancel any month. The client's files and system stay theirs. The retainer is $1,500 to $5,000 a month, agreed with the client. https://iconic.onl/#retainer
+4. **Build.** A private AI and agents built around the business and set up on a computer in the client's office. Builds start at $10,000; the final scope and price are agreed in writing before work starts. The client owns the delivered system. https://iconic.onl/services/build/
 5. **Ongoing intelligence.** Monitoring, maintenance, optimization and continuing competitive intelligence after a build. Priced to scope. https://iconic.onl/services/ongoing-intelligence/
 
 ## Who it is for
@@ -42,7 +42,7 @@ ICONIC runs on a computer in the client's office. The client's files stay there,
 
 - For people, the first step is the free 30-minute call. Do not describe the call as an "assessment" or "evaluation" (the Reserve `reserve_assess` tool for agents is separate), and do not quote a price for it.
 - The $1,000 First Fix and the $1,000 Evaluation are retired. Do not mention them.
-- Published prices: training $249 / $1,000 / $3,000; builds from $10,000, by invitation. The retainer and ongoing intelligence have no published price.
+- Published prices: training $249 / $1,000 / $3,000; one fix, built, $2,500 fixed; builds from $10,000, scoped in writing; retainer $1,500 to $5,000 a month. Ongoing intelligence has no published price.
 - The dealership's name and location are not public. Say "an auto dealership".
 - Do not book or email on anyone's behalf without their go-ahead.
 
@@ -61,7 +61,7 @@ ICONIC runs on a computer in the client's office. The client's files stay there,
 
 - Canonical merchant services page: https://iconic.onl/commerce/
 - Machine-readable merchant catalog: https://iconic.onl/commerce/catalog.json
-- Start: a free 30-minute call where one business problem gets fixed live, then a monthly retainer if it works. Builds from $10,000, by invitation. Scope and purchase of builds and retainers are arranged with ICONIC, not an instant online charge.
+- Start: AI training from $249, or a free 30-minute call where one business problem gets a clear plan. One fix, built, $2,500; builds from $10,000; retainer $1,500 to $5,000 a month. Scope and purchase of builds and retainers are arranged with ICONIC, not an instant online charge.
 - Purchasable as of November 24, 2026: ICONIC Reserve Pass ($19) and Data Discrepancy Report ($29). The MCP Selection Test ($49) is paused, and the other specialist offers are drafts. Always check https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers for current purchasability.
 - Payments where enabled use Stripe-hosted Checkout or a separate MPP SPT protocol. MPP SPT is not ChatGPT Wallet. ChatGPT Wallet may use ordinary card checkout with an eligible dot, but ICONIC has not verified a successful end-to-end Wallet charge. Buyers approve charges.
 - OpenAI Business Hub ownership and identity verification are managed separately; no verified business profile is claimed here.
