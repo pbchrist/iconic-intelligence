@@ -316,3 +316,7 @@ html body.look-green :is(.ct-fill, .sl-fill, .ct-fill + i, i.ct-key) { backgroun
 html body.look-green main a:not(.button):not([class*="cta"]):not(.brand) { color: var(--accent-2); }
 html body.look-green .kicker { color: var(--accent) !important; }
 html body.look-green .ct-legend span:last-child i { background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)) !important; }
+html body.look-green :is(.ev-item, .path-story-view, .path-inventory-view, .sv-cta, .rs-cta, .summary, .panel) { background: linear-gradient(145deg, rgba(31, 80, 64, .45), rgba(14, 42, 33, .6)) !important; }
+html body.look-green .ci-shell { background: var(--ink) !important; }
+html body.look-green .path-mission { background: rgba(217, 189, 122, .08) !important; border-left-color: var(--accent) !important; }
+html body.look-green :is(.inventory-controls input, .inventory-controls select) { background: var(--ink-2) !important; border-color: var(--line-strong) !important; }
