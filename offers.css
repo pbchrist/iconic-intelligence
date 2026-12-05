@@ -298,3 +298,5 @@ html body.look-green :is(footer a:hover, .cta-note a, .of-step p a) { color: var
 /* "Own your intelligence" section on /preview/: paragraph rhythm and button gap (existing 14px and 26px values). */
 .own-copy p + p { margin-top: 14px; }
 .own-copy .pricing-actions { margin-top: 26px; }
+/* Patrick (2026-12-05): "I'll teach you AI." stays on one line on laptops and desktops. */
+@media (min-width: 900px) { body.look-green .hero h1 { white-space: nowrap; } }
