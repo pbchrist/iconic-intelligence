@@ -208,5 +208,28 @@ em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.0
 #lawyers .builder-band:before{content:"LIVE DEMO · THIS IS WHAT THE WORKER SEES";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--acid);color:var(--deep);font:500 11px var(--mono);letter-spacing:.12em;padding:8px 14px;white-space:nowrap}
 #lawyers .lawyer-band{border-top:1px solid #33463a}
 @media(max-width:720px){.wp-steps{grid-template-columns:minmax(0,1fr)}#lawyers .builder-band:before{font-size:9.5px;padding:7px 10px}}
-/* Five offer terms: 3 on top, 2 below, no empty slot */
-@media(min-width:981px){.terms{grid-template-columns:repeat(6,minmax(0,1fr))}.terms li{grid-column:span 2}.terms li:nth-child(n+4){grid-column:span 3}}
+
+/* Lawyer page: verdict, free, claim, sample counsel card, worker legal note */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px;position:relative;z-index:1}
+.hero-actions .btn{margin-top:0}
+.free-tag{font:500 13px var(--mono);letter-spacing:.04em;color:var(--acid)}
+.verdict{display:flex;gap:26px;align-items:center;margin-top:46px;max-width:860px;padding:24px 26px;border:1px solid #e4f6a455;background:#e4f6a40d;position:relative;z-index:1;transition:background .2s}
+.verdict:hover{background:#e4f6a41a}
+.v-num{font:400 clamp(48px,6vw,84px)/1 var(--serif);color:var(--acid);letter-spacing:-.02em;flex-shrink:0}
+.v-text{font-size:15px;line-height:1.55;color:#c3cfc1}
+.v-text b{display:block;color:var(--paper);font-size:17px;margin-bottom:6px}
+.v-text i{font-style:normal;font-weight:700;color:var(--acid);display:inline-block;margin-top:6px;font-size:13px}
+.terms li.t-free{background:var(--acid);border-color:var(--acid)}
+.terms li.t-free:before{color:var(--deep)}
+.btn-dark{background:var(--deep);color:var(--acid);margin-top:28px}.btn-dark:hover{background:#2a3f31}
+.cta-box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.cta-mail{font-size:14px;margin:16px 0 0}.cta-mail a{border-bottom:1px solid currentColor;font-weight:700}
+.counsel-card{background:var(--deep);color:var(--paper);padding:30px 28px;display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:0 24px 50px -28px #0d1a1290}
+.cc-sample{position:absolute;top:14px;right:14px;font:500 10px var(--mono);letter-spacing:.14em;color:var(--deep);background:var(--acid);padding:4px 8px}
+.cc-role{font:500 11px var(--mono);letter-spacing:.14em;color:var(--acid)}
+.cc-name{font:400 clamp(34px,3.6vw,48px)/1.05 var(--serif);margin-top:10px}
+.cc-firm{font-size:15px;color:#b7c8b4}
+.cc-line{font-size:14px;color:#dfe7da;border-top:1px solid #33463a;padding-top:14px;margin-top:12px}
+.b-legal{margin:22px 0 0;max-width:760px;font-size:14px;color:#aebcac;border-left:3px solid var(--acid);padding:4px 0 4px 14px}
+@media(max-width:720px){.verdict{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.cta-box{grid-template-columns:minmax(0,1fr)}}
+.cc-sample{position:static;align-self:flex-start;margin-bottom:6px}
