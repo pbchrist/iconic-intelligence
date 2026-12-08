@@ -208,3 +208,5 @@ em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.0
 #lawyers .builder-band:before{content:"LIVE DEMO · THIS IS WHAT THE WORKER SEES";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--acid);color:var(--deep);font:500 11px var(--mono);letter-spacing:.12em;padding:8px 14px;white-space:nowrap}
 #lawyers .lawyer-band{border-top:1px solid #33463a}
 @media(max-width:720px){.wp-steps{grid-template-columns:minmax(0,1fr)}#lawyers .builder-band:before{font-size:9.5px;padding:7px 10px}}
+/* Five offer terms: 3 on top, 2 below, no empty slot */
+@media(min-width:981px){.terms{grid-template-columns:repeat(6,minmax(0,1fr))}.terms li{grid-column:span 2}.terms li:nth-child(n+4){grid-column:span 3}}
