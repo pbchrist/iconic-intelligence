@@ -114,33 +114,50 @@
   const rail = document.getElementById("cases"), prev = document.getElementById("cases-prev"), next = document.getElementById("cases-next");
   if (!rail || !prev || !next) return;
   const step = () => (rail.querySelector("li")?.offsetWidth || 340) + 16;
+  // Move the strip ourselves (no reliance on browser smooth-scroll), with snapping off during the move.
+  // iPhone Safari can snap a programmatic smooth scroll straight back to where it started.
+  let anim = 0;
+  const glide = to => {
+    cancelAnimationFrame(anim);
+    const from = rail.scrollLeft, max = rail.scrollWidth - rail.clientWidth;
+    to = Math.max(0, Math.min(max, to));
+    if (Math.abs(to - from) < 1) return;
+    const dur = 650, t0 = performance.now();
+    rail.style.scrollSnapType = "none";
+    const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      rail.scrollLeft = from + (to - from) * ease(t);
+      if (t < 1) anim = requestAnimationFrame(frame);
+      else setTimeout(() => { rail.style.scrollSnapType = ""; }, 60);
+    };
+    anim = requestAnimationFrame(frame);
+  };
   const update = () => {
     prev.disabled = rail.scrollLeft < 8;
     next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
   };
-  prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
-  next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+  prev.addEventListener("click", () => glide(rail.scrollLeft - step()));
+  next.addEventListener("click", () => glide(rail.scrollLeft + step()));
   rail.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   update();
 
-  /* Auto-advance: one card every 3.5s, loops. A real mouse hovering pauses it;
-     any touch, click or keyboard use pauses it briefly. It can never stay stuck. */
-  let pausedUntil = 0, hovering = false;
+  /* Auto-advance: one card every 3.5s, loops. It keeps moving under a resting mouse;
+     a click, touch, drag, wheel or keyboard use pauses it a few seconds. It can never stay stuck. */
+  let pausedUntil = 0;
   const hold = ms => { pausedUntil = Math.max(pausedUntil, Date.now() + ms); };
-  rail.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hovering = true; });
-  rail.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; hold(1500); } });
-  rail.addEventListener("pointerdown", () => hold(5000));
+  rail.addEventListener("pointerdown", () => { cancelAnimationFrame(anim); rail.style.scrollSnapType = ""; hold(5000); });
   rail.addEventListener("wheel", () => hold(4000), { passive: true });
   rail.addEventListener("focusin", () => hold(6000));
   [prev, next].forEach(btn => btn.addEventListener("click", () => hold(7000)));
 
   const tick = () => {
-    if (hovering || Date.now() < pausedUntil || document.hidden) return;
+    if (Date.now() < pausedUntil || document.hidden) return;
     const r = rail.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return; // only move while on screen
     const atEnd = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
-    rail.scrollTo({ left: atEnd ? 0 : rail.scrollLeft + step(), behavior: "smooth" });
+    glide(atEnd ? 0 : rail.scrollLeft + step());
   };
   setInterval(tick, 3500);
 })();
