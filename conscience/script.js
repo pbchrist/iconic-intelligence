@@ -121,20 +121,19 @@
   window.addEventListener("resize", update);
   update();
 
-  /* Auto-advance: one card every 3.5s, loops, pauses while someone is reading */
-  let paused = false, resumeTimer = null;
-  const pause = () => { paused = true; clearTimeout(resumeTimer); };
-  const resumeSoon = (ms) => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, ms); };
-  rail.addEventListener("mouseenter", pause);
-  rail.addEventListener("mouseleave", () => resumeSoon(1500));
-  rail.addEventListener("touchstart", pause, { passive: true });
-  rail.addEventListener("touchend", () => resumeSoon(6000), { passive: true });
-  rail.addEventListener("focusin", pause);
-  rail.addEventListener("focusout", () => resumeSoon(1500));
-  [prev, next].forEach(btn => btn.addEventListener("click", () => { pause(); resumeSoon(8000); }));
+  /* Auto-advance: one card every 3.5s, loops. A real mouse hovering pauses it;
+     any touch, click or keyboard use pauses it briefly. It can never stay stuck. */
+  let pausedUntil = 0, hovering = false;
+  const hold = ms => { pausedUntil = Math.max(pausedUntil, Date.now() + ms); };
+  rail.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hovering = true; });
+  rail.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; hold(1500); } });
+  rail.addEventListener("pointerdown", () => hold(5000));
+  rail.addEventListener("wheel", () => hold(4000), { passive: true });
+  rail.addEventListener("focusin", () => hold(6000));
+  [prev, next].forEach(btn => btn.addEventListener("click", () => hold(7000)));
 
   const tick = () => {
-    if (paused || document.hidden) return;
+    if (hovering || Date.now() < pausedUntil || document.hidden) return;
     const r = rail.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return; // only move while on screen
     const atEnd = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
