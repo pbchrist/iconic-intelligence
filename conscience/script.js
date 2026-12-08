@@ -11,6 +11,10 @@
     if (!names.includes(name)) name = "home";
     views.forEach(v => v.classList.toggle("active", v.dataset.view === name));
     navLinks.forEach(a => a.classList.toggle("current", a.dataset.go === name));
+    // The real cases appear on every page: under the doors at home, under the headline elsewhere.
+    const proof = document.querySelector(".proof"), view = document.getElementById(name);
+    const anchor = view && (view.querySelector(".doors") || view.querySelector(".page-hero"));
+    if (proof && anchor && anchor.nextElementSibling !== proof) anchor.after(proof);
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
   }
 
