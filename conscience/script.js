@@ -15,6 +15,9 @@
     const proof = document.querySelector(".proof"), view = document.getElementById(name);
     const anchor = view && (view.querySelector(".doors") || view.querySelector(".page-hero"));
     if (proof && anchor && anchor.nextElementSibling !== proof) anchor.after(proof);
+    // The worker request tool lives on the workers page and is shown live on the lawyers page.
+    const builder = document.getElementById("builder"), slot = document.querySelector('.builder-slot[data-slot="' + name + '"]');
+    if (builder && slot && slot.nextElementSibling !== builder) slot.after(builder);
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
   }
 
