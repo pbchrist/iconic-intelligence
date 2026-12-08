@@ -1,4 +1,6 @@
 ## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
+
+- 2026-12-07: Added /conscience/ (Conscience / Code site, Patrick asked for iconic.onl/conscience). New folder only; no ICONIC page changed.
 - Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
 
 ## 2026-12-02 — /mom/ redesigned
