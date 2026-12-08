@@ -12,6 +12,7 @@ These are Patrick's standing instructions. **His newest instruction wins.** When
 - Known debt (2026-11-17): 4 stylesheets (styles.css, mobile-first.css overriding it, offers.css, learning-paths.css), ~121 distinct font-size declarations, 14 of 33 pages with their own `<style>`. Consolidation is NOT yet approved; do not start it unasked. Don't make it worse.
 
 ## Process
+- /conscience/ is Conscience / Code, a separate anti-forced-AI brand (Patrick, 2026-12-07: "iconic.onl/conscience"). It keeps its own style.css and look; do not convert it to the ICONIC design system and do not link it from ICONIC pages unless Patrick asks. Its source of truth is pbchrist/workplace-ai-choice/faith-partner; copy changes there first.
 - Do only what Patrick asked. A question or complaint is not a request for work.
 - The site is live: pushing to `main` publishes iconic.onl. Design or layout changes go to a preview first (e.g. /preview/) and reach the root only after Patrick approves. Factual fixes he asked for (prices, copy) may go straight to main.
 - Pushing to main rebuilds gh-pages with rsync --delete: port any gh-pages-only commits first.
