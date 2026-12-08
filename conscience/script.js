@@ -109,55 +109,83 @@
   render();
 })();
 
-/* Example rail arrows */
+/* Real cases: a steady, continuous drift that loops forever.
+   Drag it, swipe it or use the arrows; it keeps drifting afterward. */
 (() => {
-  const rail = document.getElementById("cases"), prev = document.getElementById("cases-prev"), next = document.getElementById("cases-next");
-  if (!rail || !prev || !next) return;
-  const step = () => (rail.querySelector("li")?.offsetWidth || 340) + 16;
-  // Move the strip ourselves (no reliance on browser smooth-scroll), with snapping off during the move.
-  // iPhone Safari can snap a programmatic smooth scroll straight back to where it started.
-  let anim = 0;
-  const glide = to => {
-    cancelAnimationFrame(anim);
-    const from = rail.scrollLeft, max = rail.scrollWidth - rail.clientWidth;
-    to = Math.max(0, Math.min(max, to));
-    if (Math.abs(to - from) < 1) return;
-    const dur = 650, t0 = performance.now();
-    rail.style.scrollSnapType = "none";
-    const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const frame = now => {
-      const t = Math.min(1, (now - t0) / dur);
-      rail.scrollLeft = from + (to - from) * ease(t);
-      if (t < 1) anim = requestAnimationFrame(frame);
-      else setTimeout(() => { rail.style.scrollSnapType = ""; }, 60);
-    };
-    anim = requestAnimationFrame(frame);
-  };
-  const update = () => {
-    prev.disabled = rail.scrollLeft < 8;
-    next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
-  };
-  prev.addEventListener("click", () => glide(rail.scrollLeft - step()));
-  next.addEventListener("click", () => glide(rail.scrollLeft + step()));
-  rail.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
+  const track = document.getElementById("cases"), prev = document.getElementById("cases-prev"), next = document.getElementById("cases-next");
+  const rail = track && track.parentElement;
+  if (!track || !rail) return;
 
-  /* Auto-advance: one card every 3.5s, loops. It keeps moving under a resting mouse;
-     a click, touch, drag, wheel or keyboard use pauses it a few seconds. It can never stay stuck. */
-  let pausedUntil = 0;
-  const hold = ms => { pausedUntil = Math.max(pausedUntil, Date.now() + ms); };
-  rail.addEventListener("pointerdown", () => { cancelAnimationFrame(anim); rail.style.scrollSnapType = ""; hold(5000); });
-  rail.addEventListener("wheel", () => hold(4000), { passive: true });
-  rail.addEventListener("focusin", () => hold(6000));
-  [prev, next].forEach(btn => btn.addEventListener("click", () => hold(7000)));
+  // Second copy of the cards so the loop has no visible seam.
+  const originals = [...track.children];
+  originals.forEach(li => {
+    const c = li.cloneNode(true);
+    c.setAttribute("aria-hidden", "true");
+    c.querySelectorAll("a").forEach(a => a.tabIndex = -1);
+    track.appendChild(c);
+  });
 
-  const tick = () => {
-    if (Date.now() < pausedUntil || document.hidden) return;
-    const r = rail.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return; // only move while on screen
-    const atEnd = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
-    glide(atEnd ? 0 : rail.scrollLeft + step());
+  const SPEED = 42;           // pixels per second, constant
+  let offset = 0, loopW = 0, last = performance.now();
+  let dragging = false, nudge = null;
+  const measure = () => {
+    const first = track.children[0], copy = track.children[originals.length];
+    loopW = copy.offsetLeft - first.offsetLeft;
   };
-  setInterval(tick, 3500);
+  measure();
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  const step = () => (originals[0].offsetWidth || 340) + 16;
+  const wrap = () => { if (loopW > 0) offset = ((offset % loopW) + loopW) % loopW; };
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  const frame = now => {
+    const dt = Math.min(64, now - last); last = now;
+    if (!dragging) {
+      if (nudge) {
+        const t = Math.min(1, (now - nudge.t0) / 550);
+        offset = nudge.from + nudge.by * ease(t);
+        if (t >= 1) nudge = null;
+      } else {
+        offset += SPEED * dt / 1000;
+      }
+    }
+    wrap();
+    track.style.transform = "translate3d(" + (-offset).toFixed(2) + "px,0,0)";
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  const push = by => { nudge = { from: offset, by, t0: performance.now() }; };
+  if (prev) prev.addEventListener("click", () => push(-step()));
+  if (next) next.addEventListener("click", () => push(step()));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); push(step()); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); push(-step()); }
+  });
+
+  // Drag with a mouse or swipe with a finger. Vertical page scrolling still works on phones.
+  let startX = 0, startOff = 0, moved = 0, pid = null;
+  rail.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    pid = e.pointerId; startX = e.clientX; startOff = offset; moved = 0; nudge = null;
+  });
+  rail.addEventListener("pointermove", e => {
+    if (e.pointerId !== pid) return;
+    const dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    if (!dragging && moved > 5) {
+      dragging = true; rail.classList.add("dragging");
+      try { rail.setPointerCapture(pid); } catch (_) {}
+    }
+    if (dragging) offset = startOff - dx;
+  });
+  const end = () => { pid = null; if (dragging) { dragging = false; rail.classList.remove("dragging"); last = performance.now(); } };
+  rail.addEventListener("pointerup", end);
+  rail.addEventListener("pointercancel", end);
+  rail.addEventListener("click", e => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  rail.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); offset += e.deltaX; nudge = null; }
+  }, { passive: false });
 })();
