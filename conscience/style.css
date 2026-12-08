@@ -234,3 +234,9 @@ em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.0
 @media(max-width:720px){.verdict{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.cta-box{grid-template-columns:minmax(0,1fr)}}
 .cc-sample{position:static;align-self:flex-start;margin-bottom:6px}
 .cases{scroll-behavior:auto}
+
+/* Real cases: continuous drift (transform-driven, no native scroll or snapping) */
+.cases-rail{overflow:hidden;touch-action:pan-y;cursor:grab}
+.cases-rail.dragging{cursor:grabbing;user-select:none}
+.cases{overflow:visible;scroll-snap-type:none;width:max-content;will-change:transform;padding-right:0}
+.cases li{scroll-snap-align:none}
