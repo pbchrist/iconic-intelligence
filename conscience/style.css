@@ -195,3 +195,16 @@ em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.0
 .cases p{margin:0;font-size:14px;color:#4f5b52}
 .hot p{color:#2b3a2c}
 @media(max-width:720px){.scroll-btns{display:none}.cases{grid-template-columns:none}}
+
+/* Lawyers page: the worker side, shown live */
+.worker-preview{padding-bottom:44px}
+.wp-steps{list-style:none;counter-reset:w;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wp-steps li{counter-increment:w;border-top:2px solid var(--deep);padding-top:18px;font-size:15px;color:#4f5b52}
+.wp-steps li:before{content:counter(w);display:block;font:400 40px/1 var(--serif);color:var(--orange);margin-bottom:12px}
+.wp-steps b{display:block;color:var(--ink);font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.wp-link{display:inline-block;margin-top:30px;font-weight:700;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.wp-link:hover{color:var(--orange)}
+#lawyers .builder-band{position:relative;border-top:6px solid var(--acid)}
+#lawyers .builder-band:before{content:"LIVE DEMO · THIS IS WHAT THE WORKER SEES";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--acid);color:var(--deep);font:500 11px var(--mono);letter-spacing:.12em;padding:8px 14px;white-space:nowrap}
+#lawyers .lawyer-band{border-top:1px solid #33463a}
+@media(max-width:720px){.wp-steps{grid-template-columns:minmax(0,1fr)}#lawyers .builder-band:before{font-size:9.5px;padding:7px 10px}}
