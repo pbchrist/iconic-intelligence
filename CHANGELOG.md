@@ -166,3 +166,5 @@ Live: https://iconic.onl/ · Test version: Railway staging (branch `staging`).
 
 ## Earlier
 - `v1.1`: the live ICONIC 1.1 frozen as the starting point.
+
+- Workforce founding-edition product page staged for approval; recorded sample and manual license inquiry.
