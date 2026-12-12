@@ -1,0 +1,256 @@
+/* Dedicated candidate/recruiter page stylesheet. Strictly uses shared :root tokens. */
+.gtm-page {
+  background: var(--ink);
+  color: var(--pearl);
+  overflow-x: hidden;
+}
+
+.gtm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gtm-brand {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--pearl);
+  text-decoration: none;
+}
+
+.gtm-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gtm-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.gtm-nav a:hover {
+  color: var(--pearl);
+}
+
+.gtm-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+
+.gtm-hero {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gtm-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 16px;
+}
+
+.gtm-hero h1 {
+  font-size: clamp(37px, 5.2vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  color: var(--pearl);
+}
+
+.gtm-hero h1 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.gtm-deck {
+  max-width: 780px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.gtm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gtm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+}
+
+.gtm-btn-primary {
+  background: var(--pearl);
+  color: var(--ink);
+  border-color: var(--pearl);
+}
+
+.gtm-btn-ghost {
+  background: var(--ink-2);
+  color: var(--pearl);
+}
+
+.gtm-btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.gtm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 36px 0 0;
+}
+
+.gtm-stat {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.gtm-stat strong {
+  display: block;
+  font-size: 26px;
+  color: var(--pearl);
+  margin-bottom: 6px;
+}
+
+.gtm-stat span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.gtm-section {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gtm-kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.gtm-section h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.12;
+  margin: 0 0 22px;
+  color: var(--pearl);
+}
+
+.gtm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.gtm-card {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.gtm-card h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: var(--pearl);
+}
+
+.gtm-meta {
+  font-size: 13px;
+  color: var(--accent-2);
+  margin: 0 0 14px;
+}
+
+.gtm-card p,
+.gtm-card li {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.gtm-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.gtm-card li + li {
+  margin-top: 10px;
+}
+
+.gtm-card a {
+  color: var(--accent-2);
+}
+
+.gtm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.gtm-chip {
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--pearl);
+}
+
+.gtm-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 28px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gtm-foot a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .gtm-header {
+    padding: 16px;
+  }
+  .gtm-wrap {
+    padding: 0 16px 56px;
+  }
+  .gtm-hero {
+    padding: 36px 0 28px;
+  }
+  .gtm-nav {
+    gap: 12px;
+  }
+}
