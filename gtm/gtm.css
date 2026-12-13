@@ -1,244 +1,296 @@
-/* Dedicated candidate/recruiter page stylesheet. Matches ICONIC hunter green & two-tone gold (body.look-green). */
-.gtm-page {
-  background: radial-gradient(circle at 20% 0%, #174033, transparent 40rem), var(--ink);
-  color: var(--pearl);
-  overflow-x: hidden;
-}
-
-.gtm-header {
-  display: flex;
+/* Top-1% Executive GTM & SE Showcase — inherits ICONIC hunter green & two-tone gold (body.home-v2.look-green). */
+.gtm-brand-lockup {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  text-decoration: none;
 }
 
-.gtm-brand {
+.gtm-brand-name {
   font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.06em;
-  color: var(--pearl);
-  text-decoration: none;
-}
-
-.gtm-nav {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.gtm-nav a {
-  color: var(--muted);
-  text-decoration: none;
   font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--pearl);
 }
 
-.gtm-nav a:hover {
-  color: var(--accent-2);
-}
-
-.gtm-wrap {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px 72px;
-}
-
-.gtm-hero {
-  padding: 56px 0 40px;
-  border-bottom: 1px solid var(--line);
+.gtm-brand-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1305;
+  background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-bright) 55%, var(--accent) 100%);
+  padding: 4px 9px;
+  border-radius: 999px;
 }
 
 .gtm-eyebrow {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 16px;
-}
-
-.gtm-hero h1 {
-  font-size: clamp(37px, 5.2vw, 68px);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  margin: 0 0 20px;
-  color: var(--pearl);
-}
-
-.gtm-deck {
-  max-width: 780px;
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--muted);
-  margin: 0 0 28px;
-}
-
-.gtm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.gtm-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 13px 20px;
-  border-radius: 12px;
-  font-size: 14px;
+  gap: 8px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 18px;
+}
+
+.gtm-h1 {
+  font-size: clamp(40px, 5.4vw, 76px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.gtm-sublinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gtm-sublinks a {
+  color: var(--accent-2);
   text-decoration: none;
-  border: 1px solid var(--line-strong);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  border-bottom: 1px solid rgba(217, 189, 122, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.gtm-btn-primary {
-  background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-bright) 48%, var(--accent) 100%);
-  color: #1a1305 !important;
-  border-color: transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.55), 0 14px 36px rgba(0, 0, 0, 0.3);
+.gtm-sublinks a:hover {
+  color: var(--pearl);
+  border-color: var(--accent-2);
 }
 
-.gtm-btn-primary:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.65), 0 18px 44px rgba(217, 189, 122, 0.28);
-}
-
-.gtm-btn-ghost {
-  background: transparent;
-  color: var(--pearl) !important;
-  border-color: var(--line-strong);
-}
-
-.gtm-btn-ghost:hover {
-  border-color: var(--accent);
-  background: rgba(217, 189, 122, 0.08);
+/* 4-column executive proof strip */
+.gtm-metrics-band {
+  padding-top: 0 !important;
+  padding-bottom: 48px !important;
 }
 
 .gtm-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  margin: 36px 0 0;
 }
 
 .gtm-stat {
-  background: rgba(243, 236, 217, 0.04);
+  background: linear-gradient(180deg, rgba(243, 236, 217, 0.06) 0%, rgba(243, 236, 217, 0.02) 100%);
   border: 1px solid var(--line);
+  border-top: 1px solid rgba(217, 189, 122, 0.32);
   border-radius: 20px;
-  padding: 20px;
+  padding: 22px 22px 24px;
+  backdrop-filter: blur(8px);
 }
 
 .gtm-stat strong {
   display: block;
-  font-size: 26px;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 400;
   color: var(--accent-2);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
 }
 
 .gtm-stat span {
   display: block;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--muted);
 }
 
-.gtm-section {
-  padding: 44px 0;
-  border-bottom: 1px solid var(--line);
+/* Live demo + Compounding frames matched to gold-on-green luxury palette */
+.gtm-live-frame {
+  border: 1px solid rgba(217, 189, 122, 0.34) !important;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 80px rgba(217, 189, 122, 0.1) !important;
 }
 
-.gtm-kicker {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 10px;
+.gtm-compound-section {
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
 
-.gtm-section h2 {
-  font-size: clamp(26px, 3.2vw, 38px);
-  line-height: 1.12;
-  margin: 0 0 22px;
-  color: var(--pearl);
+.gtm-ci-shell {
+  margin-top: 32px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 189, 122, 0.3);
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.48), 0 0 70px rgba(217, 189, 122, 0.08);
+  background: #070817;
 }
 
-.gtm-grid {
+.gtm-ci-shell .ci-frame {
+  border-radius: 0;
+}
+
+.gtm-inline-link {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(217, 189, 122, 0.5);
+}
+
+.gtm-proof-grid {
+  margin-top: 22px;
+}
+
+/* Technical architecture 3-card row */
+.gtm-tech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  margin-top: 28px;
 }
 
-.gtm-card {
-  background: rgba(243, 236, 217, 0.04);
+.gtm-tech-card {
+  background: linear-gradient(180deg, rgba(243, 236, 217, 0.055) 0%, rgba(243, 236, 217, 0.02) 100%);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
+  border-radius: 22px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.gtm-card h3 {
-  font-size: 18px;
-  margin: 0 0 6px;
+.gtm-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  background: rgba(217, 189, 122, 0.1);
+  border: 1px solid rgba(217, 189, 122, 0.28);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.gtm-tech-card h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
   color: var(--pearl);
+  margin: 4px 0 0;
 }
 
-.gtm-meta {
-  font-size: 13px;
-  color: var(--accent);
+.gtm-tech-card p,
+.gtm-code-list li {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.gtm-code-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.gtm-code-list a {
+  color: var(--accent-2);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 189, 122, 0.4);
+}
+
+/* Executive closing CTA box */
+.gtm-hire-section {
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+.gtm-hire-box {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  background: radial-gradient(circle at 85% 20%, rgba(217, 189, 122, 0.14), transparent 55%),
+              linear-gradient(145deg, rgba(243, 236, 217, 0.06) 0%, rgba(14, 42, 33, 0.6) 100%);
+  border: 1px solid rgba(217, 189, 122, 0.35);
+  border-radius: 28px;
+  padding: 42px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
+}
+
+.gtm-hire-copy h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--pearl);
   margin: 0 0 14px;
 }
 
-.gtm-card p,
-.gtm-card li {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.gtm-card strong {
-  color: var(--pearl);
-}
-
-.gtm-card ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.gtm-card li + li {
-  margin-top: 10px;
-}
-
-.gtm-card a {
+.gtm-hire-copy h2 em {
   color: var(--accent-2);
-  text-decoration-color: rgba(217, 189, 122, 0.45);
+  font-style: italic;
+}
+
+.gtm-hire-copy p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+  max-width: 58ch;
 }
 
 .gtm-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 20px;
 }
 
 .gtm-chip {
-  background: rgba(217, 189, 122, 0.08);
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  padding: 8px 14px;
-  font-size: 13px;
+  background: rgba(217, 189, 122, 0.09);
+  border: 1px solid rgba(217, 189, 122, 0.28);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
   color: var(--pearl);
 }
 
+.gtm-hire-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gtm-hire-cta .button {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.gtm-hire-note {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin: 4px 0 0;
+}
+
 .gtm-foot {
+  border-top: 1px solid var(--line);
+  padding: 28px 24px 84px;
+}
+
+.gtm-foot-inner {
+  max-width: 1220px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: 28px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -248,17 +300,27 @@
   text-decoration: none;
 }
 
+@media (max-width: 1024px) {
+  .gtm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gtm-tech-grid {
+    grid-template-columns: 1fr;
+  }
+  .gtm-hire-box {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+}
+
 @media (max-width: 640px) {
-  .gtm-header {
-    padding: 16px;
+  .gtm-stats {
+    grid-template-columns: 1fr;
   }
-  .gtm-wrap {
-    padding: 0 16px 56px;
+  .gtm-brand-tag {
+    display: none;
   }
-  .gtm-hero {
-    padding: 36px 0 28px;
-  }
-  .gtm-nav {
-    gap: 12px;
+  .gtm-ci-shell {
+    border-radius: 16px;
   }
 }

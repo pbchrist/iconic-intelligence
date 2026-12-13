@@ -1,127 +1,303 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0e2a21">
-<title>Patrick Christell | AI Sales, Founding AE &amp; Solutions Consulting</title>
-<meta name="description" content="Patrick Christell: Founder-led B2B seller and former consulting partner targeting AI Sales, Founding AE, Solutions Consulting, and Enterprise GTM roles.">
-<link rel="icon" href="/favicon.png?v=2" type="image/png"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.png?v=2">
-<link rel="stylesheet" href="/styles.css?v=20261117">
-<link rel="stylesheet" href="/mobile-first.css?v=20261110r">
-<link rel="stylesheet" href="/offers.css?v=20261205own">
-<link rel="stylesheet" href="/gtm/gtm.css?v=20261212b">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0e2a21" />
+  <title>Patrick Christell | AI Sales, Founding AE &amp; Solutions Consulting</title>
+  <meta name="description" content="Patrick Christell: Founder-led B2B AI seller, Solutions Consultant, and former consulting partner. Test a live local-AI demo running on his RTX 3090 in Seattle." />
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+  <script>
+    (function () { try { var d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;line-height:1'; d.textContent = 'x'; document.documentElement.appendChild(d); var z = parseFloat(getComputedStyle(d).fontSize) / 100; d.remove(); if (z > 1.04 && z < 3) document.documentElement.style.setProperty('--tz', z.toFixed(2)); } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261117" />
+  <link rel="stylesheet" href="/mobile-first.css?v=20261110r" />
+  <link rel="stylesheet" href="/offers.css?v=20261205own" />
+  <link rel="stylesheet" href="/gtm/gtm.css?v=20261212c" />
 </head>
-<body class="gtm-page look-green">
+<body class="home-v2 look-green gtm-page">
 
-<header class="gtm-header">
-  <a class="gtm-brand" href="/gtm/">PATRICK CHRISTELL</a>
-  <nav class="gtm-nav" aria-label="Candidate navigation">
-    <a href="#track-record">Track record</a>
-    <a href="#technical">Technical depth</a>
-    <a href="#target-roles">Target roles</a>
-    <a href="mailto:patrick@iconic.onl">patrick@iconic.onl</a>
-  </nav>
-</header>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
-<main class="gtm-wrap" id="top">
-  <section class="gtm-hero" aria-labelledby="gtmTitle">
-    <p class="gtm-eyebrow">Seattle, WA · US Citizen · Open to Relocation &amp; Remote</p>
-    <h1 id="gtmTitle">AI Sales, Founding AE &amp; <em>Solutions Consulting</em></h1>
-    <p class="gtm-deck">Founder-led B2B seller and former consulting partner with 12 years of experience closing complex technology and professional-services engagements. I own the full commercial cycle: outbound prospecting, executive discovery, live technical demos, scoping, pricing, negotiation, and account expansion.</p>
-    <div class="gtm-actions">
-      <a class="gtm-btn gtm-btn-primary" href="mailto:patrick@iconic.onl?subject=AI%20Sales%20%2F%20GTM%20Role">EMAIL PATRICK</a>
-      <a class="gtm-btn gtm-btn-ghost" href="https://www.linkedin.com/in/becomeiconic/" rel="noopener">LINKEDIN</a>
-      <a class="gtm-btn gtm-btn-ghost" href="https://github.com/pbchrist" rel="noopener">GITHUB</a>
-    </div>
+  <header class="site-header">
+    <a class="brand gtm-brand-lockup" href="#top" aria-label="Patrick Christell GTM home">
+      <span class="gtm-brand-name">PATRICK CHRISTELL</span>
+      <span class="gtm-brand-tag">AI GTM &amp; SE</span>
+    </a>
+    <nav class="nav" aria-label="Candidate navigation">
+      <a href="#live">Live 3090 Demo</a>
+      <a href="#compound">The Thesis</a>
+      <a href="#proof">Commercial Proof</a>
+      <a href="#technical">Architecture</a>
+      <a href="#target-roles">Hire Me</a>
+    </nav>
+    <a class="header-cta" href="mailto:patrick@iconic.onl?subject=AI%20Sales%20%2F%20GTM%20Role">EMAIL PATRICK</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav">MENU</button>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="#live">Live 3090 Demo</a>
+      <a href="#compound">Compounding Thesis</a>
+      <a href="#proof">Commercial Proof</a>
+      <a href="#technical">Technical Architecture</a>
+      <a href="#target-roles">Target Roles</a>
+      <a href="mailto:patrick@iconic.onl?subject=AI%20Sales%20%2F%20GTM%20Role">patrick@iconic.onl</a>
+      <a href="https://www.linkedin.com/in/becomeiconic/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/pbchrist" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
 
-    <div class="gtm-stats" aria-label="Key commercial proof">
-      <div class="gtm-stat">
-        <strong>12 Years</strong>
-        <span>B2B commercial sales, enterprise consulting, and partner-level client delivery.</span>
+  <main id="top">
+    <section class="hero hero-offers hero-knight-layout section-shell gtm-hero-shell">
+      <div class="hero-copy" data-reveal>
+        <p class="gtm-eyebrow"><span class="live-dot"></span> SEATTLE, WA · US CITIZEN · REMOTE OR RELOCATION · AVAILABLE IN 1 WEEK</p>
+        <h1 class="gtm-h1">Close complex AI deals.<br><em>Prove it live on the call.</em></h1>
+        <p class="hero-problem">Most AI sellers read a slide deck. <strong>I run live systems in front of CTOs and buyers.</strong></p>
+        <p class="hero-buyer">Founder-led B2B seller and former consulting partner with 12 years of full-cycle enterprise sales and delivery. I own the entire commercial arc: outbound signal intelligence, executive discovery, live local-AI demos, scoping, pricing, negotiation, and multi-account expansion.</p>
+        <div class="hero-actions hero-actions-threaded">
+          <a class="button button-primary" href="mailto:patrick@iconic.onl?subject=AI%20Sales%20%2F%20GTM%20Role">EMAIL PATRICK</a>
+          <a class="button button-ghost" href="#live">INTERROGATE MY LIVE AI ↓</a>
+        </div>
+        <p class="gtm-sublinks">
+          <a href="https://www.linkedin.com/in/becomeiconic/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <span>·</span>
+          <a href="https://github.com/pbchrist" target="_blank" rel="noopener">GitHub ↗</a>
+          <span>·</span>
+          <a href="/research/dealership-pricing-intelligence/">Published Pricing Paper ↗</a>
+        </p>
       </div>
-      <div class="gtm-stat">
-        <strong>5 Dealerships</strong>
-        <span>Expanded one competitor-pricing question into ongoing daily monitoring and 3 executive briefings weekly.</span>
+      <figure class="hero-knight" aria-hidden="true">
+        <img src="/hero-knight-gold.webp" srcset="/hero-knight-gold-600.webp 600w, /hero-knight-gold.webp 1000w" sizes="(min-width: 1180px) 45vw, 92vw" width="1000" height="841" alt="" fetchpriority="high" />
+      </figure>
+    </section>
+
+    <section class="section-shell gtm-metrics-band" aria-label="Commercial headline metrics">
+      <div class="gtm-stats" data-reveal>
+        <div class="gtm-stat">
+          <strong>12 Years</strong>
+          <span>Full-cycle B2B commercial sales, enterprise consulting, and partner-level client delivery.</span>
+        </div>
+        <div class="gtm-stat">
+          <strong>$4,472 / Truck</strong>
+          <span>Pricing gap surfaced in discovery—expanded one question into a 5-dealership intelligence account.</span>
+        </div>
+        <div class="gtm-stat">
+          <strong>0 → 1 Launch</strong>
+          <span>Built Sourcing-as-a-Service at Aspirant: commercial offer, pricing, KPIs, team hiring, and C-suite close.</span>
+        </div>
+        <div class="gtm-stat">
+          <strong>1,445 Leads / Wk</strong>
+          <span>Led a 10-person outbound team at Avanade; lifted response rates 16% at LTK and 3× with video outreach.</span>
+        </div>
       </div>
-      <div class="gtm-stat">
-        <strong>0 to 1 Launch</strong>
-        <span>Built Sourcing-as-a-Service at Aspirant: commercial offer, KPIs, team hiring, and multi-account delivery.</span>
+    </section>
+
+    <section id="live" class="section-shell live-section gtm-live-section" data-demo-url="https://patrick-beastmaster.tailf32530.ts.net">
+      <div class="section-kicker" data-reveal><span class="live-dot"></span> LIVE SE PROOF · RUNNING ON MY LOCAL RTX 3090 IN SEATTLE</div>
+      <div class="section-heading split-heading direct-heading" data-reveal>
+        <h2>INTERROGATE MY<br><em>LIVE LOCAL AI.</em></h2>
+        <p>Don't take a résumé's word for technical fluency. This is the exact live local-AI environment I put in front of skeptical owners and engineering leaders. Pick either sample business—a law firm or a supply company—and ask it a hard operational question.</p>
       </div>
-      <div class="gtm-stat">
-        <strong>1,445 Leads / Wk</strong>
-        <span>Led a 10-person outbound team at Avanade; lifted response rates 16% at LTK and 3x with video outreach.</span>
+      <div class="live-frame gtm-live-frame" id="liveFrame" data-reveal>
+        <div class="live-wait" id="liveWait"><span class="live-dot"></span> Connecting to local RTX 3090 inference server…</div>
       </div>
-    </div>
-  </section>
+      <p class="compound-note live-callback" id="liveCallback" data-reveal hidden>Every interaction teaches it something. After <b id="liveConv">0</b> conversations, it has figured out <b id="liveConn">0</b> connections nobody told it—like the law firm's partners deferring a software renewal until after the cancellation deadline. Ask it something and watch it compound.</p>
+      <div class="pricing-terms" data-reveal>
+        <div class="pricing-actions">
+          <a class="button button-primary" href="mailto:patrick@iconic.onl?subject=Interview%20%E2%80%94%20AI%20Sales%20%2F%20SE">LET'S TALK ABOUT YOUR PIPELINE</a>
+          <a class="button button-ghost" href="#compound">SEE THE COMPOUNDING THESIS ↓</a>
+        </div>
+      </div>
+    </section>
 
-  <section class="gtm-section" id="track-record" aria-labelledby="trackTitle">
-    <p class="gtm-kicker">Commercial Track Record</p>
-    <h2 id="trackTitle">Full-cycle selling and enterprise delivery</h2>
-    <div class="gtm-grid">
-      <article class="gtm-card">
-        <h3>ICONIC</h3>
-        <p class="gtm-meta">Principal, Private AI &amp; Business Intelligence · Jan 2023 to Present</p>
-        <ul>
-          <li><strong>Full-cycle founder-led sales:</strong> Target accounts, research decision-makers, run personalized multichannel outbound (email and LinkedIn), and convert cold conversations into discovery calls, live demos, proposals, and paid engagements.</li>
-          <li><strong>Account expansion from discovery:</strong> Turned an auto dealership owner's single competitor-pricing question into an ongoing intelligence engagement covering five dealerships. Surfaced a $4,472 average pricing gap across comparable trucks versus the owner's $500 to $800 estimate, and caught a live website pricing error corrected within two days. <a href="/research/dealership-pricing-intelligence/">Read the published methodology paper</a>.</li>
-          <li><strong>Outbound signal intelligence:</strong> Built a nightly prospecting engine for a professional-services client that detects early buying signals, qualifies target accounts, maps decision-makers, and recommends tailored pitches before demand hits public job boards.</li>
-        </ul>
-      </article>
+    <section id="compound" class="section-shell gtm-compound-section">
+      <div class="section-kicker" data-reveal>THE COMMERCIAL NARRATIVE · HOW I WIN SKEPTICAL BUYERS</div>
+      <div class="section-heading split-heading direct-heading" data-reveal>
+        <h2>RENTED AI FORGETS.<br><em>COMPOUNDING CLOSES DEALS.</em></h2>
+        <p>Enterprise buyers are exhausted by generic AI pitches. Below is the interactive visual argument I use in executive discovery to reframe AI from a disposable commodity into a compounding moat—synced live to whichever business you selected in the demo above.</p>
+      </div>
+      <div class="gtm-ci-shell" data-reveal>
+        <iframe id="ciFrame" class="ci-frame" src="/compounding-widget.html?v=20261118e" title="Compounding intelligence interactive story" loading="eager" scrolling="no"></iframe>
+      </div>
+    </section>
 
-      <article class="gtm-card">
-        <h3>Hire4ce</h3>
-        <p class="gtm-meta">Partner, Talent Intelligence &amp; Technical Sourcing · Oct 2014 to Dec 2022</p>
-        <ul>
-          <li><strong>Aspirant (New Service Line Launch):</strong> Built Sourcing-as-a-Service from zero, defining the commercial offer, client packaging, KPIs, and delivery model; hired and trained the team, managed multiple enterprise accounts, and closed a confidential global C-suite search.</li>
-          <li><strong>Avanade &amp; LTK (Outbound &amp; Team Leadership):</strong> Led a 10-person outbound team generating 1,445 leads and 15 qualified submittals weekly; redesigned messaging to lift responses 16% and piloted video outreach that tripled engagement.</li>
-          <li><strong>Cruise &amp; Tillster (Executive Alignment):</strong> Reduced time-to-hire 13% and time-to-fill 20% at Cruise; raised hiring-manager acceptance 44% and internal referrals 15% at Tillster.</li>
-          <li><strong>Grindr (Executive Positioning):</strong> Built persuasive market positioning to maintain hiring continuity through a $260 million acquisition.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+    <section id="proof" class="section-shell proof-section proof-feature use-case-section">
+      <div class="section-kicker" data-reveal>COMMERCIAL TRACK RECORD · FULL-CYCLE &amp; EXPANSION</div>
+      <div class="section-heading split-heading direct-heading" data-reveal>
+        <h2>DISCOVERY TO<br><em>MULTI-ACCOUNT EXPANSION.</em></h2>
+        <p>Turning ambiguous operational problems into quantified ROI, working proof, and recurring enterprise relationships.</p>
+      </div>
+      <div class="case" data-reveal>
+        <div class="case-story">
+          <p class="case-label"><span class="live-dot"></span> ICONIC · Principal (Jan 2023 – Present) · Flagship Account Expansion</p>
+          <h3>From one pricing question to a 5-dealership intelligence account.</h3>
+          <p>An auto dealership owner thought a rival was undercutting him by $500–$800 on comparable trucks. I built an autonomous competitive-intelligence system tracking every VIN across six competing dealerships—proving the real gap was <strong>$4,472 across 20 of 22 comparable vehicles</strong>.</p>
+          <p>That single discovery proof converted into an ongoing engagement covering five dealerships with daily inventory surveillance, three executive briefings weekly, and a published 46-day longitudinal pricing study (9,490 vehicle-days, permutation tests, discrete-time hazard models).</p>
+          <p class="case-verdict"><span>The owner's verdict</span>“Exceptional.”</p>
+        </div>
+        <div class="case-list">
+          <p class="case-label">Commercial outcomes delivered</p>
+          <ul class="sv-list sv-plain">
+            <li><b>Quantified the unseen gap.</b>Surfaced a $4,472 average pricing disadvantage versus the owner's $500–$800 intuition.</li>
+            <li><b>Caught a live revenue leak.</b>Flagged a pricing error on the dealership's own website that staff corrected within two days.</li>
+            <li><b>Published methodology proof.</b><a class="gtm-inline-link" href="/research/dealership-pricing-intelligence/">Read the VIN-Level Pricing Intelligence Paper ↗</a></li>
+          </ul>
+        </div>
+      </div>
 
-  <section class="gtm-section" id="technical" aria-labelledby="techTitle">
-    <p class="gtm-kicker">Technical Credibility</p>
-    <h2 id="techTitle">Comfortable in the room with engineers and buyers</h2>
-    <div class="gtm-grid">
-      <article class="gtm-card">
-        <h3>Buyer-facing AI implementation</h3>
-        <p>I scope and demo live LLM, agent, and competitive-intelligence deployments directly with technical and executive buyers. I run private local-model stacks, fine-tune open models, and build automated outbound signal and data-reconciliation workflows so discovery calls turn into working proof fast.</p>
-      </article>
-      <article class="gtm-card">
-        <h3>Public code and live systems</h3>
-        <ul>
-          <li><strong>ICONIC Workforce (private client runtime):</strong> zero-dependency Python local-first agent runtime with bounded tool sandboxing (no shell/filesystem escape), auditable tool traces, zero cloud fallback, and an isolated demo environment.</li>
-          <li><a href="https://github.com/pbchrist/talent-market-map" rel="noopener">talent-market-map</a>: maps adjacent talent pools that title searches miss without scraping or storing candidate data.</li>
-          <li><a href="https://github.com/pbchrist/narrative_heuristics" rel="noopener">narrative_heuristics</a>: AI analysis system where structured personas generate explicit evaluation rules and test them on real data.</li>
-          <li><a href="/research/dealership-pricing-intelligence/">VIN-Level Pricing Intelligence Paper</a>: 46-day longitudinal study across 6 competing dealers (9,490 vehicle-days, permutation tests, discrete-time hazard models).</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+      <div class="of-grid of-3 gtm-proof-grid" data-reveal>
+        <article class="of-step">
+          <span>HIRE4CE · PARTNER (2014 – 2022) · ASPIRANT</span>
+          <h3>0-to-1 Commercial Service Line Launch.</h3>
+          <p>Built Sourcing-as-a-Service from zero: defined the commercial offer, packaging, KPIs, and software stack; hired and trained delivery teams; managed multiple enterprise accounts; and closed a confidential global C-suite search.</p>
+        </article>
+        <article class="of-step">
+          <span>AVANADE &amp; LTK · OUTBOUND &amp; LEADERSHIP</span>
+          <h3>1,445 Leads/Wk &amp; 3× Video Engagement.</h3>
+          <p>Led a 10-person outbound team at Avanade generating 1,445 sourced leads and 15 qualified submittals weekly. Rewrote technical outreach at LTK to lift response rates 16%, and piloted video outreach that tripled engagement.</p>
+        </article>
+        <article class="of-step">
+          <span>CRUISE, TILLSTER &amp; GRINDR · EXECUTIVE ALIGNMENT</span>
+          <h3>Measurable Velocity Under High Stakes.</h3>
+          <p>Cut time-to-hire 13% and time-to-fill 20% for Cruise's Simulation Group; lifted hiring-manager acceptance 44% and referrals 15% at Tillster; built executive market positioning to hold hiring steady through Grindr's $260M acquisition.</p>
+        </article>
+      </div>
+    </section>
 
-  <section class="gtm-section" id="target-roles" aria-labelledby="rolesTitle">
-    <p class="gtm-kicker">Next Role</p>
-    <h2 id="rolesTitle">Where I add value on day one</h2>
-    <p class="gtm-deck">Looking to join an AI team full-time where founder-led commercial grit, consultative discovery, and hands-on AI fluency directly drive pipeline and revenue.</p>
-    <div class="gtm-chips" aria-label="Target role types">
-      <span class="gtm-chip">Founding Account Executive</span>
-      <span class="gtm-chip">AI Solutions Consultant / SE</span>
-      <span class="gtm-chip">Account Executive (AI / GTM)</span>
-      <span class="gtm-chip">GTM Partnerships &amp; BD</span>
-      <span class="gtm-chip">Available in 1 week</span>
-      <span class="gtm-chip">No visa sponsorship required</span>
-    </div>
-  </section>
+    <section id="technical" class="section-shell gtm-tech-section">
+      <div class="section-kicker" data-reveal>TECHNICAL CREDIBILITY · ZERO HAND-WAVING WITH CTOS</div>
+      <div class="section-heading split-heading direct-heading" data-reveal>
+        <h2>FLUENT WITH<br><em>ENGINEERS AND BUYERS.</em></h2>
+        <p>I don't wait two weeks for an SE to tell me whether a prospect's architecture is feasible. I scope, build, and benchmark private AI systems myself—so discovery calls move straight to working proof.</p>
+      </div>
+
+      <div class="gtm-tech-grid" data-reveal>
+        <article class="gtm-tech-card">
+          <span class="gtm-badge">PRIVATE CLIENT RUNTIME</span>
+          <h3>ICONIC Workforce</h3>
+          <p>Zero-dependency Python local-first agent runtime (~943 LOC, 14/14 unit tests passing). Loopback-only execution, bounded tool sandboxing (document search/read, calculator, artifact storage—no shell or filesystem escape), auditable tool traces, Ollama cloud-model filtering, and an isolated SQLite demo server.</p>
+        </article>
+        <article class="gtm-tech-card">
+          <span class="gtm-badge">OUTBOUND SIGNAL ENGINE</span>
+          <h3>Pre-Intent Pipeline Intelligence</h3>
+          <p>Built a nightly prospecting engine for a professional-services client that reads building permits, federal contracts, and company signals to qualify target accounts, map decision-makers, and recommend tailored pitches before demand hits public job boards.</p>
+        </article>
+        <article class="gtm-tech-card">
+          <span class="gtm-badge">OPEN-SOURCE &amp; RESEARCH</span>
+          <h3>Inspectable Public Code</h3>
+          <ul class="gtm-code-list">
+            <li><a href="https://github.com/pbchrist/talent-market-map" target="_blank" rel="noopener">talent-market-map ↗</a> — maps adjacent talent pools that title searches miss without scraping or storing candidate data.</li>
+            <li><a href="https://github.com/pbchrist/narrative_heuristics" target="_blank" rel="noopener">narrative_heuristics ↗</a> — structured AI personas that generate explicit evaluation rules and test them on real data.</li>
+            <li><a href="/research/dealership-pricing-intelligence/">Dealership Pricing Paper ↗</a> — 46-day longitudinal study across 6 dealers (9,490 vehicle-days).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="target-roles" class="section-shell gtm-hire-section">
+      <div class="gtm-hire-box" data-reveal>
+        <div class="gtm-hire-copy">
+          <p class="gtm-eyebrow">NEXT ROLE · READY TO CONTRIBUTE ON DAY ONE</p>
+          <h2>Bring a builder's depth to <em>your revenue team.</em></h2>
+          <p>Looking to join a high-conviction AI team full-time where founder-led commercial grit, sharp executive discovery, and hands-on technical fluency directly close pipeline and expand accounts.</p>
+          <div class="gtm-chips" aria-label="Target role types">
+            <span class="gtm-chip">Founding Account Executive</span>
+            <span class="gtm-chip">AI Solutions Consultant / SE</span>
+            <span class="gtm-chip">Enterprise AI Account Executive</span>
+            <span class="gtm-chip">GTM Partnerships &amp; BD</span>
+            <span class="gtm-chip">Available in 1 week</span>
+            <span class="gtm-chip">US Citizen · No sponsorship</span>
+          </div>
+        </div>
+        <div class="gtm-hire-cta">
+          <a class="button button-primary" href="mailto:patrick@iconic.onl?subject=AI%20Sales%20%2F%20GTM%20Role">EMAIL PATRICK@ICONIC.ONL</a>
+          <a class="button button-ghost" href="https://www.linkedin.com/in/becomeiconic/" target="_blank" rel="noopener">VIEW LINKEDIN ↗</a>
+          <a class="button button-ghost" href="https://github.com/pbchrist" target="_blank" rel="noopener">VIEW GITHUB ↗</a>
+          <p class="gtm-hire-note">Direct inbox · Replies same day · Seattle, WA</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="gtm-foot">
-    <span>Patrick Christell · Seattle, WA</span>
-    <span><a href="mailto:patrick@iconic.onl">patrick@iconic.onl</a> · <a href="https://www.linkedin.com/in/becomeiconic/" rel="noopener">LinkedIn</a> · <a href="https://github.com/pbchrist" rel="noopener">GitHub</a></span>
+    <div class="gtm-foot-inner">
+      <span>Patrick Christell · Seattle, WA · AI Sales, Founding AE &amp; Solutions Consulting</span>
+      <span>
+        <a href="mailto:patrick@iconic.onl">patrick@iconic.onl</a> ·
+        <a href="https://www.linkedin.com/in/becomeiconic/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/pbchrist" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
   </footer>
-</main>
 
+  <a class="sticky-cta" id="stickyCta" href="mailto:patrick@iconic.onl?subject=AI%20Sales%20%2F%20GTM%20Role" aria-hidden="true" tabindex="-1">EMAIL PATRICK →</a>
+
+  <script src="/app.js?v=20261116a" defer></script>
+  <script>
+    // Live RTX 3090 demo: load straight away; sync workspace selection with the Compounding Intelligence widget below.
+    (function () {
+      var sec = document.getElementById('live'); if (!sec) return;
+      var url = (sec.getAttribute('data-demo-url') || '').replace(/\/$/, '');
+      var box = document.getElementById('liveFrame');
+      var settled = false;
+      function fallback() {
+        if (settled) return; settled = true;
+        box.innerHTML = '<div class="live-off"><strong>The live demo isn\'t loading in this frame.</strong><p>It runs on my local RTX 3090 in Seattle. Open it directly in a new tab, or email me to walk through it live.</p><div class="live-off-actions">' +
+          (url ? '<a class="button button-ghost" href="' + url + '/" target="_blank" rel="noopener">OPEN LIVE DEMO ↗</a>' : '') +
+          '<a class="button button-primary" href="mailto:patrick@iconic.onl?subject=Live%20AI%20Demo">EMAIL PATRICK →</a></div></div>';
+      }
+      if (!url) { fallback(); return; }
+      if (window.matchMedia('(max-width: 899px)').matches) {
+        settled = true;
+        box.className = 'live-card-wrap';
+        box.innerHTML = '<a class="live-card" href="' + url + '/?back=1"><span class="live-dot"></span>LAUNCH LIVE 3090 DEMO ↗</a>';
+        return;
+      }
+      var frame = document.createElement('iframe');
+      frame.src = url + '/?embed=1';
+      frame.title = 'Patrick Christell live local-AI demo';
+      frame.setAttribute('allow', 'clipboard-write; local-network; local-network-access');
+      frame.className = 'is-loading';
+      box.appendChild(frame);
+      function tellWidget(ws) {
+        var f = document.getElementById('ciFrame');
+        if (f && f.contentWindow && ws) f.contentWindow.postMessage({ source: 'iconic-site', type: 'setBusiness', ws: ws }, '*');
+      }
+      var savedWs = null; try { savedWs = sessionStorage.getItem('iconic.ws'); } catch (err) {}
+      var ci = document.getElementById('ciFrame');
+      if (ci && savedWs) ci.addEventListener('load', function () { tellWidget(savedWs); });
+      if (savedWs) setTimeout(function () { tellWidget(savedWs); }, 1500);
+      window.addEventListener('message', function (e) {
+        if (e.origin === url && e.data && e.data.source === 'iconic-demo' && e.data.type === 'ws') {
+          try { sessionStorage.setItem('iconic.ws', e.data.ws); } catch (err) {}
+          tellWidget(e.data.ws);
+          return;
+        }
+        if (e.origin !== url || !e.data || e.data.source !== 'iconic-demo' || e.data.type !== 'ready' || settled) return;
+        settled = true;
+        frame.className = '';
+        var w = document.getElementById('liveWait'); if (w) w.remove();
+      });
+      setTimeout(fallback, 40000);
+    })();
+
+    // Live learned connection/conversation count from Beastmaster
+    (function () {
+      var sec = document.getElementById('live'), out = document.getElementById('liveCallback');
+      var url = sec && (sec.getAttribute('data-demo-url') || '').replace(/\/$/, ''); if (!url || !out) return;
+      function poll() {
+        fetch(url + '/api/status', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
+          var l = s.learned || {}; if (typeof l.connections !== 'number') return;
+          document.getElementById('liveConn').textContent = l.connections.toLocaleString('en-US');
+          document.getElementById('liveConv').textContent = (l.conversations || 0).toLocaleString('en-US');
+          out.hidden = false;
+        }).catch(function () {});
+      }
+      poll(); setInterval(function () { if (!document.hidden) poll(); }, 20000);
+    })();
+  </script>
 </body>
 </html>
