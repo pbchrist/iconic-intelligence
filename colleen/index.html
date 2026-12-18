@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Colleen's Job Search System | ICONIC</title>
+<meta name="description" content="Private system brief for Colleen Bjurstrom and Jordan Welch: how the automated job search runs, how often it checks, and what is needed to go live.">
+<meta name="theme-color" content="#070813">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+  :root {
+    --ink: #070813;
+    --ink-2: #0b0d1a;
+    --ink-3: #11152a;
+    --pearl: #f3f0e7;
+    --muted: #a8adc7;
+    --accent: #929cff;
+    --accent-2: #c0c6ff;
+    --line: rgba(243, 240, 231, 0.12);
+    --line-strong: rgba(243, 240, 231, 0.22);
+    --success: #b9ffd2;
+    --danger: #ff9fba;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--pearl);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  header.bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(7, 8, 19, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  .mark {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+    color: var(--pearl);
+    text-transform: uppercase;
+  }
+  .mark span {
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    margin-left: 8px;
+  }
+  nav.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  nav.chips a {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--ink-2);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  nav.chips a:hover {
+    color: var(--pearl);
+    border-color: var(--line-strong);
+    text-decoration: none;
+  }
+
+  .hero {
+    padding: 56px 0 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .meta-row strong { color: var(--pearl); font-weight: 600; }
+  .pill-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--success);
+    font-weight: 600;
+  }
+  .pill-live::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.03;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    color: var(--pearl);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent-2);
+  }
+  .intro {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 720px;
+    margin: 0 0 28px;
+  }
+
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 26px;
+    line-height: 1.15;
+    color: var(--pearl);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .stat-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  section.block {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section.block:last-of-type { border-bottom: 0; }
+
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.08;
+    margin: 0 0 14px;
+    color: var(--pearl);
+  }
+  h2 em { font-style: italic; color: var(--accent-2); }
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--pearl);
+  }
+  p { margin: 0 0 14px; color: var(--muted); }
+  p strong { color: var(--pearl); }
+
+  .panel {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 18px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .card.highlight {
+    background: var(--ink-3);
+    border-color: var(--line-strong);
+  }
+  .card ul {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+  .card li { margin-bottom: 8px; }
+  .card li strong { color: var(--pearl); }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    align-items: start;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step p:last-child { margin-bottom: 0; }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--ink-3);
+    border: 1px solid var(--line);
+    color: var(--pearl);
+  }
+  .tag.ok { color: var(--success); border-color: rgba(185, 255, 210, 0.25); }
+  .tag.stop { color: var(--danger); border-color: rgba(255, 159, 186, 0.25); }
+
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  table.spec th, table.spec td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 14px;
+  }
+  table.spec th {
+    color: var(--pearl);
+    font-weight: 600;
+    width: 28%;
+    background: var(--ink-3);
+  }
+  table.spec td { color: var(--muted); }
+  table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
+
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .need {
+    background: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .need-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .need-head h3 { margin: 0; }
+  .need-req {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--danger);
+  }
+  .need ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+  .need li { margin-bottom: 6px; }
+  .need li strong { color: var(--pearl); }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: center;
+  }
+  button.btn {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--pearl);
+    color: var(--ink);
+  }
+  button.btn:hover { opacity: 0.92; }
+  .copy-note {
+    font-size: 13px;
+    color: var(--success);
+    min-height: 20px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .status-box {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .status-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .status-label.done { color: var(--success); }
+  .status-label.next { color: var(--accent-2); }
+
+  footer {
+    padding: 32px 0 56px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .status-grid { grid-template-columns: 1fr; }
+    table.spec th { width: 38%; }
+  }
+  @media (max-width: 480px) {
+    .glance { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 10px; }
+    table.spec, table.spec tbody, table.spec tr, table.spec th, table.spec td {
+      display: block;
+      width: 100%;
+    }
+    table.spec th {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+    table.spec td { padding-top: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="mark">ICONIC <span>Private Brief: Colleen Bjurstrom</span></div>
+    <nav class="chips" aria-label="Sections">
+      <a href="#schedule">Polling</a>
+      <a href="#flow">How clicks trigger action</a>
+      <a href="#machine">On my machine</a>
+      <a href="#market">Market reality</a>
+      <a href="#needed">What I need from Colleen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="meta-row">
+        <span>Prepared for <strong>Colleen Bjurstrom &amp; Jordan Welch</strong></span>
+        <span>Updated <strong>December 18, 2026</strong></span>
+        <span class="pill-live">Dry-run verified, ready for Colleen's inputs</span>
+      </div>
+      <h1>Colleen's job search, <em>running on autopilot</em> with her hand on the switch.</h1>
+      <p class="intro">This is a private system running on Patrick's computer in Seattle. Every two hours it checks fresh openings, filters out bad fits, sends Colleen one clean morning email with three buttons per job, and only applies to the roles she taps.</p>
+
+      <div class="glance">
+        <div class="stat-card">
+          <b>Every 2 hrs</b>
+          <span>Automatic scan on HiringCafe, 12 times a day, around the clock.</span>
+        </div>
+        <div class="stat-card">
+          <b>1 morning email</b>
+          <span>Each match gets 3 taps: View Job, Apply, or Remove.</span>
+        </div>
+        <div class="stat-card">
+          <b>0 blind blasts</b>
+          <span>Nothing submits without Colleen's tap. Hard stops on logins or CAPTCHAs.</span>
+        </div>
+        <div class="stat-card">
+          <b>Private box</b>
+          <span>Runs on Patrick's dedicated Linux workstation in its own isolated folder.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="schedule">
+    <div class="wrap">
+      <p class="kicker">01 / Polling cadence</p>
+      <h2>How often it checks, <em>and what it looks for.</em></h2>
+      <p>Good jobs in Seattle and remote HR roles get buried in applicants within the first few hours. Checking once a week misses the window. The scanner runs continuously so fresh postings land in Colleen's morning digest while they are still open.</p>
+
+      <table class="spec">
+        <tbody>
+          <tr>
+            <th>Scan schedule</th>
+            <td><strong>Every 2 hours</strong> (12 sweeps per day). Each sweep pulls newly posted roles, checks how many hours ago they went live, and skips anything already seen or dismissed.</td>
+          </tr>
+          <tr>
+            <th>Source &amp; links</th>
+            <td>Scans HiringCafe and follows each listing straight to the <strong>real employer application page</strong> (Workday, Greenhouse, Lever, company career portals) rather than dead aggregator links.</td>
+          </tr>
+          <tr>
+            <th>Geography</th>
+            <td><strong>Seattle &amp; Eastside</strong> (50-mile radius covering Bothell to Tacoma), <strong>Bellingham</strong> (30-mile radius), and <strong>Remote</strong>.</td>
+          </tr>
+          <tr>
+            <th>Target lanes</th>
+            <td>HR Generalist, HR Specialist, HR Partner, People Operations, Learning &amp; Development / Training, Employee Experience, and Operations / Events roles where managing a team of 14 and hospitality experience carry weight.</td>
+          </tr>
+          <tr>
+            <th>Hard exclusions</th>
+            <td>Automatically drops <strong>HR Business Partner (HRBP)</strong> roles, <strong>Payroll-only</strong> roles, and senior executive tracks outside the 0 to 4 years HR / ~$80k band.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="flow">
+    <div class="wrap">
+      <p class="kicker">02 / Event-driven flow</p>
+      <h2>Nothing happens until <em>Colleen taps a button.</em></h2>
+      <p>The system is event-driven: background scanning and application filing are completely separate. Scanning runs automatically; applying only fires when Colleen clicks <strong>Apply</strong> in her morning email.</p>
+
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Background sweep logs new matches</h3>
+            <p>Every 2 hours the scanner gathers fresh listings matching her titles, locations, and exclusions, removes duplicates, and saves them to Colleen's private ledger.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Morning digest hits her inbox</h3>
+            <p>Once a morning she gets one clean email with the new openings. Each card has the title, company, location, posting age, and three buttons: <strong>View Full JD</strong>, <strong>Apply</strong>, and <strong>Remove</strong>.</p>
+            <div class="tag-row">
+              <span class="tag">View Full JD: opens employer site</span>
+              <span class="tag ok">Apply: queues tailored application</span>
+              <span class="tag stop">Remove: hides permanently</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Her tap sends a signed event straight to Patrick's computer</h3>
+            <p>Each Apply and Remove button carries a unique cryptographic signature tied to that exact job. Tapping Remove marks the job closed immediately. Tapping Apply drops that job into the active apply queue.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Tailored resume &amp; guided form fill</h3>
+            <p>For every queued job, the system picks the closest base resume lane, tunes the wording to the job description using only verified facts from Colleen's real career, fills the employer form, and records the submission in her tracker.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">05</div>
+          <div>
+            <h3>Built-in safety stops</h3>
+            <p>If an employer site puts up a CAPTCHA, requires creating a new password-protected account, or asks a custom essay question not covered by her real background, the runner <strong>pauses and alerts her</strong>. It never guesses and never invents experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="machine">
+    <div class="wrap">
+      <p class="kicker">03 / Where it runs</p>
+      <h2>Running locally on <em>Patrick's workstation.</em></h2>
+      <p>This does not live on some third-party job-bot subscription that resells resumes or gets flagged by every employer portal. It runs on Patrick's own always-on Linux machine in Seattle.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dedicated &amp; isolated</h3>
+          <ul>
+            <li><strong>Private folder:</strong> Colleen's profile, resume lanes, seen jobs, and application log live in an isolated workspace separate from everything else on the machine.</li>
+            <li><strong>Real browser, read-only scanning:</strong> The scanner uses a real browser session with human-paced delays, never signs into accounts during scanning, and stops immediately if any site asks for a human check.</li>
+            <li><strong>Full audit trail:</strong> Every job seen, skipped, removed, queued, or submitted is logged with timestamps and the exact employer URL.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Current build status (Dec 18)</h3>
+          <div class="status-grid" style="grid-template-columns: 1fr; margin-top: 10px;">
+            <div class="status-box">
+              <div class="status-label done">Built &amp; verified</div>
+              <strong>HiringCafe scanner &amp; filters</strong>
+              <p style="margin: 4px 0 0; font-size: 13px;">Dry-run completed across Seattle + Remote HR Generalist queries with real employer URLs resolved.</p>
+            </div>
+            <div class="status-box">
+              <div class="status-label done">Built &amp; verified</div>
+              <strong>3-button morning digest &amp; click listener</strong>
+              <p style="margin: 4px 0 0; font-size: 13px;">HTML + plain-text email preview and signed Apply/Remove click handler built and tested locally.</p>
+            </div>
+            <div class="status-box">
+              <div class="status-label next">Next after Colleen's inputs</div>
+              <strong>Multi-lane resumes, tracker sheet &amp; apply runner</strong>
+              <p style="margin: 4px 0 0; font-size: 13px;">Locked to her verified facts, connected to a shared Google Sheet tracker, and switched on after one live inbox test.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="market">
+    <div class="wrap">
+      <p class="kicker">04 / Honest strategy</p>
+      <h2>Where the real traction is <em>in Seattle &amp; Tacoma.</em></h2>
+      <p>No sugarcoating: the HR job market right now rewards precision, not volume. Setting expectations cleanly up front saves weeks of frustration.</p>
+
+      <div class="grid-2">
+        <div class="card highlight">
+          <h3>Primary lane: Local &amp; hybrid ($75k to $85k)</h3>
+          <p><strong>Seattle, Eastside, Bothell to Tacoma, and Bellingham.</strong> Local employers get a fraction of the noise that remote postings get. Colleen's real differentiators (managing a team of 14, teaching and training, hospitality and resort operations, people coordination) read strongly for:</p>
+          <ul>
+            <li><strong>HR Generalist &amp; HR Specialist</strong> at mid-size local companies</li>
+            <li><strong>Learning &amp; Development / Training</strong> and onboarding roles</li>
+            <li><strong>Employee Experience, People Ops &amp; Operations</strong> in hospitality, multi-site, or service businesses</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Secondary lane: Remote HR Generalist (reach)</h3>
+          <p>Remote corporate HR Generalist listings regularly draw hundreds of applicants within hours, including laid-off senior HR managers. We still scan and surface the freshest ones as <strong>long-shot swings</strong>, but we do not build the whole plan around them.</p>
+          <ul>
+            <li><strong>Multi-lane resumes:</strong> Instead of forcing one resume into every posting, we keep 2 to 3 focused base versions and tailor from the closest lane per role.</li>
+            <li><strong>Speed advantage:</strong> Catching a local posting inside 2 hours puts Colleen at the top of the recruiter's pile before it gets crowded.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="needed">
+    <div class="wrap">
+      <p class="kicker">05 / Go-live checklist</p>
+      <h2>What Patrick needs <em>from Colleen</em> to flip the switch.</h2>
+      <p>Everything technical on the scanning and email side is already built. Send these five items over (even messy bullet points or a voice note is fine) and we will run the first live test to her inbox.</p>
+
+      <div class="checklist">
+        <div class="need">
+          <div class="need-head">
+            <h3>1. Final resume + real numbers</h3>
+            <span class="need-req">Required</span>
+          </div>
+          <ul>
+            <li><strong>Latest resume file</strong> (PDF or Word doc) to use as the source of truth.</li>
+            <li><strong>Concrete wins &amp; numbers</strong> we can safely use when tailoring: managing the team of 14, hiring/onboarding volume, training programs built, scheduling/ops scope, and any HR tools used (Workday, ADP, Gusto, BambooHR, UKG, etc.).</li>
+          </ul>
+        </div>
+
+        <div class="need">
+          <div class="need-head">
+            <h3>2. Email address for the morning digest</h3>
+            <span class="need-req">Required</span>
+          </div>
+          <ul>
+            <li>The exact email address where she wants the morning 3-button digest delivered.</li>
+            <li>Confirm whether she wants applications submitted under that same email or a separate job-search email so employer replies stay clean.</li>
+          </ul>
+        </div>
+
+        <div class="need">
+          <div class="need-head">
+            <h3>3. Guardrails &amp; do-not-apply list</h3>
+            <span class="need-req">Required</span>
+          </div>
+          <ul>
+            <li><strong>Salary floor &amp; target:</strong> Confirm $80k target (and whether $75k is the hard floor).</li>
+            <li><strong>Commute &amp; hybrid comfort:</strong> Max drive time and max days in office for Seattle, Eastside, Bothell to Tacoma, and Bellingham.</li>
+            <li><strong>Blocked companies:</strong> Current employer, past employers, or any industries she wants skipped automatically.</li>
+            <li><strong>Exclusions check:</strong> Confirm hard skips on HRBP and Payroll-only roles, and flag any other titles to drop.</li>
+          </ul>
+        </div>
+
+        <div class="need">
+          <div class="need-head">
+            <h3>4. Standard application form answers</h3>
+            <span class="need-req">Required for auto-apply</span>
+          </div>
+          <ul>
+            <li>Full legal name, phone number, city/state/ZIP, and LinkedIn URL.</li>
+            <li>US work authorization (yes/no) and sponsorship needed (yes/no).</li>
+            <li>Earliest start date / notice period (e.g., 2 weeks).</li>
+            <li>Standard voluntary disclosures preference (most people pick "Prefer not to answer" across gender, race, veteran, and disability).</li>
+          </ul>
+        </div>
+
+        <div class="need">
+          <div class="need-head">
+            <h3>5. Quick live test &amp; green light</h3>
+            <span class="need-req">Final step</span>
+          </div>
+          <p style="margin-bottom: 0;">Once items 1 to 4 are in, Patrick sends one live test digest to Colleen's inbox. She taps one test link on her phone to verify it works, reviews the shared Google Sheet tracker, and gives the word to turn on the 2-hour schedule.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" type="button" id="copyChecklist">Copy checklist to reply</button>
+        <span class="copy-note" id="copyNote" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>ICONIC / Private unlisted page (not indexed by search engines)</span>
+  <span>Prepared December 18, 2026 by Patrick Christell</span>
+</footer>
+
+<script>
+document.getElementById("copyChecklist").addEventListener("click", function () {
+  var text = [
+    "Colleen Job Search Go-Live Inputs:",
+    "1. Resume PDF/Word + key numbers & HR tools used:",
+    "2. Email for morning digest (and application email if different):",
+    "3. Salary floor/target, commute/hybrid limits, and any blocked companies:",
+    "4. Standard form info (phone, city/ZIP, LinkedIn URL, work auth, notice period, EEOC preference):",
+    "5. Good to run the first live test digest? (Yes/No):"
+  ].join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      document.getElementById("copyNote").textContent = "Checklist copied. Paste it straight into a text or email.";
+    });
+  } else {
+    document.getElementById("copyNote").textContent = "Copy blocked by browser. Just reply to items 1 through 5 above.";
+  }
+});
+</script>
+</body>
+</html>
