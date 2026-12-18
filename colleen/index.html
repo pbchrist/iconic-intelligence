@@ -307,23 +307,35 @@
   .btn-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 16px;
     align-items: center;
   }
-  button.btn {
+  button.btn, a.btn {
     appearance: none;
     border: 0;
     border-radius: 10px;
-    padding: 11px 16px;
+    padding: 10px 16px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     background: var(--pearl);
     color: var(--ink);
+    display: inline-block;
+    text-decoration: none;
   }
-  button.btn:hover { opacity: 0.92; }
+  button.btn:hover, a.btn:hover { opacity: 0.92; text-decoration: none; }
+  button.btn.ghost, a.btn.ghost {
+    background: var(--ink-3);
+    color: var(--pearl);
+    border: 1px solid var(--line-strong);
+  }
+  button.btn.small {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
   .copy-note {
     font-size: 13px;
     color: var(--success);
@@ -351,6 +363,84 @@
   .status-label.next { color: var(--accent-2); }
   .status-box p { margin: 4px 0 0; font-size: 13px; }
 
+  /* Connections notepad */
+  .conn-form {
+    background: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pearl);
+  }
+  .field input, .field textarea {
+    width: 100%;
+    background: var(--ink);
+    color: var(--pearl);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: rgba(168, 173, 199, 0.55);
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .conn-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .conn-item {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .conn-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .conn-empty {
+    background: var(--ink-2);
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+  .conn-count {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
   footer {
     padding: 28px 0 48px;
     font-size: 13px;
@@ -364,6 +454,7 @@
   @media (max-width: 780px) {
     .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-2 { grid-template-columns: 1fr; }
+    .field-grid { grid-template-columns: 1fr; }
     table.spec th { width: 34%; }
   }
   @media (max-width: 480px) {
@@ -391,6 +482,7 @@
       <a href="#flow">How it runs</a>
       <a href="#machine">On Patrick's box</a>
       <a href="#market">Market reality</a>
+      <a href="#connections">Connections</a>
       <a href="#needed">What's needed</a>
     </nav>
   </div>
@@ -580,6 +672,47 @@
     </div>
   </section>
 
+  <section class="block" id="connections">
+    <div class="wrap">
+      <h2>Drop in connections as you think of them</h2>
+      <p>Warm introductions beat cold applications every time. Whenever a former coworker, manager, friend, or hospitality contact pops into your head, drop them here. Entries save right in your browser on this device so you can add names over a few days, then copy or email the list to Patrick in one tap so those companies get flagged first.</p>
+
+      <form class="conn-form" id="connForm">
+        <div class="field-grid">
+          <div class="field">
+            <label for="connName">Person's name</label>
+            <input id="connName" type="text" placeholder="e.g. Sarah Chen" required>
+          </div>
+          <div class="field">
+            <label for="connCompany">Company or organization</label>
+            <input id="connCompany" type="text" placeholder="e.g. Nordstrom, Four Seasons, UW">
+          </div>
+          <div class="field">
+            <label for="connRole">Their role / how you know them</label>
+            <input id="connRole" type="text" placeholder="e.g. Former manager, now HR Director">
+          </div>
+          <div class="field">
+            <label for="connLink">LinkedIn or contact info (optional)</label>
+            <input id="connLink" type="text" placeholder="URL, email, or 'have her cell'">
+          </div>
+          <div class="field full">
+            <label for="connNotes">Quick note (optional)</label>
+            <input id="connNotes" type="text" placeholder="e.g. Close friend, happy to intro me to their People team">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit">Add connection</button>
+          <button class="btn ghost" type="button" id="copyConns">Copy list for Patrick</button>
+          <a class="btn ghost" id="emailConns" href="mailto:?subject=Colleen%20-%20Warm%20Connections">Open email draft</a>
+          <span class="copy-note" id="connStatus" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="conn-count" id="connCount"></div>
+      <div id="connList"></div>
+    </div>
+  </section>
+
   <section class="block" id="needed">
     <div class="wrap">
       <h2>What Patrick needs from Colleen to go live</h2>
@@ -652,28 +785,149 @@
 </main>
 
 <footer class="wrap">
-  <span>ICONIC — Private unlisted page (not indexed by search engines)</span>
+  <span>ICONIC / Private unlisted page (not indexed by search engines)</span>
   <span>Prepared December 18, 2026 by Patrick Christell</span>
 </footer>
 
 <script>
-document.getElementById("copyChecklist").addEventListener("click", function () {
-  var text = [
-    "Colleen Job Search Go-Live Inputs:",
-    "1. Resume PDF/Word + key numbers & HR tools used:",
-    "2. Email for morning digest (and application email if different):",
-    "3. Salary floor/target, commute/hybrid limits, and any blocked companies:",
-    "4. Standard form info (phone, city/ZIP, LinkedIn URL, work auth, notice period, EEOC preference):",
-    "5. Good to run the first live test digest? (Yes/No):"
-  ].join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () {
-      document.getElementById("copyNote").textContent = "Checklist copied. Paste it straight into a text or email.";
-    });
-  } else {
-    document.getElementById("copyNote").textContent = "Copy blocked by browser. Just reply to items 1 through 5 above.";
+(function () {
+  var STORAGE_KEY = "colleen_connections_v1";
+  var form = document.getElementById("connForm");
+  var listEl = document.getElementById("connList");
+  var countEl = document.getElementById("connCount");
+  var statusEl = document.getElementById("connStatus");
+  var emailLink = document.getElementById("emailConns");
+
+  function loadConns() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
   }
-});
+
+  function saveConns(items) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+
+  function formatConnsText(items) {
+    if (!items.length) return "No connections added yet.";
+    return "Colleen's Warm Connections (" + items.length + "):\n\n" + items.map(function (c, i) {
+      var head = (i + 1) + ". " + c.name + (c.company ? " (" + c.company + ")" : "");
+      var parts = [];
+      if (c.role) parts.push("Role/relation: " + c.role);
+      if (c.link) parts.push("Contact/link: " + c.link);
+      if (c.notes) parts.push("Notes: " + c.notes);
+      return parts.length ? head + "\n   " + parts.join(" | ") : head;
+    }).join("\n\n");
+  }
+
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  function render() {
+    var items = loadConns();
+    emailLink.href = "mailto:?subject=" + encodeURIComponent("Colleen - Warm Connections") + "&body=" + encodeURIComponent(formatConnsText(items));
+
+    if (!items.length) {
+      countEl.textContent = "";
+      listEl.innerHTML = '<div class="conn-empty">No connections added yet. Add anyone who comes to mind above; they stay saved on this device until you remove them.</div>';
+      return;
+    }
+
+    countEl.textContent = items.length + (items.length === 1 ? " connection saved on this device" : " connections saved on this device");
+    listEl.innerHTML = '<div class="conn-list">' + items.map(function (c) {
+      var meta = [c.role, c.link, c.notes].filter(Boolean).map(esc).join(" · ");
+      return (
+        '<div class="conn-item">' +
+          '<div>' +
+            '<strong>' + esc(c.name) + '</strong>' +
+            (c.company ? ' <span style="color:var(--accent-2)">@ ' + esc(c.company) + '</span>' : '') +
+            (meta ? '<div class="conn-meta">' + meta + '</div>' : '') +
+          '</div>' +
+          '<button class="btn ghost small" type="button" data-del="' + esc(c.id) + '">Remove</button>' +
+        '</div>'
+      );
+    }).join("") + '</div>';
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("connName").value.trim();
+    if (!name) return;
+    var items = loadConns();
+    items.unshift({
+      id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
+      name: name,
+      company: document.getElementById("connCompany").value.trim(),
+      role: document.getElementById("connRole").value.trim(),
+      link: document.getElementById("connLink").value.trim(),
+      notes: document.getElementById("connNotes").value.trim()
+    });
+    saveConns(items);
+    form.reset();
+    document.getElementById("connName").focus();
+    statusEl.textContent = "Saved on this device.";
+    render();
+  });
+
+  listEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-del]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-del");
+    var items = loadConns().filter(function (c) { return c.id !== id; });
+    saveConns(items);
+    statusEl.textContent = "";
+    render();
+  });
+
+  document.getElementById("copyConns").addEventListener("click", function () {
+    var items = loadConns();
+    if (!items.length) {
+      statusEl.textContent = "Add at least one connection first.";
+      return;
+    }
+    var text = formatConnsText(items);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        statusEl.textContent = "Copied. Paste it into a text or email to Patrick.";
+      });
+    } else {
+      statusEl.textContent = "Copy blocked by browser. Tap Open email draft instead.";
+    }
+  });
+
+  document.getElementById("copyChecklist").addEventListener("click", function () {
+    var items = loadConns();
+    var lines = [
+      "Colleen Job Search Go-Live Inputs:",
+      "1. Resume PDF/Word + key numbers & HR tools used:",
+      "2. Email for morning digest (and application email if different):",
+      "3. Salary floor/target, commute/hybrid limits, and any blocked companies:",
+      "4. Standard form info (phone, city/ZIP, LinkedIn URL, work auth, notice period, EEOC preference):",
+      "5. Good to run the first live test digest? (Yes/No):"
+    ];
+    if (items.length) {
+      lines.push("", formatConnsText(items));
+    }
+    var text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        document.getElementById("copyNote").textContent = "Checklist copied. Paste it straight into a text or email.";
+      });
+    } else {
+      document.getElementById("copyNote").textContent = "Copy blocked by browser. Just reply to items 1 through 5 above.";
+    }
+  });
+
+  render();
+})();
 </script>
 </body>
 </html>
