@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#070813">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root {
     --ink: #070813;
@@ -31,9 +31,9 @@
     margin: 0;
     background: var(--ink);
     color: var(--pearl);
-    font-family: Inter, Arial, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -42,7 +42,7 @@
 
   .wrap {
     width: 100%;
-    max-width: 980px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 0 20px;
   }
@@ -51,8 +51,8 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(7, 8, 19, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(7, 8, 19, 0.94);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
   .bar-in {
@@ -64,17 +64,13 @@
     flex-wrap: wrap;
   }
   .mark {
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    font-size: 13px;
+    font-weight: 700;
+    font-size: 14px;
     color: var(--pearl);
-    text-transform: uppercase;
   }
   .mark span {
     color: var(--muted);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: none;
+    font-weight: 400;
     margin-left: 8px;
   }
   nav.chips {
@@ -85,11 +81,10 @@
   nav.chips a {
     font-size: 13px;
     color: var(--muted);
-    padding: 6px 12px;
+    padding: 5px 11px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--ink-2);
-    transition: border-color 0.15s, color 0.15s;
   }
   nav.chips a:hover {
     color: var(--pearl);
@@ -98,53 +93,34 @@
   }
 
   .hero {
-    padding: 56px 0 36px;
+    padding: 44px 0 32px;
     border-bottom: 1px solid var(--line);
   }
   .meta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
+    gap: 8px 18px;
     font-size: 13px;
     color: var(--muted);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .meta-row strong { color: var(--pearl); font-weight: 600; }
-  .pill-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--success);
-    font-weight: 600;
-  }
-  .pill-live::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--success);
-    display: inline-block;
-  }
+  .status-text { color: var(--success); font-weight: 500; }
 
   h1 {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(42px, 6vw, 72px);
-    line-height: 1.03;
-    letter-spacing: -0.01em;
-    margin: 0 0 18px;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
     color: var(--pearl);
   }
-  h1 em {
-    font-style: italic;
-    color: var(--accent-2);
-  }
   .intro {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--muted);
     max-width: 720px;
-    margin: 0 0 28px;
+    margin: 0 0 24px;
   }
 
   .glance {
@@ -155,15 +131,15 @@
   .stat-card {
     background: var(--ink-2);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
+    border-radius: 12px;
+    padding: 15px;
   }
   .stat-card b {
     display: block;
-    font-size: 26px;
-    line-height: 1.15;
+    font-size: 20px;
+    line-height: 1.25;
     color: var(--pearl);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     font-weight: 700;
   }
   .stat-card span {
@@ -174,56 +150,39 @@
   }
 
   section.block {
-    padding: 40px 0;
+    padding: 36px 0;
     border-bottom: 1px solid var(--line);
   }
   section.block:last-of-type { border-bottom: 0; }
 
-  .kicker {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 10px;
-  }
   h2 {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(32px, 4.4vw, 48px);
-    line-height: 1.08;
-    margin: 0 0 14px;
+    font-weight: 700;
+    font-size: clamp(21px, 2.6vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
     color: var(--pearl);
   }
-  h2 em { font-style: italic; color: var(--accent-2); }
   h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 6px;
     color: var(--pearl);
   }
   p { margin: 0 0 14px; color: var(--muted); }
-  p strong { color: var(--pearl); }
-
-  .panel {
-    background: var(--ink-2);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 24px;
-    margin-top: 18px;
-  }
+  p strong { color: var(--pearl); font-weight: 600; }
 
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 18px;
+    gap: 14px;
+    margin-top: 16px;
   }
   .card {
     background: var(--ink-2);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 18px;
   }
   .card.highlight {
     background: var(--ink-3);
@@ -235,33 +194,33 @@
     color: var(--muted);
   }
   .card li { margin-bottom: 8px; }
-  .card li strong { color: var(--pearl); }
+  .card li strong { color: var(--pearl); font-weight: 600; }
 
   .flow {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 16px;
   }
   .step {
     display: grid;
-    grid-template-columns: 52px 1fr;
-    gap: 16px;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
     align-items: start;
     background: var(--ink-2);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 20px;
+    border-radius: 12px;
+    padding: 16px 18px;
   }
   .step-num {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     background: var(--ink-3);
     border: 1px solid var(--line-strong);
-    color: var(--accent-2);
-    font-weight: 700;
-    font-size: 14px;
+    color: var(--pearl);
+    font-weight: 600;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -276,9 +235,9 @@
   }
   .tag {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     padding: 4px 10px;
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--ink-3);
     border: 1px solid var(--line);
     color: var(--pearl);
@@ -292,12 +251,12 @@
     margin-top: 16px;
     background: var(--ink-2);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 12px;
     overflow: hidden;
   }
   table.spec th, table.spec td {
     text-align: left;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-bottom: 1px solid var(--line);
     vertical-align: top;
     font-size: 14px;
@@ -305,7 +264,7 @@
   table.spec th {
     color: var(--pearl);
     font-weight: 600;
-    width: 28%;
+    width: 26%;
     background: var(--ink-3);
   }
   table.spec td { color: var(--muted); }
@@ -314,14 +273,14 @@
   .checklist {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 16px;
   }
   .need {
     background: var(--ink-3);
     border: 1px solid var(--line-strong);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 18px;
   }
   .need-head {
     display: flex;
@@ -334,9 +293,7 @@
   .need-head h3 { margin: 0; }
   .need-req {
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-weight: 600;
     color: var(--danger);
   }
   .need ul {
@@ -345,23 +302,23 @@
     color: var(--muted);
   }
   .need li { margin-bottom: 6px; }
-  .need li strong { color: var(--pearl); }
+  .need li strong { color: var(--pearl); font-weight: 600; }
 
   .btn-row {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 18px;
     align-items: center;
   }
   button.btn {
     appearance: none;
     border: 0;
-    border-radius: 12px;
-    padding: 12px 18px;
-    font-family: Inter, Arial, sans-serif;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-family: inherit;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     background: var(--pearl);
     color: var(--ink);
@@ -373,30 +330,29 @@
     min-height: 20px;
   }
 
-  .status-grid {
+  .status-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 18px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
   }
   .status-box {
-    background: var(--ink-2);
+    background: var(--ink-3);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
+    border-radius: 10px;
+    padding: 13px 14px;
   }
   .status-label {
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
+    font-weight: 600;
+    margin-bottom: 3px;
   }
   .status-label.done { color: var(--success); }
   .status-label.next { color: var(--accent-2); }
+  .status-box p { margin: 4px 0 0; font-size: 13px; }
 
   footer {
-    padding: 32px 0 56px;
+    padding: 28px 0 48px;
     font-size: 13px;
     color: var(--muted);
     display: flex;
@@ -408,8 +364,7 @@
   @media (max-width: 780px) {
     .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-2 { grid-template-columns: 1fr; }
-    .status-grid { grid-template-columns: 1fr; }
-    table.spec th { width: 38%; }
+    table.spec th { width: 34%; }
   }
   @media (max-width: 480px) {
     .glance { grid-template-columns: 1fr; }
@@ -430,13 +385,13 @@
 
 <header class="bar">
   <div class="wrap bar-in">
-    <div class="mark">ICONIC <span>Private Brief: Colleen Bjurstrom</span></div>
+    <div class="mark">ICONIC <span>Colleen Bjurstrom</span></div>
     <nav class="chips" aria-label="Sections">
       <a href="#schedule">Polling</a>
-      <a href="#flow">How clicks trigger action</a>
-      <a href="#machine">On my machine</a>
+      <a href="#flow">How it runs</a>
+      <a href="#machine">On Patrick's box</a>
       <a href="#market">Market reality</a>
-      <a href="#needed">What I need from Colleen</a>
+      <a href="#needed">What's needed</a>
     </nav>
   </div>
 </header>
@@ -445,29 +400,29 @@
   <section class="hero">
     <div class="wrap">
       <div class="meta-row">
-        <span>Prepared for <strong>Colleen Bjurstrom &amp; Jordan Welch</strong></span>
+        <span>For <strong>Colleen Bjurstrom &amp; Jordan Welch</strong></span>
         <span>Updated <strong>December 18, 2026</strong></span>
-        <span class="pill-live">Dry-run verified, ready for Colleen's inputs</span>
+        <span class="status-text">Dry-run verified, waiting on Colleen's inputs</span>
       </div>
-      <h1>Colleen's job search, <em>running on autopilot</em> with her hand on the switch.</h1>
-      <p class="intro">This is a private system running on Patrick's computer in Seattle. Every two hours it checks fresh openings, filters out bad fits, sends Colleen one clean morning email with three buttons per job, and only applies to the roles she taps.</p>
+      <h1>Colleen's automated job search system</h1>
+      <p class="intro">This runs privately on Patrick's computer in Seattle. Every two hours it checks fresh openings, filters out bad fits, sends Colleen one morning email with three buttons per job, and only applies to the roles she taps.</p>
 
       <div class="glance">
         <div class="stat-card">
-          <b>Every 2 hrs</b>
-          <span>Automatic scan on HiringCafe, 12 times a day, around the clock.</span>
+          <b>Every 2 hours</b>
+          <span>Scans HiringCafe 12 times a day, around the clock.</span>
         </div>
         <div class="stat-card">
           <b>1 morning email</b>
-          <span>Each match gets 3 taps: View Job, Apply, or Remove.</span>
+          <span>Each match has 3 buttons: View Job, Apply, or Remove.</span>
         </div>
         <div class="stat-card">
-          <b>0 blind blasts</b>
-          <span>Nothing submits without Colleen's tap. Hard stops on logins or CAPTCHAs.</span>
+          <b>Zero blind blasts</b>
+          <span>Nothing submits without Colleen's tap. Pauses on logins or CAPTCHAs.</span>
         </div>
         <div class="stat-card">
-          <b>Private box</b>
-          <span>Runs on Patrick's dedicated Linux workstation in its own isolated folder.</span>
+          <b>Private workstation</b>
+          <span>Runs on Patrick's Linux machine in an isolated folder.</span>
         </div>
       </div>
     </div>
@@ -475,9 +430,8 @@
 
   <section class="block" id="schedule">
     <div class="wrap">
-      <p class="kicker">01 / Polling cadence</p>
-      <h2>How often it checks, <em>and what it looks for.</em></h2>
-      <p>Good jobs in Seattle and remote HR roles get buried in applicants within the first few hours. Checking once a week misses the window. The scanner runs continuously so fresh postings land in Colleen's morning digest while they are still open.</p>
+      <h2>Polling schedule and filters</h2>
+      <p>Good jobs in Seattle and remote HR roles fill with applicants within the first few hours. Checking once a week misses the window. The scanner runs continuously so fresh postings land in Colleen's morning digest while they are still open.</p>
 
       <table class="spec">
         <tbody>
@@ -487,7 +441,7 @@
           </tr>
           <tr>
             <th>Source &amp; links</th>
-            <td>Scans HiringCafe and follows each listing straight to the <strong>real employer application page</strong> (Workday, Greenhouse, Lever, company career portals) rather than dead aggregator links.</td>
+            <td>Scans HiringCafe and follows each listing straight to the <strong>real employer application page</strong> (Workday, Greenhouse, Lever, company career portals) instead of dead aggregator links.</td>
           </tr>
           <tr>
             <th>Geography</th>
@@ -508,24 +462,23 @@
 
   <section class="block" id="flow">
     <div class="wrap">
-      <p class="kicker">02 / Event-driven flow</p>
-      <h2>Nothing happens until <em>Colleen taps a button.</em></h2>
-      <p>The system is event-driven: background scanning and application filing are completely separate. Scanning runs automatically; applying only fires when Colleen clicks <strong>Apply</strong> in her morning email.</p>
+      <h2>Event-driven flow: nothing submits until Colleen clicks</h2>
+      <p>Background scanning and application filing are completely separate. Scanning runs on a 2-hour clock; applying only triggers when Colleen taps <strong>Apply</strong> in her morning email.</p>
 
       <div class="flow">
         <div class="step">
-          <div class="step-num">01</div>
+          <div class="step-num">1</div>
           <div>
             <h3>Background sweep logs new matches</h3>
-            <p>Every 2 hours the scanner gathers fresh listings matching her titles, locations, and exclusions, removes duplicates, and saves them to Colleen's private ledger.</p>
+            <p>Every 2 hours the scanner pulls fresh listings matching her titles, locations, and exclusions, removes duplicates, and writes them to Colleen's private ledger.</p>
           </div>
         </div>
 
         <div class="step">
-          <div class="step-num">02</div>
+          <div class="step-num">2</div>
           <div>
             <h3>Morning digest hits her inbox</h3>
-            <p>Once a morning she gets one clean email with the new openings. Each card has the title, company, location, posting age, and three buttons: <strong>View Full JD</strong>, <strong>Apply</strong>, and <strong>Remove</strong>.</p>
+            <p>Once a morning she gets one clean email with the new openings. Each card shows the title, company, location, posting age, and three buttons: <strong>View Full JD</strong>, <strong>Apply</strong>, and <strong>Remove</strong>.</p>
             <div class="tag-row">
               <span class="tag">View Full JD: opens employer site</span>
               <span class="tag ok">Apply: queues tailored application</span>
@@ -535,26 +488,26 @@
         </div>
 
         <div class="step">
-          <div class="step-num">03</div>
+          <div class="step-num">3</div>
           <div>
-            <h3>Her tap sends a signed event straight to Patrick's computer</h3>
-            <p>Each Apply and Remove button carries a unique cryptographic signature tied to that exact job. Tapping Remove marks the job closed immediately. Tapping Apply drops that job into the active apply queue.</p>
+            <h3>Her click sends a signed event straight to Patrick's computer</h3>
+            <p>Every Apply and Remove button carries a cryptographic signature tied to that exact job. Tapping Remove marks the job closed immediately. Tapping Apply drops that job into the active apply queue.</p>
           </div>
         </div>
 
         <div class="step">
-          <div class="step-num">04</div>
+          <div class="step-num">4</div>
           <div>
-            <h3>Tailored resume &amp; guided form fill</h3>
-            <p>For every queued job, the system picks the closest base resume lane, tunes the wording to the job description using only verified facts from Colleen's real career, fills the employer form, and records the submission in her tracker.</p>
+            <h3>Tailored resume and guided form fill</h3>
+            <p>For every queued job, the system picks the closest base resume lane, tunes the wording to the job description using only verified facts from Colleen's real career, fills the employer form, and logs the submission in her tracker.</p>
           </div>
         </div>
 
         <div class="step">
-          <div class="step-num">05</div>
+          <div class="step-num">5</div>
           <div>
             <h3>Built-in safety stops</h3>
-            <p>If an employer site puts up a CAPTCHA, requires creating a new password-protected account, or asks a custom essay question not covered by her real background, the runner <strong>pauses and alerts her</strong>. It never guesses and never invents experience.</p>
+            <p>If an employer site throws a CAPTCHA, requires creating a new password-protected account, or asks a custom essay question not covered by her real background, the runner <strong>pauses and alerts her</strong>. It never guesses and never invents experience.</p>
           </div>
         </div>
       </div>
@@ -563,36 +516,35 @@
 
   <section class="block" id="machine">
     <div class="wrap">
-      <p class="kicker">03 / Where it runs</p>
-      <h2>Running locally on <em>Patrick's workstation.</em></h2>
-      <p>This does not live on some third-party job-bot subscription that resells resumes or gets flagged by every employer portal. It runs on Patrick's own always-on Linux machine in Seattle.</p>
+      <h2>Running locally on Patrick's computer</h2>
+      <p>This does not run on a third-party job-bot subscription that resells resumes or gets flagged by employer portals. It runs on Patrick's own always-on Linux workstation in Seattle.</p>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Dedicated &amp; isolated</h3>
+          <h3>Dedicated and isolated</h3>
           <ul>
             <li><strong>Private folder:</strong> Colleen's profile, resume lanes, seen jobs, and application log live in an isolated workspace separate from everything else on the machine.</li>
-            <li><strong>Real browser, read-only scanning:</strong> The scanner uses a real browser session with human-paced delays, never signs into accounts during scanning, and stops immediately if any site asks for a human check.</li>
-            <li><strong>Full audit trail:</strong> Every job seen, skipped, removed, queued, or submitted is logged with timestamps and the exact employer URL.</li>
+            <li><strong>Real browser, read-only scanning:</strong> The scanner uses a real browser session with human-paced delays, never signs into accounts while scanning, and stops immediately if any site asks for a human check.</li>
+            <li><strong>Full log:</strong> Every job seen, skipped, removed, queued, or submitted is recorded with timestamps and the exact employer URL.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Current build status (Dec 18)</h3>
-          <div class="status-grid" style="grid-template-columns: 1fr; margin-top: 10px;">
+          <h3>Build status (December 18)</h3>
+          <div class="status-list">
             <div class="status-box">
               <div class="status-label done">Built &amp; verified</div>
               <strong>HiringCafe scanner &amp; filters</strong>
-              <p style="margin: 4px 0 0; font-size: 13px;">Dry-run completed across Seattle + Remote HR Generalist queries with real employer URLs resolved.</p>
+              <p>Dry-run completed across Seattle + Remote HR Generalist queries with real employer URLs resolved.</p>
             </div>
             <div class="status-box">
               <div class="status-label done">Built &amp; verified</div>
               <strong>3-button morning digest &amp; click listener</strong>
-              <p style="margin: 4px 0 0; font-size: 13px;">HTML + plain-text email preview and signed Apply/Remove click handler built and tested locally.</p>
+              <p>HTML + plain-text email preview and signed Apply/Remove click handler built and tested locally.</p>
             </div>
             <div class="status-box">
               <div class="status-label next">Next after Colleen's inputs</div>
               <strong>Multi-lane resumes, tracker sheet &amp; apply runner</strong>
-              <p style="margin: 4px 0 0; font-size: 13px;">Locked to her verified facts, connected to a shared Google Sheet tracker, and switched on after one live inbox test.</p>
+              <p>Locked to her verified facts, connected to a shared Google Sheet tracker, and switched on after one live inbox test.</p>
             </div>
           </div>
         </div>
@@ -602,14 +554,13 @@
 
   <section class="block" id="market">
     <div class="wrap">
-      <p class="kicker">04 / Honest strategy</p>
-      <h2>Where the real traction is <em>in Seattle &amp; Tacoma.</em></h2>
-      <p>No sugarcoating: the HR job market right now rewards precision, not volume. Setting expectations cleanly up front saves weeks of frustration.</p>
+      <h2>Honest Seattle &amp; Tacoma market reality</h2>
+      <p>The HR job market right now rewards precision, not volume. Setting expectations straight up front saves weeks of wasted effort.</p>
 
       <div class="grid-2">
         <div class="card highlight">
           <h3>Primary lane: Local &amp; hybrid ($75k to $85k)</h3>
-          <p><strong>Seattle, Eastside, Bothell to Tacoma, and Bellingham.</strong> Local employers get a fraction of the noise that remote postings get. Colleen's real differentiators (managing a team of 14, teaching and training, hospitality and resort operations, people coordination) read strongly for:</p>
+          <p><strong>Seattle, Eastside, Bothell to Tacoma, and Bellingham.</strong> Local employers get a fraction of the noise that remote postings get. Colleen's real differentiators (managing a team of 14, teaching and training, hospitality and resort operations, people coordination) line up strongly for:</p>
           <ul>
             <li><strong>HR Generalist &amp; HR Specialist</strong> at mid-size local companies</li>
             <li><strong>Learning &amp; Development / Training</strong> and onboarding roles</li>
@@ -619,10 +570,10 @@
 
         <div class="card">
           <h3>Secondary lane: Remote HR Generalist (reach)</h3>
-          <p>Remote corporate HR Generalist listings regularly draw hundreds of applicants within hours, including laid-off senior HR managers. We still scan and surface the freshest ones as <strong>long-shot swings</strong>, but we do not build the whole plan around them.</p>
+          <p>Remote corporate HR Generalist listings draw hundreds of applicants within hours, including laid-off senior HR managers. We still scan and surface the freshest ones as <strong>long-shot swings</strong>, but we do not build the whole plan around them.</p>
           <ul>
             <li><strong>Multi-lane resumes:</strong> Instead of forcing one resume into every posting, we keep 2 to 3 focused base versions and tailor from the closest lane per role.</li>
-            <li><strong>Speed advantage:</strong> Catching a local posting inside 2 hours puts Colleen at the top of the recruiter's pile before it gets crowded.</li>
+            <li><strong>Speed advantage:</strong> Catching a local posting inside 2 hours puts Colleen near the top of the recruiter's pile before it gets buried.</li>
           </ul>
         </div>
       </div>
@@ -631,9 +582,8 @@
 
   <section class="block" id="needed">
     <div class="wrap">
-      <p class="kicker">05 / Go-live checklist</p>
-      <h2>What Patrick needs <em>from Colleen</em> to flip the switch.</h2>
-      <p>Everything technical on the scanning and email side is already built. Send these five items over (even messy bullet points or a voice note is fine) and we will run the first live test to her inbox.</p>
+      <h2>What Patrick needs from Colleen to go live</h2>
+      <p>The scanning and email side is already built. Send these five items over (messy bullet points or a voice note are fine) and we will run the first live test to her inbox.</p>
 
       <div class="checklist">
         <div class="need">
@@ -689,7 +639,7 @@
             <h3>5. Quick live test &amp; green light</h3>
             <span class="need-req">Final step</span>
           </div>
-          <p style="margin-bottom: 0;">Once items 1 to 4 are in, Patrick sends one live test digest to Colleen's inbox. She taps one test link on her phone to verify it works, reviews the shared Google Sheet tracker, and gives the word to turn on the 2-hour schedule.</p>
+          <p style="margin-bottom: 0;">Once items 1 to 4 are in, Patrick sends one live test digest to Colleen's inbox. She taps one test link on her phone to confirm it works, reviews the shared Google Sheet tracker, and gives the word to turn on the 2-hour schedule.</p>
         </div>
       </div>
 
@@ -702,7 +652,7 @@
 </main>
 
 <footer class="wrap">
-  <span>ICONIC / Private unlisted page (not indexed by search engines)</span>
+  <span>ICONIC — Private unlisted page (not indexed by search engines)</span>
   <span>Prepared December 18, 2026 by Patrick Christell</span>
 </footer>
 
