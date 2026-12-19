@@ -5,23 +5,6 @@
    "strip": "rules",
    "date": "2026-12-18",
    "when": "Dec 18, 2026",
-   "org": "xAI",
-   "title": "Is Grok down? Users report outage with X AI bot",
-   "summary": "",
-   "sources": [
-    {
-     "name": "Mashable",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE51Zy12Y1hYY0VfeDVUMXU5VGZhbndxNUVvcWxwMU1RRW1WaFNIMVpsMFlveE5Yck5KS2UyajNIakhRV2sxSktDR1VfX2pLSi1Ec09FTDdZNTU2Vnl5SzlUTUFB?oc=5"
-    }
-   ],
-   "wide": false,
-   "curated": false,
-   "added": "2026-12-19T00:04:20.844Z"
-  },
-  {
-   "strip": "rules",
-   "date": "2026-12-18",
-   "when": "Dec 18, 2026",
    "org": "Cloudflare",
    "title": "Cloudflare and RIPE NCC trace invalid BGP routes from November RPKI outage",
    "summary": "",
@@ -54,23 +37,6 @@
   },
   {
    "strip": "cost",
-   "date": "2026-12-01",
-   "when": "Dec 1, 2026",
-   "org": "xAI · Cursor",
-   "title": "Cursor Pricing 2026 (Grok Build): Plans and Usage Limits",
-   "summary": "",
-   "sources": [
-    {
-     "name": "Fello AI",
-     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8tWko5QzJxdV94d1BiUG9hdzcxOFZHelEwTEZkdlJCbXl2V1FCQ3Z5Q2JrWXZDZVpQUThxWDZsNGpRbDNPZGRIRVFZbw?oc=5"
-    }
-   ],
-   "wide": false,
-   "curated": false,
-   "added": "2026-12-19T00:04:20.844Z"
-  },
-  {
-   "strip": "cost",
    "date": "2026-11-30",
    "when": "Nov 30, 2026",
    "org": "Google",
@@ -80,23 +46,6 @@
     {
      "name": "Tech Times",
      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPTS1RRFY4LXlUZWp6M1RRSHk3VFMzUi1sMmlqNWhrZk9vMEYtaVJBN1dOSGF2MGFrc2Y4ZVNpOVp0eW1KQThkZEpFV1Zna2FycUZyYlF6Ynh6VGhKYXktMmY4SExwSERNbGFsUE96XzJ0TU5jVXhtWk01Y0xVUFVXN2ZCbW1rSU91aFBvT3k3UmNWcHd3X3VaTDd3dXlqRnhLRWFEWlpFWERLbGVrdkFrV1pSVEk0WHJfLVVLZmdOc01EQkpIaE5wMXdDODlPU2xOOWlhSzdnY1h3d1l4ZndjaA?oc=5"
-    }
-   ],
-   "wide": false,
-   "curated": false,
-   "added": "2026-12-19T00:04:20.844Z"
-  },
-  {
-   "strip": "cost",
-   "date": "2026-11-21",
-   "when": "Nov 21, 2026",
-   "org": "Anthropic",
-   "title": "I stopped hitting Claude's usage limits after changing one habit in how I start sessions",
-   "summary": "",
-   "sources": [
-    {
-     "name": "XDA",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQW4yZEYtalBxUnlUbTM4d19lWHVXOUxBaW00bTZJeEpIUDVXZmtzWGR2RWM4Z0xwZGphSFFvTW1PLWJDdGFOdEpVNHE2N2pLUnVVUUtqZjlWSmw4ZDdIblc5aXEtYTUtZWJIRFoteURoRURzcnVSaGcwUlRYdWNDaHYwM20zVEw4WlhrM3FFT3lXenhucWRQUjlzZHV1WEFiTnMxM0szUmFmWlBSeEp0TEFnQzU3Q3pvUEJ3?oc=5"
     }
    ],
    "wide": false,
