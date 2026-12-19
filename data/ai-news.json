@@ -54,6 +54,26 @@
   },
   {
    "strip": "rules",
+   "date": "2026-11-28",
+   "when": "Nov 28, 2026",
+   "org": "Google",
+   "title": "Banned for trying to use it.",
+   "summary": "A developer lost his whole Google account while verifying his ID to use Antigravity, Google's AI coding app. The post was seen by millions. Google then rewrote its terms so a violation shuts off only that service.",
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://androidauthority.com/google-account-suspension-mistake-antigravity-gemini-3741096"
+    },
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/?p=741362"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "rules",
    "date": "2026-11-17",
    "when": "Nov 17, 2026",
    "org": "Grok Bot",
@@ -239,6 +259,22 @@
     {
      "name": "The Information",
      "url": "https://www.theinformation.com/articles/openai-burned-3-7-billion-first-three-months-2026"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "rules",
+   "date": "2026-02-23",
+   "when": "Feb 23, 2026",
+   "org": "Google",
+   "title": "Paid $250 a month. Suspended anyway.",
+   "summary": "Google suspended paying AI Ultra subscribers for running Antigravity and Gemini through outside agent tools, inside the limits they paid for.",
+   "sources": [
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/2026/02/23/google_antigravity_compute_burden/"
     }
    ],
    "wide": false,
