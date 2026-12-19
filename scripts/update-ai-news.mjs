@@ -40,7 +40,7 @@ const TRIGGERS = {
 };
 
 // Headlines that match the words but aren't news about the product.
-const EXCLUDE = /\b(hunger|strik(e|er|ers)|protest\w*|lawsuit filed by|suspended work|is down \d|down \d+ (pounds|percent|%)|tesla|stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may|plans and|pricing 20\d\d|habit|tricks?|hacks?|ways to|here's|heres|everything you need|avoid|workaround)\b|^(is|are|why|how|what|when|i|my|we)\b|\bi (stopped|tried|switched|used)\b|\?/i;
+const EXCLUDE = /\b(election|interference|influence operations?|propaganda|scam\w*|fraud\w*|state-backed|hackers?|malicious|misuse|abus\w+|criminals?|terroris\w+|hunger|strik(e|er|ers)|protest\w*|lawsuit filed by|suspended work|is down \d|down \d+ (pounds|percent|%)|tesla|stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may|plans and|pricing 20\d\d|habit|tricks?|hacks?|ways to|here's|heres|everything you need|avoid|workaround)\b|^(is|are|why|how|what|when|i|my|we)\b|\bi (stopped|tried|switched|used)\b|\?/i;
 
 // The big four, searched one by one every run (Patrick, 2026-12-19: "at the very least it should
 // know the names of the 4 bigs ... and crawl based on that"). Each gets its own search per strip.
@@ -136,6 +136,8 @@ async function main() {
       if (n >= MAX_NEW_PER_STRIP) break;
       const org = classify(strip, f.title);
       if (!org || !f.url) continue;
+      // English outlets only (the strip is read in English).
+      if (/[^\x00-\x7F\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u00E9]/.test(f.title + f.source)) continue;
       const d = new Date(f.pubDate);
       if (isNaN(d) || now - d > MAX_FRESH_DAYS * 864e5) continue;
       // Same story from another outlet: skip.
