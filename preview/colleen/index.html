@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Colleen's Job Search System | ICONIC</title>
+<meta name="description" content="Colleen's job search: what it does, what she's aiming for, and her go-live answers.">
+<meta name="theme-color" content="#070813">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ink: #070813;
+    --ink-2: #0b0d1a;
+    --ink-3: #11152a;
+    --pearl: #f3f0e7;
+    --muted: #a8adc7;
+    --accent: #929cff;
+    --accent-2: #c0c6ff;
+    --line: rgba(243, 240, 231, 0.12);
+    --line-strong: rgba(243, 240, 231, 0.22);
+    --success: #b9ffd2;
+    --danger: #ff9fba;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--pearl);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  header.bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(7, 8, 19, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  .mark {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--pearl);
+  }
+  .mark span {
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 8px;
+  }
+  nav.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  nav.chips a {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--ink-2);
+  }
+  nav.chips a:hover {
+    color: var(--pearl);
+    border-color: var(--line-strong);
+    text-decoration: none;
+  }
+
+  .hero {
+    padding: 44px 0 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .meta-row strong { color: var(--pearl); font-weight: 600; }
+  .status-text { color: var(--success); font-weight: 500; }
+
+  h1 {
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    color: var(--pearl);
+  }
+  .intro {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 720px;
+    margin: 0 0 24px;
+  }
+
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--pearl);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .stat-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  section.block {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section.block:last-of-type { border-bottom: 0; }
+
+  h2 {
+    font-weight: 700;
+    font-size: clamp(21px, 2.6vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+    color: var(--pearl);
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--pearl);
+  }
+  p { margin: 0 0 14px; color: var(--muted); }
+  p strong { color: var(--pearl); font-weight: 600; }
+
+  /* 4-column lanes tiles */
+  .lane-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .lane-tile {
+    background: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lane-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+  .lane-tile h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--pearl);
+  }
+  .lane-roles {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+  }
+  .lane-odds {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  .lane-odds.high { background: rgba(185, 255, 210, 0.14); color: var(--success); }
+  .lane-odds.mid { background: rgba(146, 156, 255, 0.16); color: var(--accent-2); }
+  .lane-odds.long { background: rgba(255, 159, 186, 0.14); color: var(--danger); }
+  .lane-why {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--pearl);
+  }
+
+  .exclude-box {
+    margin-top: 16px;
+    background: var(--ink-3);
+    border: 1px solid rgba(255, 159, 186, 0.28);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .exclude-box h3 {
+    color: var(--danger);
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .exclude-intro {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .exclude-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .exclude-item {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .exclude-item strong {
+    display: block;
+    color: var(--pearl);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .card.highlight {
+    background: var(--ink-3);
+    border-color: var(--line-strong);
+  }
+  .card ul {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+  .card li { margin-bottom: 8px; }
+  .card li strong { color: var(--pearl); font-weight: 600; }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: start;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    color: var(--pearl);
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step p:last-child { margin-bottom: 0; }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--ink-3);
+    border: 1px solid var(--line);
+    color: var(--pearl);
+  }
+  .tag.ok { color: var(--success); border-color: rgba(185, 255, 210, 0.25); }
+  .tag.stop { color: var(--danger); border-color: rgba(255, 159, 186, 0.25); }
+
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  table.spec th, table.spec td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 14px;
+  }
+  table.spec th {
+    color: var(--pearl);
+    font-weight: 600;
+    width: 26%;
+    background: var(--ink-3);
+  }
+  table.spec td { color: var(--muted); }
+  table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
+
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .need {
+    background: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .need-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .need-head h3 { margin: 0; }
+  .need-req {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--danger);
+  }
+  .need ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+  .need li { margin-bottom: 6px; }
+  .need li strong { color: var(--pearl); font-weight: 600; }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    align-items: center;
+  }
+  button.btn, a.btn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--pearl);
+    color: var(--ink);
+    display: inline-block;
+    text-decoration: none;
+  }
+  button.btn:hover, a.btn:hover { opacity: 0.92; text-decoration: none; }
+  button.btn.ghost, a.btn.ghost {
+    background: var(--ink-3);
+    color: var(--pearl);
+    border: 1px solid var(--line-strong);
+  }
+  button.btn.small {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+  .copy-note {
+    font-size: 13px;
+    color: var(--success);
+    min-height: 20px;
+  }
+
+  .status-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .status-box {
+    background: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .status-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .status-label.done { color: var(--success); }
+  .status-label.next { color: var(--accent-2); }
+  .status-box p { margin: 4px 0 0; font-size: 13px; }
+
+  /* Connections notepad */
+  .conn-form {
+    background: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pearl);
+  }
+  .field input, .field textarea {
+    width: 100%;
+    background: var(--ink);
+    color: var(--pearl);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: rgba(168, 173, 199, 0.55);
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .conn-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .conn-item {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .conn-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .conn-empty {
+    background: var(--ink-2);
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+  .conn-count {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  footer {
+    padding: 28px 0 48px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 820px) {
+    .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lane-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .exclude-grid { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .field-grid { grid-template-columns: 1fr; }
+    table.spec th { width: 34%; }
+  }
+  @media (max-width: 480px) {
+    .glance { grid-template-columns: 1fr; }
+    .lane-grid { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 10px; }
+    table.spec, table.spec tbody, table.spec tr, table.spec th, table.spec td {
+      display: block;
+      width: 100%;
+    }
+    table.spec th {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+    table.spec td { padding-top: 4px; }
+  }
+
+  [hidden] { display: none !important; }
+  /* Intake form */
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .opt {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 9px 12px; font-size: 15px;
+    color: var(--pearl); cursor: pointer;
+  }
+  .opt input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .opt:has(input:checked) { border-color: var(--accent); }
+  .need .field { margin-top: 12px; }
+  .need p.hint { margin: 0; color: var(--muted); }
+  .send-box {
+    background: var(--ink-2); border: 1px solid var(--accent);
+    border-radius: 12px; padding: 18px; margin-top: 16px;
+  }
+  .send-box h3 { margin: 0 0 6px; }
+  .progress { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="mark">ICONIC <span>Colleen</span></div>
+    <nav class="chips" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#aim">What she's aiming for</a>
+      <a href="#expect">What to expect</a>
+      <a href="#start">Start here</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="meta-row">
+        <span>For <strong>Colleen &amp; Jordan</strong></span>
+        <span>Updated <strong>December 19, 2026</strong></span>
+        <span class="status-text">Ready to start once the form below is sent.</span>
+      </div>
+      <h1>Colleen's job search, on autopilot</h1>
+      <p class="intro">We find the right jobs for Colleen. Every morning she gets one email with the best new ones. She taps <strong>Apply</strong> on the ones she likes, and we do the rest. Nothing is sent without her tap.</p>
+      <div class="btn-row">
+        <a class="btn" href="#start">Fill in the go-live form</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>We look for jobs all day</h3>
+            <p>Every couple of hours we check for new openings around Seattle, Bellingham and remote, and throw out the ones that don't fit her.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>She gets one email each morning</h3>
+            <p>Each job has three buttons:</p>
+            <div class="tag-row">
+              <span class="tag">View Job: see the posting</span>
+              <span class="tag ok">Apply: we apply for her</span>
+              <span class="tag stop">Remove: never see it again</span>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>We apply for her</h3>
+            <p>We tailor her resume to that job, set up any account the employer's site needs, and fill in the application. We only use her real experience. If a question needs her own words, we ask her first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="aim">
+    <div class="wrap">
+      <h2>What she's aiming for</h2>
+      <p>Four kinds of jobs, each with its own resume. Local jobs paying $75k to $85k come first.</p>
+      <div class="lane-grid">
+        <div class="lane-tile">
+          <span class="lane-num">1</span>
+          <h3>HR &amp; People Ops</h3>
+          <span class="lane-odds mid">Strong fit (local) / Reach (remote)</span>
+          <p class="lane-roles">HR Generalist, HR Specialist, People Operations.</p>
+        </div>
+        <div class="lane-tile">
+          <span class="lane-num">2</span>
+          <h3>Training</h3>
+          <span class="lane-odds high">Strong fit</span>
+          <p class="lane-roles">Training, onboarding and employee development. Uses her teaching background.</p>
+        </div>
+        <div class="lane-tile">
+          <span class="lane-num">3</span>
+          <h3>City &amp; County jobs</h3>
+          <span class="lane-odds high">Strong fit</span>
+          <p class="lane-roles">City and county HR, Parks &amp; Rec, and training. Great benefits. City and county job sites are being added before launch.</p>
+        </div>
+        <div class="lane-tile">
+          <span class="lane-num">4</span>
+          <h3>Hospitality &amp; Operations</h3>
+          <span class="lane-odds high">Best fit</span>
+          <p class="lane-roles">Running teams at resorts, events and service businesses. She's led a team of 14.</p>
+        </div>
+      </div>
+      <p>We skip jobs that would screen her out: senior HR Business Partner, payroll-only and director roles.</p>
+    </div>
+  </section>
+
+  <section class="block" id="expect">
+    <div class="wrap">
+      <h2>What to expect</h2>
+      <div class="grid-2">
+        <div class="card highlight">
+          <h3>Local jobs are where she wins</h3>
+          <p>Local companies and cities get far fewer applicants than remote jobs. Every job in her email is about a day old or newer, so she's early.</p>
+        </div>
+        <div class="card">
+          <h3>Remote and city jobs take patience</h3>
+          <p>Remote HR jobs get hundreds of applicants in hours, so treat them as long shots. City and county jobs often take 1 to 3 months to hire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="start">
+    <div class="wrap">
+      <h2>Start here: the go-live form</h2>
+      <p>Fill this in and tap <strong>Send to Patrick</strong>. That's all it takes to switch it on. Your answers save on this device as you go, so you can stop and come back.</p>
+
+      <form id="intake" class="checklist">
+        <div class="need">
+          <div class="need-head"><h3>1. What jobs should we go after?</h3></div>
+          <p class="hint">Leave all checked unless she wants to drop one.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="lanes" value="HR & People Ops" checked> HR &amp; People Ops</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="Training" checked> Training</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="City & County jobs" checked> City &amp; County jobs</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="Hospitality & Operations" checked> Hospitality &amp; Operations</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="Remote long shots" checked> Include remote long shots</label>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>2. Anything missing from her resume?</h3></div>
+          <p class="hint">Check any HR tools she's used.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="tools" value="Workday"> Workday</label>
+            <label class="opt"><input type="checkbox" name="tools" value="ADP"> ADP</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Gusto"> Gusto</label>
+            <label class="opt"><input type="checkbox" name="tools" value="BambooHR"> BambooHR</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Paylocity"> Paylocity</label>
+            <label class="opt"><input type="checkbox" name="tools" value="UKG"> UKG</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Microsoft Office / Excel"> Microsoft Office / Excel</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Google Workspace"> Google Workspace</label>
+          </div>
+          <div class="field">
+            <label for="wins">Wins, numbers or anything else to add</label>
+            <textarea id="wins" name="wins" rows="3" placeholder="e.g. cut new-hire training from 3 weeks to 2; hired 20 seasonal staff in a month"></textarea>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>3. Her email</h3></div>
+          <div class="field">
+            <label for="email">Email for the morning job list</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com">
+          </div>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="sameEmail" value="yes" checked> Use this same email when applying</label>
+          </div>
+          <div class="field" id="applyEmailField" hidden>
+            <label for="applyEmail">Email to apply with</label>
+            <input id="applyEmail" name="applyEmail" type="email" placeholder="name@example.com">
+          </div>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="codesOk" value="yes"> OK for the system to read employer sign-up and verification emails in the applying inbox</label>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>4. Her hard nos</h3></div>
+          <p class="hint">Lowest salary she'd take:</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="floor" value="$70k"> $70k</label>
+            <label class="opt"><input type="radio" name="floor" value="$75k" checked> $75k</label>
+            <label class="opt"><input type="radio" name="floor" value="$80k"> $80k</label>
+            <label class="opt"><input type="radio" name="floor" value="$85k"> $85k</label>
+          </div>
+          <p class="hint">Longest commute:</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="commute" value="30 minutes"> 30 min</label>
+            <label class="opt"><input type="radio" name="commute" value="45 minutes" checked> 45 min</label>
+            <label class="opt"><input type="radio" name="commute" value="1 hour"> 1 hour</label>
+          </div>
+          <p class="hint">Days in the office:</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="office" value="Fully remote only"> Remote only</label>
+            <label class="opt"><input type="radio" name="office" value="Up to 2 days a week"> Up to 2 days</label>
+            <label class="opt"><input type="radio" name="office" value="Up to 3 days a week"> Up to 3 days</label>
+            <label class="opt"><input type="radio" name="office" value="Any, including 5 days" checked> Any, even 5 days</label>
+          </div>
+          <div class="field">
+            <label for="skip">Companies to skip (optional)</label>
+            <input id="skip" name="skip" type="text" placeholder="e.g. her current employer">
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>5. Optional questions about her background</h3></div>
+          <p class="hint">Many applications ask optional questions about gender, race, veteran status and disability.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="demo" value="Prefer not to answer every time" checked> Always "Prefer not to answer"</label>
+            <label class="opt"><input type="radio" name="demo" value="Use her answers"> Use her answers</label>
+          </div>
+          <div class="field" id="demoField" hidden>
+            <label for="demoText">Her answers</label>
+            <textarea id="demoText" name="demoText" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>6. People she knows (optional)</h3></div>
+          <p class="hint">A friend inside a company beats a cold application. Add anyone who could put in a good word.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="connName">Name</label>
+              <input id="connName" type="text" placeholder="e.g. Sarah Chen">
+            </div>
+            <div class="field">
+              <label for="connCompany">Where they work</label>
+              <input id="connCompany" type="text" placeholder="e.g. City of Seattle">
+            </div>
+            <div class="field full">
+              <label for="connNotes">How she knows them (optional)</label>
+              <input id="connNotes" type="text" placeholder="e.g. former manager">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost" type="button" id="addConn">Add person</button>
+          </div>
+          <div id="connList"></div>
+        </div>
+
+        <div class="send-box">
+          <h3>Send it</h3>
+          <p class="progress" id="progress"></p>
+          <div class="btn-row">
+            <button class="btn" type="button" id="sendBtn">Send to Patrick</button>
+            <button class="btn ghost" type="button" id="copyBtn">Copy answers</button>
+            <span class="copy-note" id="sendNote" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>ICONIC / Private page (not listed in search engines)</span>
+  <span>Prepared by Patrick Christell</span>
+</footer>
+
+<script>
+(function () {
+  var KEY = "colleen_intake_v2";
+  var form = document.getElementById("intake");
+  var conns = [];
+
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!d) return;
+      conns = d.conns || [];
+      Object.keys(d.fields || {}).forEach(function (name) {
+        var v = d.fields[name];
+        var els = form.querySelectorAll('[name="' + name + '"]');
+        els.forEach(function (el) {
+          if (el.type === "checkbox") el.checked = Array.isArray(v) ? v.indexOf(el.value) > -1 : !!v;
+          else if (el.type === "radio") el.checked = el.value === v;
+          else el.value = v;
+        });
+      });
+    } catch (e) {}
+  }
+
+  function collect() {
+    var f = {};
+    form.querySelectorAll("[name]").forEach(function (el) {
+      if (el.type === "checkbox") {
+        if (el.name === "lanes" || el.name === "tools") {
+          f[el.name] = f[el.name] || [];
+          if (el.checked) f[el.name].push(el.value);
+        } else f[el.name] = el.checked;
+      } else if (el.type === "radio") {
+        if (el.checked) f[el.name] = el.value;
+      } else f[el.name] = el.value.trim();
+    });
+    return f;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ fields: collect(), conns: conns })); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  function update() {
+    var f = collect();
+    document.getElementById("applyEmailField").hidden = !!f.sameEmail;
+    document.getElementById("demoField").hidden = f.demo !== "Use her answers";
+    var list = document.getElementById("connList");
+    list.innerHTML = conns.length ? '<div class="conn-list">' + conns.map(function (c, i) {
+      return '<div class="conn-item"><div><strong>' + esc(c.name) + '</strong>' +
+        (c.company ? ' @ ' + esc(c.company) : '') +
+        (c.notes ? '<div class="conn-meta">' + esc(c.notes) + '</div>' : '') +
+        '</div><button class="btn ghost small" type="button" data-del="' + i + '">Remove</button></div>';
+    }).join("") + '</div>' : "";
+    var missing = [];
+    if (!f.email) missing.push("her email");
+    if (!f.sameEmail && !f.applyEmail) missing.push("the applying email");
+    if (!f.codesOk) missing.push("the OK to read sign-up emails");
+    if (!(f.lanes || []).length) missing.push("at least one kind of job");
+    document.getElementById("progress").textContent = missing.length
+      ? "Still needed: " + missing.join(", ") + "."
+      : "Everything needed is filled in. Ready to send.";
+    save();
+  }
+
+  function summary() {
+    var f = collect();
+    var lines = [
+      "Colleen go-live answers",
+      "",
+      "1. Jobs to go after: " + ((f.lanes || []).join(", ") || "none checked"),
+      "2. HR tools: " + ((f.tools || []).join(", ") || "none checked"),
+      "   Wins / additions: " + (f.wins || "none"),
+      "3. Morning email: " + (f.email || "not given"),
+      "   Apply with: " + (f.sameEmail ? "same email" : (f.applyEmail || "not given")),
+      "   OK to read sign-up and verification emails: " + (f.codesOk ? "yes" : "no"),
+      "4. Salary floor: " + (f.floor || "not chosen"),
+      "   Longest commute: " + (f.commute || "not chosen"),
+      "   Days in office: " + (f.office || "not chosen"),
+      "   Companies to skip: " + (f.skip || "none"),
+      "5. Optional background questions: " + (f.demo || "not chosen") + (f.demo === "Use her answers" ? " (" + (f.demoText || "none given") + ")" : "")
+    ];
+    if (conns.length) {
+      lines.push("6. People she knows:");
+      conns.forEach(function (c, i) {
+        lines.push("   " + (i + 1) + ". " + c.name + (c.company ? " (" + c.company + ")" : "") + (c.notes ? " - " + c.notes : ""));
+      });
+    } else lines.push("6. People she knows: none added");
+    return lines.join("\n");
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  document.getElementById("addConn").addEventListener("click", function () {
+    var n = document.getElementById("connName");
+    if (!n.value.trim()) { n.focus(); return; }
+    conns.push({
+      name: n.value.trim(),
+      company: document.getElementById("connCompany").value.trim(),
+      notes: document.getElementById("connNotes").value.trim()
+    });
+    n.value = ""; document.getElementById("connCompany").value = ""; document.getElementById("connNotes").value = "";
+    n.focus();
+    update();
+  });
+
+  document.getElementById("connList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]");
+    if (!b) return;
+    conns.splice(Number(b.getAttribute("data-del")), 1);
+    update();
+  });
+
+  document.getElementById("sendBtn").addEventListener("click", function () {
+    window.location.href = "mailto:patrick@iconic.onl?subject=" +
+      encodeURIComponent("Colleen go-live answers") + "&body=" + encodeURIComponent(summary());
+    document.getElementById("sendNote").textContent = "Your email app should open with the answers filled in. Just hit send.";
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var note = document.getElementById("sendNote");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary()).then(function () {
+        note.textContent = "Copied. Paste it into a text or email to Patrick.";
+      });
+    } else note.textContent = "Copy is blocked here. Use Send to Patrick instead.";
+  });
+
+  load();
+  update();
+})();
+</script>
+</body>
+</html>
