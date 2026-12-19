@@ -172,7 +172,7 @@ body.home-v2 .compound-heading { margin-top: 72px; }
 /* Rented-AI news strip: scrolls on its own, pauses on hover or focus (2026-11-18). */
 body.home-v2 .ev-trap { margin-top: 72px; }
 .ev-strip { display: flex; gap: 14px; margin-top: 40px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.ev-track { display: flex; flex: none; gap: 14px; align-items: stretch; animation: ev-scroll 140s linear infinite; }
+.ev-track { display: flex; flex: none; gap: 14px; align-items: stretch; animation: ev-scroll var(--ev-duration, 140s) linear infinite; }
 .ev-strip:hover .ev-track, .ev-strip:focus-within .ev-track { animation-play-state: paused; }
 @keyframes ev-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-100% - 14px)); } }
 .ev-item { flex: none; width: 300px; display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); }
