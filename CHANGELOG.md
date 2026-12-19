@@ -1,3 +1,9 @@
+## 2026-12-19 — News crawl fills itself (preview)
+
+- The two news strips ("what rented AI really costs" and "Their servers, their rules") now read from data/ai-news.json through news-strip.js. The articles written in the page stay as the fallback.
+- .github/workflows/ai-news.yml runs every 48 hours (Patrick: "every 48 hours is fine"): scripts/update-ai-news.mjs searches Google News for price hikes, usage limits, outages, models pulled and data exposed at the big AI vendors, adds at most 3 new articles per strip per run with the outlet's own headline, date and link, then republishes. Hand-written articles are never changed; automatic ones drop off after 120 days or past 14 per strip.
+- Preview at /preview/crawl/: the live homepage with both strips back right after #own. The live homepage and /aipocalypse/ are unchanged until Patrick says go live.
+
 ## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
 
 - 2026-12-07: Added /conscience/ (Conscience / Code site, Patrick asked for iconic.onl/conscience). New folder only; no ICONIC page changed.
