@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:17:49.103Z",
+ "updated": "2026-12-19T00:19:02.834Z",
  "items": [
   {
    "strip": "rules",
@@ -68,6 +68,23 @@
    "wide": false,
    "curated": false,
    "added": "2026-12-19T00:17:49.103Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-15",
+   "when": "Dec 15, 2026",
+   "org": "OpenAI",
+   "title": "ChatGPT Outage Causes Delays in File Access",
+   "summary": "",
+   "sources": [
+    {
+     "name": "ASCII.jp",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5qX2dCa25NczA1VWdKMm8tdmNIZEVtM3hpMU10Q0hZSW1LYmdYSFBmRGF3VnlIeFVYSXBHR3JxN3Fad0xJT1hxOHFlU282WTQ4MDh1aXJRMHA?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:19:02.834Z"
   },
   {
    "strip": "cost",
