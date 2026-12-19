@@ -13,18 +13,18 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const FILE = new URL('../data/ai-news.json', import.meta.url);
 const DRY = process.argv.includes('--dry');
-const MAX_NEW_PER_STRIP = 3;      // per run, so one busy news day can't flood the strip
-const MAX_AUTO_PER_STRIP = 14;    // newest auto items kept per strip
+const MAX_NEW_PER_STRIP = 5;      // per run: up to one per big-four company plus one other, so no one story floods the strip
+const MAX_AUTO_PER_STRIP = 20;    // newest auto items kept per strip
 const MAX_AGE_DAYS = 120;         // auto items older than this drop off
 const LOOKBACK = 'when:3d';
 const MAX_FRESH_DAYS = 4;       // Google sometimes ignores when:, so check the date too
 
 const VENDORS = [
-  ['OpenAI', /\b(openai|chatgpt|gpt-\d|sora|codex)\b/i],
+  ['OpenAI', /\b(openai|chatgpt|gpt-?\d\S*|sora|codex)\b/i],
   ['Anthropic', /\b(anthropic|claude)\b/i],
-  ['Google', /\b(antigravity|gemini cli|gemini|google cloud|google ai|bard|vertex ai|workspace)\b/i],
+  ['Google', /\b(antigravity|gemini cli|gemini|ai ultra|ai pro|google cloud|google ai|bard|vertex ai|workspace)\b/i],
   ['Microsoft', /\b(copilot|azure|microsoft 365|outlook|teams|linkedin)\b/i],
-  ['xAI', /\b(xai|grok)\b/i],
+  ['xAI', /\b(xai|grok|grok bot)\b/i],
   ['Cursor', /\bcursor\b/i],
   ['Perplexity', /\bperplexity\b/i],
   ['Amazon', /\b(aws|amazon web services|bedrock)\b/i],
@@ -36,24 +36,30 @@ const VENDORS = [
 
 const TRIGGERS = {
   cost: /\b(price (hike|increase|rise)s?|(raise[sd]?|hike[sd]?|increase[sd]?|doubles?|jacks? up)\b[^.]{0,40}\b(prices?|cost|fees?)|more expensive|price jump|pay[- ]as[- ]you[- ]go|usage[- ]based (billing|pricing)|pay[- ]per[- ]use|usage (limits?|caps?)|rate[- ]limit(s|ed|ing)?|weekly limits?|message limits?|throttl\w+|credits? (system|model)|burn(ed|s|ing)? \$?\d|losing money|loses? \$\d|subscription (price|cost)|cuts? (the )?free (tier|plan)|free tier)\b/i,
-  rules: /\b(outages?|went down|goes down|is down|are down|down for (hours|users)|service disruption|disrupted|errors? for users|crash(ed|es)?|deprecat\w+|retir(e|es|ed|ing)\b|shut(s|ting)? down|pull(s|ed)? (the )?(model|access)|cuts? off access|revok\w+ access|bann?(ed|ing|s)|suspen(d|ds|ded|ding|sion)|locked out|account (ban|lock)\w*|data (leak|breach|exposure)|leak(ed|s)?|exposed|train(s|ing)? (ai |its models )?on (your|user|users'|customer|member)s?'? (data|chats|content)|privacy (change|policy)|terms of service change|export controls?)\b/i,
+  rules: /\b(outages?|went down|goes down|is down|are down|down for (hours|users)|service disruption|disrupted|errors? for users|crash(ed|es)?|deprecat\w+|retir(e|es|ed|ing)\b|shut(s|ting)? down|pull(s|ed)? (the )?(model|access)|cuts? off\b|breach(es|ed)?|revok\w+ access|bann?(ed|ing|s)|suspen(d|ds|ded|ding|sion)|locked out|account (ban|lock)\w*|data (leak|breach|exposure)|leak(ed|s)?|exposed|train(s|ing)? (ai |its models )?on (your|user|users'|customer|member)s?'? (data|chats|content)|privacy (change|policy)|terms of service change|export controls?)\b/i,
 };
 
 // Headlines that match the words but aren't news about the product.
 const EXCLUDE = /\b(stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may|plans and|pricing 20\d\d|habit|tricks?|hacks?|ways to|here's|heres|everything you need|avoid|workaround)\b|^(is|are|why|how|what|when|i|my|we)\b|\bi (stopped|tried|switched|used)\b|\?/i;
 
-const QUERIES = {
-  cost: [
-    '(ChatGPT OR OpenAI OR Claude OR Anthropic OR Gemini OR Copilot OR Grok OR Cursor OR Perplexity) ("price increase" OR "price hike" OR "raises prices" OR "more expensive" OR "usage limits" OR "rate limits" OR "weekly limit" OR "pay-as-you-go" OR "usage-based")',
-    '(OpenAI OR Anthropic OR xAI) ("losing money" OR "burned" OR "cash burn")',
-  ],
-  rules: [
-    '(ChatGPT OR Claude OR Gemini OR Copilot OR Grok OR "Microsoft 365" OR AWS OR Azure OR "Google Cloud" OR Cloudflare) (outage OR "went down" OR "is down")',
-    '(OpenAI OR Anthropic OR Gemini OR Copilot OR Grok) (deprecated OR retires OR "shut down" OR "cuts off access" OR "pulls model")',
-    '(ChatGPT OR Claude OR Gemini OR Copilot OR Grok OR LinkedIn OR Meta) ("train on" OR "data exposed" OR "data leak" OR "privacy policy")',
-    '(Antigravity OR Gemini OR ChatGPT OR Claude OR Grok OR Copilot OR Cursor) (banned OR suspended OR "locked out") accounts',
-  ],
+// The big four, searched one by one every run (Patrick, 2026-12-19: "at the very least it should
+// know the names of the 4 bigs ... and crawl based on that"). Each gets its own search per strip.
+const BIG_FOUR = {
+  OpenAI: '(OpenAI OR ChatGPT OR Codex OR Sora)',
+  Anthropic: '(Anthropic OR Claude OR "Claude Code")',
+  Google: '(Gemini OR Antigravity OR "Gemini CLI" OR "Google AI Ultra" OR "Google AI Pro")',
+  xAI: '(xAI OR Grok OR "Grok Bot")',
 };
+const TERMS = {
+  cost: '("price increase" OR "price hike" OR "raises prices" OR "more expensive" OR "usage limits" OR "rate limits" OR "weekly limit" OR "pay-as-you-go" OR "usage-based" OR "pay per use" OR throttled OR "losing money" OR "cash burn" OR "free tier")',
+  rules: '(outage OR "went down" OR "is down" OR banned OR suspended OR "locked out" OR "shut down" OR retires OR deprecated OR "cuts off" OR "pulls" OR "data leak" OR exposed OR breach OR "train on" OR "privacy policy" OR "terms of service")',
+};
+// Others that still matter to the strips (clouds the big four run on, Copilot, Cursor).
+const OTHERS = '(Copilot OR "Microsoft 365" OR Azure OR AWS OR "Google Cloud" OR Cloudflare OR Cursor OR Perplexity)';
+const QUERIES = Object.fromEntries(Object.keys(TERMS).map((strip) => [strip, [
+  ...Object.entries(BIG_FOUR).map(([vendor, names]) => ({ vendor, q: `${names} ${TERMS[strip]}` })),
+  { vendor: 'Other', q: `${OTHERS} ${TERMS[strip]}` },
+]]));
 
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
@@ -110,12 +116,18 @@ async function main() {
   const added = [];
 
   for (const strip of Object.keys(QUERIES)) {
-    const found = [];
-    for (const q of QUERIES[strip]) {
-      try { found.push(...(await fetchQuery(q))); }
-      catch (e) { console.warn(`query failed: ${e.message}`); }
+    // One search per company; take the newest good story from each in turn, so every company gets a look-in.
+    const lists = [];
+    for (const { vendor, q } of QUERIES[strip]) {
+      let got = [];
+      try { got = await fetchQuery(q); }
+      catch (e) { console.warn(`query failed (${vendor}): ${e.message}`); }
+      got.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      console.log(`[${strip}] ${vendor}: ${got.length} results`);
+      lists.push(got);
     }
-    found.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+    const found = [];
+    for (let r = 0; lists.some((l) => l.length > r); r++) for (const l of lists) if (l[r]) found.push(l[r]);
     let n = 0;
     for (const f of found) {
       if (n >= MAX_NEW_PER_STRIP) break;
