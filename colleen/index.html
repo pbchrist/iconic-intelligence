@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Colleen's Job Search System | ICONIC</title>
-<meta name="description" content="Private system brief for Colleen and Jordan: target lanes, how the automated job search runs, and what is needed to go live.">
+<meta name="description" content="Colleen's job search: what it does, what she's aiming for, and her go-live answers.">
 <meta name="theme-color" content="#070813">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -566,6 +566,27 @@
     }
     table.spec td { padding-top: 4px; }
   }
+
+  [hidden] { display: none !important; }
+  /* Intake form */
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .opt {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 9px 12px; font-size: 15px;
+    color: var(--pearl); cursor: pointer;
+  }
+  .opt input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .opt:has(input:checked) { border-color: var(--accent); }
+  .need .field { margin-top: 12px; }
+  .need p.hint { margin: 0; color: var(--muted); }
+  .send-box {
+    background: var(--ink-2); border: 1px solid var(--accent);
+    border-radius: 12px; padding: 18px; margin-top: 16px;
+  }
+  .send-box h3 { margin: 0 0 6px; }
+  .progress { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -574,13 +595,10 @@
   <div class="wrap bar-in">
     <div class="mark">ICONIC <span>Colleen</span></div>
     <nav class="chips" aria-label="Sections">
-      <a href="#lanes">4 Lanes</a>
-      <a href="#schedule">Polling</a>
-      <a href="#flow">How it runs</a>
-      <a href="#machine">On Patrick's box</a>
-      <a href="#market">Local vs. Remote</a>
-      <a href="#connections">Connections</a>
-      <a href="#needed">What's needed</a>
+      <a href="#how">How it works</a>
+      <a href="#aim">What she's aiming for</a>
+      <a href="#expect">What to expect</a>
+      <a href="#start">Start here</a>
     </nav>
   </div>
 </header>
@@ -591,473 +609,375 @@
       <div class="meta-row">
         <span>For <strong>Colleen &amp; Jordan</strong></span>
         <span>Updated <strong>December 19, 2026</strong></span>
-        <span class="status-text">Core system tested. Goes live after Colleen replies.</span>
+        <span class="status-text">Ready to start once the form below is sent.</span>
       </div>
-      <h1>Colleen's automated job search system</h1>
-      <p class="intro">This runs privately on Patrick's computer in Seattle. Every two hours it checks for new openings and filters out bad fits. Each morning Colleen gets one email with three buttons per job, and the system only applies to the roles she taps.</p>
-
-      <div class="glance">
-        <div class="stat-card">
-          <b>Every 2 hours</b>
-          <span>Scans HiringCafe 12 times a day. City and county career sites join at go-live.</span>
-        </div>
-        <div class="stat-card">
-          <b>1 morning email</b>
-          <span>Each match has 3 buttons: View Job, Apply, or Remove.</span>
-        </div>
-        <div class="stat-card">
-          <b>Zero blind blasts</b>
-          <span>Nothing submits without Colleen's tap. It never makes up experience.</span>
-        </div>
-        <div class="stat-card">
-          <b>Private workstation</b>
-          <span>Runs on Patrick's Linux machine in an isolated folder.</span>
-        </div>
+      <h1>Colleen's job search, on autopilot</h1>
+      <p class="intro">We find the right jobs for Colleen. Every morning she gets one email with the best new ones. She taps <strong>Apply</strong> on the ones she likes, and we do the rest. Nothing is sent without her tap.</p>
+      <div class="btn-row">
+        <a class="btn" href="#start">Fill in the go-live form</a>
       </div>
     </div>
   </section>
 
-  <section class="block" id="lanes">
+  <section class="block" id="how">
     <div class="wrap">
-      <h2>4 lanes, 4 tailored resumes</h2>
-      <p>We build <strong>4 separate base resumes — one for each lane below</strong> — so Colleen never sends a generic resume. When she taps Apply, the system grabs the matching lane's resume and fine-tunes it to that exact job.</p>
-
-      <div class="lane-grid">
-        <div class="lane-tile">
-          <span class="lane-num">Lane 1</span>
-          <h3>HR &amp; People Ops</h3>
-          <span class="lane-odds mid">Strong fit (local) / Reach (remote)</span>
-          <p class="lane-roles">HR Generalist, HR Specialist, HR Partner, People Operations.</p>
-          <div class="lane-why">Best at mid-size local companies. Remote corporate listings are reaches: they draw hundreds of applicants within hours.</div>
-        </div>
-
-        <div class="lane-tile">
-          <span class="lane-num">Lane 2</span>
-          <h3>Training &amp; L&amp;D</h3>
-          <span class="lane-odds high">Strong fit</span>
-          <p class="lane-roles">Learning &amp; Development, Training Coordinator, Onboarding, Employee Experience.</p>
-          <div class="lane-why">Directly uses her teaching background and her experience leading a team of 14.</div>
-        </div>
-
-        <div class="lane-tile">
-          <span class="lane-num">Lane 3</span>
-          <h3>Parks &amp; Rec / Cities</h3>
-          <span class="lane-odds high">Strong fit</span>
-          <p class="lane-roles">City &amp; county HR, recreation programs, training, and public operations.</p>
-          <div class="lane-why">Seattle, Bellevue, Tacoma, Bellingham, and county agencies: strong benefits and no flood of national applicants. Public hiring is slow, often 1 to 3 months from application to offer, so these pay off later.</div>
-        </div>
-
-        <div class="lane-tile">
-          <span class="lane-num">Lane 4</span>
-          <h3>Hospitality &amp; Ops</h3>
-          <span class="lane-odds high">Best fit</span>
-          <p class="lane-roles">Operations, Events, and People leadership in resorts, hospitality, or multi-site teams.</p>
-          <div class="lane-why">Leading a 14-person team in hospitality translates directly to running service-business operations.</div>
-        </div>
-      </div>
-
-      <div class="exclude-box">
-        <h3>What we automatically skip (and why)</h3>
-        <p class="exclude-intro">Filtering these out up front keeps Colleen's morning email clean and avoids wasting time on roles that auto-reject.</p>
-        <div class="exclude-grid">
-          <div class="exclude-item">
-            <strong>HR Business Partner (HRBP)</strong>
-            Usually demands 7+ years of corporate HR advising executives. Almost always screens out early-career HR candidates automatically.
-          </div>
-          <div class="exclude-item">
-            <strong>Payroll-only roles</strong>
-            Narrow accounting and tax compliance work that doesn't use her leadership, training, or people strengths.
-          </div>
-          <div class="exclude-item">
-            <strong>Senior / Director tracks</strong>
-            Roles a level or more above the early-career HR, $75k to $85k target band.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="schedule">
-    <div class="wrap">
-      <h2>Polling schedule and sources</h2>
-      <p>Good openings fill up with applicants fast, and checking once a week misses the window. The scanner runs all day, so every posting in Colleen's morning email went live within about the last day.</p>
-
-      <table class="spec">
-        <tbody>
-          <tr>
-            <th>Scan schedule</th>
-            <td><strong>Every 2 hours</strong> (12 sweeps per day). Each sweep pulls newly posted roles, checks how many hours ago they went live, and skips anything already seen or dismissed.</td>
-          </tr>
-          <tr>
-            <th>Sources &amp; links</th>
-            <td>Scans HiringCafe. <strong>Municipal and Parks &amp; Rec boards</strong> (GovernmentJobs / NEOGOV and local city/county portals) are being added for go-live. Each listing is followed each listing straight to the <strong>real employer application page</strong> (Workday, Greenhouse, Lever, NEOGOV, company portals) instead of dead aggregator links.</td>
-          </tr>
-          <tr>
-            <th>Geography</th>
-            <td><strong>Greater Seattle</strong> (50-mile radius, Bothell to Tacoma), <strong>Bellingham</strong> (30-mile radius), and <strong>Remote</strong>.</td>
-          </tr>
-          <tr>
-            <th>Target lanes</th>
-            <td>The 4 lanes above: <strong>HR &amp; People Ops</strong>, <strong>Training &amp; L&amp;D</strong>, <strong>Parks &amp; Rec / Cities</strong>, and <strong>Hospitality &amp; Ops</strong>.</td>
-          </tr>
-          <tr>
-            <th>Hard exclusions</th>
-            <td>Automatically drops <strong>HRBP</strong>, <strong>Payroll-only</strong>, and <strong>Senior / Director</strong> tracks.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block" id="flow">
-    <div class="wrap">
-      <h2>Event-driven flow: nothing submits until Colleen clicks</h2>
-      <p>Scanning and applying are completely separate. Scanning runs every 2 hours; applying only happens when Colleen taps <strong>Apply</strong> in her morning email.</p>
-
+      <h2>How it works</h2>
       <div class="flow">
         <div class="step">
           <div class="step-num">1</div>
           <div>
-            <h3>Background sweep logs new matches</h3>
-            <p>Every 2 hours the scanner pulls fresh listings matching her 4 lanes, locations, and exclusions, removes duplicates, and writes them to Colleen's private ledger.</p>
+            <h3>We look for jobs all day</h3>
+            <p>Every couple of hours we check for new openings around Seattle, Bellingham and remote, and throw out the ones that don't fit her.</p>
           </div>
         </div>
-
         <div class="step">
           <div class="step-num">2</div>
           <div>
-            <h3>Morning digest hits her inbox</h3>
-            <p>Once a morning she gets one clean email with the new openings. Each card shows the title, company, location, posting age, and three buttons: <strong>View Job</strong>, <strong>Apply</strong>, and <strong>Remove</strong>.</p>
+            <h3>She gets one email each morning</h3>
+            <p>Each job has three buttons:</p>
             <div class="tag-row">
-              <span class="tag">View Job: opens employer site</span>
-              <span class="tag ok">Apply: queues tailored application</span>
-              <span class="tag stop">Remove: hides permanently</span>
+              <span class="tag">View Job: see the posting</span>
+              <span class="tag ok">Apply: we apply for her</span>
+              <span class="tag stop">Remove: never see it again</span>
             </div>
           </div>
         </div>
-
         <div class="step">
           <div class="step-num">3</div>
           <div>
-            <h3>Her tap goes straight to Patrick's computer</h3>
-            <p>Each Apply and Remove button is locked to that one job, so nobody else can trigger it. Tapping Remove marks the job closed immediately. Tapping Apply drops that job into the active apply queue.</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">4</div>
-          <div>
-            <h3>Tailored resume, account and form handled for her</h3>
-            <p>For every job she taps Apply on, the system picks the matching resume from her 4 lanes, tweaks the wording to fit the job description using only her real background, creates the employer account if the site needs one (Workday and similar portals), enters the verification code sent to her application email, fills the form, and logs it in her tracker.</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">5</div>
-          <div>
-            <h3>Built-in safety stop</h3>
-            <p>If an employer asks an essay question her real background doesn't answer, or a site blocks the application outright, the runner <strong>pauses and alerts her</strong>. It never guesses and never invents experience.</p>
+            <h3>We apply for her</h3>
+            <p>We tailor her resume to that job, set up any account the employer's site needs, and fill in the application. We only use her real experience. If a question needs her own words, we ask her first.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="machine">
+  <section class="block" id="aim">
     <div class="wrap">
-      <h2>Running locally on Patrick's computer</h2>
-      <p>This does not run on a third-party job-bot subscription that resells resumes or mass-blasts employer portals. It runs on Patrick's own always-on Linux workstation in Seattle.</p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Dedicated and isolated</h3>
-          <ul>
-            <li><strong>Private folder:</strong> Colleen's profile, resume lanes, seen jobs, and application log live in an isolated workspace separate from everything else on the machine.</li>
-            <li><strong>Real browser, read-only scanning:</strong> The scanner uses a real browser session with human-paced delays, never signs into accounts while scanning, and stops immediately if any site asks for a human check.</li>
-            <li><strong>Full log:</strong> Every job seen, skipped, removed, queued, or submitted is recorded with timestamps and the exact employer URL.</li>
-          </ul>
+      <h2>What she's aiming for</h2>
+      <p>Four kinds of jobs, each with its own resume. Local jobs paying $75k to $85k come first.</p>
+      <div class="lane-grid">
+        <div class="lane-tile">
+          <span class="lane-num">1</span>
+          <h3>HR &amp; People Ops</h3>
+          <span class="lane-odds mid">Strong fit (local) / Reach (remote)</span>
+          <p class="lane-roles">HR Generalist, HR Specialist, People Operations.</p>
         </div>
-        <div class="card">
-          <h3>Build status and go-live plan</h3>
-          <div class="status-list">
-            <div class="status-box">
-              <div class="status-label done">Built &amp; verified</div>
-              <strong>HiringCafe scanner &amp; filters</strong>
-              <p>Dry-run completed across Seattle + Remote HR Generalist queries with real employer URLs resolved.</p>
-            </div>
-            <div class="status-box">
-              <div class="status-label done">Built &amp; verified</div>
-              <strong>3-button morning digest &amp; click listener</strong>
-              <p>HTML + plain-text email preview and signed Apply/Remove click handler built and tested locally.</p>
-            </div>
-            <div class="status-box">
-              <div class="status-label next">Building for go-live</div>
-              <strong>City, county &amp; Parks &amp; Rec boards</strong>
-              <p>GovernmentJobs / NEOGOV and local city and county portals for Lane 3.</p>
-            </div>
-            <div class="status-box">
-              <div class="status-label next">Built from Colleen's replies</div>
-              <strong>4 lane resumes, portal &amp; apply runner</strong>
-              <p>Locked to her verified facts, connected to a shared Google Sheet tracker, and switched on after one live inbox test.</p>
-            </div>
-          </div>
+        <div class="lane-tile">
+          <span class="lane-num">2</span>
+          <h3>Training</h3>
+          <span class="lane-odds high">Strong fit</span>
+          <p class="lane-roles">Training, onboarding and employee development. Uses her teaching background.</p>
+        </div>
+        <div class="lane-tile">
+          <span class="lane-num">3</span>
+          <h3>City &amp; County jobs</h3>
+          <span class="lane-odds high">Strong fit</span>
+          <p class="lane-roles">City and county HR, Parks &amp; Rec, and training. Great benefits. City and county job sites are being added before launch.</p>
+        </div>
+        <div class="lane-tile">
+          <span class="lane-num">4</span>
+          <h3>Hospitality &amp; Operations</h3>
+          <span class="lane-odds high">Best fit</span>
+          <p class="lane-roles">Running teams at resorts, events and service businesses. She's led a team of 14.</p>
         </div>
       </div>
+      <p>We skip jobs that would screen her out: senior HR Business Partner, payroll-only and director roles.</p>
     </div>
   </section>
 
-  <section class="block" id="market">
+  <section class="block" id="expect">
     <div class="wrap">
-      <h2>Local vs. Remote: honest market reality</h2>
-      <p>The HR job market right now rewards precision, not volume. Setting expectations straight up front saves weeks of wasted effort.</p>
-
+      <h2>What to expect</h2>
       <div class="grid-2">
         <div class="card highlight">
-          <h3>Primary focus: Local &amp; hybrid ($75k to $85k)</h3>
-          <p><strong>Seattle, Eastside, Bothell to Tacoma, and Bellingham.</strong> Local employers and cities get a fraction of the applicant noise that remote postings get.</p>
-          <ul>
-            <li><strong>Less crowded:</strong> Local and municipal postings don't get flooded by 500 national applicants in an hour.</li>
-            <li><strong>Fresh every morning:</strong> Every posting in her email went live within about a day, so she applies before most of the pile builds.</li>
-          </ul>
+          <h3>Local jobs are where she wins</h3>
+          <p>Local companies and cities get far fewer applicants than remote jobs. Every job in her email is about a day old or newer, so she's early.</p>
         </div>
-
         <div class="card">
-          <h3>Reach: Remote HR Generalist</h3>
-          <p>Remote corporate HR Generalist listings draw hundreds of applicants within hours, including laid-off senior HR managers. We still scan and surface the freshest ones as <strong>reaches</strong>, but we do not build the whole plan around them.</p>
-          <ul>
-            <li><strong>4 lane resumes:</strong> One dedicated resume per lane, tuned per job — never one generic resume blasted everywhere.</li>
-          </ul>
+          <h3>Remote and city jobs take patience</h3>
+          <p>Remote HR jobs get hundreds of applicants in hours, so treat them as long shots. City and county jobs often take 1 to 3 months to hire.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="connections">
+  <section class="block" id="start">
     <div class="wrap">
-      <h2>Example: Connections tool (inside her portal)</h2>
-      <p><strong>This is a working example of what will live in Colleen's portal.</strong> Warm intros beat cold applications every time. Whenever a former coworker, manager, or friend pops into her head, she drops them in here. In her live portal, those names save straight to her system and automatically flag matching companies. (You can test it below right now — anything you type saves in your browser.)</p>
+      <h2>Start here: the go-live form</h2>
+      <p>Fill this in and tap <strong>Send to Patrick</strong>. That's all it takes to switch it on. Your answers save on this device as you go, so you can stop and come back.</p>
 
-      <form class="conn-form" id="connForm">
-        <div class="field-grid">
-          <div class="field">
-            <label for="connName">Person's name</label>
-            <input id="connName" type="text" placeholder="e.g. Sarah Chen" required>
-          </div>
-          <div class="field">
-            <label for="connCompany">Company or organization</label>
-            <input id="connCompany" type="text" placeholder="e.g. City of Seattle, King County Parks, Nordstrom, UW">
-          </div>
-          <div class="field">
-            <label for="connRole">Their role / how you know them</label>
-            <input id="connRole" type="text" placeholder="e.g. Former manager, now HR Director">
-          </div>
-          <div class="field">
-            <label for="connLink">LinkedIn or contact info (optional)</label>
-            <input id="connLink" type="text" placeholder="URL, email, or 'have her cell'">
-          </div>
-          <div class="field full">
-            <label for="connNotes">Quick note (optional)</label>
-            <input id="connNotes" type="text" placeholder="e.g. Close friend, happy to intro me to their People team">
+      <form id="intake" class="checklist">
+        <div class="need">
+          <div class="need-head"><h3>1. What jobs should we go after?</h3></div>
+          <p class="hint">Leave all checked unless she wants to drop one.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="lanes" value="HR & People Ops" checked> HR &amp; People Ops</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="Training" checked> Training</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="City & County jobs" checked> City &amp; County jobs</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="Hospitality & Operations" checked> Hospitality &amp; Operations</label>
+            <label class="opt"><input type="checkbox" name="lanes" value="Remote long shots" checked> Include remote long shots</label>
           </div>
         </div>
-        <div class="btn-row">
-          <button class="btn" type="submit">Add connection</button>
-          <button class="btn ghost" type="button" id="copyConns">Copy list for Patrick</button>
-          <a class="btn ghost" id="emailConns" href="mailto:?subject=Colleen%20-%20Warm%20Connections">Open email draft</a>
-          <span class="copy-note" id="connStatus" aria-live="polite"></span>
+
+        <div class="need">
+          <div class="need-head"><h3>2. Anything missing from her resume?</h3></div>
+          <p class="hint">Check any HR tools she's used.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="tools" value="Workday"> Workday</label>
+            <label class="opt"><input type="checkbox" name="tools" value="ADP"> ADP</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Gusto"> Gusto</label>
+            <label class="opt"><input type="checkbox" name="tools" value="BambooHR"> BambooHR</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Paylocity"> Paylocity</label>
+            <label class="opt"><input type="checkbox" name="tools" value="UKG"> UKG</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Microsoft Office / Excel"> Microsoft Office / Excel</label>
+            <label class="opt"><input type="checkbox" name="tools" value="Google Workspace"> Google Workspace</label>
+          </div>
+          <div class="field">
+            <label for="wins">Wins, numbers or anything else to add</label>
+            <textarea id="wins" name="wins" rows="3" placeholder="e.g. cut new-hire training from 3 weeks to 2; hired 20 seasonal staff in a month"></textarea>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>3. Her email</h3></div>
+          <div class="field">
+            <label for="email">Email for the morning job list</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com">
+          </div>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="sameEmail" value="yes" checked> Use this same email when applying</label>
+          </div>
+          <div class="field" id="applyEmailField" hidden>
+            <label for="applyEmail">Email to apply with</label>
+            <input id="applyEmail" name="applyEmail" type="email" placeholder="name@example.com">
+          </div>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="codesOk" value="yes"> OK for the system to read employer sign-up and verification emails in the applying inbox</label>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>4. Her hard nos</h3></div>
+          <p class="hint">Lowest salary she'd take:</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="floor" value="$70k"> $70k</label>
+            <label class="opt"><input type="radio" name="floor" value="$75k" checked> $75k</label>
+            <label class="opt"><input type="radio" name="floor" value="$80k"> $80k</label>
+            <label class="opt"><input type="radio" name="floor" value="$85k"> $85k</label>
+          </div>
+          <p class="hint">Longest commute:</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="commute" value="30 minutes"> 30 min</label>
+            <label class="opt"><input type="radio" name="commute" value="45 minutes" checked> 45 min</label>
+            <label class="opt"><input type="radio" name="commute" value="1 hour"> 1 hour</label>
+          </div>
+          <p class="hint">Days in the office:</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="office" value="Fully remote only"> Remote only</label>
+            <label class="opt"><input type="radio" name="office" value="Up to 2 days a week"> Up to 2 days</label>
+            <label class="opt"><input type="radio" name="office" value="Up to 3 days a week"> Up to 3 days</label>
+            <label class="opt"><input type="radio" name="office" value="Any, including 5 days" checked> Any, even 5 days</label>
+          </div>
+          <div class="field">
+            <label for="skip">Companies to skip (optional)</label>
+            <input id="skip" name="skip" type="text" placeholder="e.g. her current employer">
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>5. Optional questions about her background</h3></div>
+          <p class="hint">Many applications ask optional questions about gender, race, veteran status and disability.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="demo" value="Prefer not to answer every time" checked> Always "Prefer not to answer"</label>
+            <label class="opt"><input type="radio" name="demo" value="Use her answers"> Use her answers</label>
+          </div>
+          <div class="field" id="demoField" hidden>
+            <label for="demoText">Her answers</label>
+            <textarea id="demoText" name="demoText" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="need">
+          <div class="need-head"><h3>6. People she knows (optional)</h3></div>
+          <p class="hint">A friend inside a company beats a cold application. Add anyone who could put in a good word.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="connName">Name</label>
+              <input id="connName" type="text" placeholder="e.g. Sarah Chen">
+            </div>
+            <div class="field">
+              <label for="connCompany">Where they work</label>
+              <input id="connCompany" type="text" placeholder="e.g. City of Seattle">
+            </div>
+            <div class="field full">
+              <label for="connNotes">How she knows them (optional)</label>
+              <input id="connNotes" type="text" placeholder="e.g. former manager">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost" type="button" id="addConn">Add person</button>
+          </div>
+          <div id="connList"></div>
+        </div>
+
+        <div class="send-box">
+          <h3>Send it</h3>
+          <p class="progress" id="progress"></p>
+          <div class="btn-row">
+            <button class="btn" type="button" id="sendBtn">Send to Patrick</button>
+            <button class="btn ghost" type="button" id="copyBtn">Copy answers</button>
+            <span class="copy-note" id="sendNote" aria-live="polite"></span>
+          </div>
         </div>
       </form>
-
-      <div class="conn-count" id="connCount"></div>
-      <div id="connList"></div>
-    </div>
-  </section>
-
-  <section class="block" id="needed">
-    <div class="wrap">
-      <h2>What we need to turn it on</h2>
-      <p>Patrick already has your resume and standard defaults are set (US work authorized, available ASAP). Just confirm these four things:</p>
-
-      <div class="checklist">
-        <div class="need">
-          <div class="need-head">
-            <h3>1. Anything missing from your resume</h3>
-          </div>
-          <p style="margin-bottom: 0;">Any wins, numbers, or HR tools (Workday, ADP, Gusto, BambooHR, etc.) that aren't already on it.</p>
-        </div>
-
-        <div class="need">
-          <div class="need-head">
-            <h3>2. Email for the morning digest</h3>
-          </div>
-          <p style="margin-bottom: 0;">Which email gets the morning buttons, and whether to use that same one when applying. Employer sign-ups and verification codes go to the applying email, so the system needs to be able to read it.</p>
-        </div>
-
-        <div class="need">
-          <div class="need-head">
-            <h3>3. Hard nos</h3>
-          </div>
-          <p style="margin-bottom: 0;">Your salary floor (we're targeting $75k to $85k), max commute / days in office, and any companies to skip.</p>
-        </div>
-
-        <div class="need">
-          <div class="need-head">
-            <h3>4. Optional demographic questions</h3>
-          </div>
-          <p style="margin-bottom: 0;">Many applications ask optional questions about gender, race, veteran status, and disability. Tell us how you want these answered, or whether to choose "Prefer not to answer" every time.</p>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn" type="button" id="copyChecklist">Copy questions to reply</button>
-        <span class="copy-note" id="copyNote" aria-live="polite"></span>
-      </div>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <span>ICONIC / Private unlisted page (not indexed by search engines)</span>
-  <span>Updated December 19, 2026 by Patrick Christell</span>
+  <span>ICONIC / Private page (not listed in search engines)</span>
+  <span>Prepared by Patrick Christell</span>
 </footer>
 
 <script>
 (function () {
-  var STORAGE_KEY = "colleen_connections_v1";
-  var form = document.getElementById("connForm");
-  var listEl = document.getElementById("connList");
-  var countEl = document.getElementById("connCount");
-  var statusEl = document.getElementById("connStatus");
-  var emailLink = document.getElementById("emailConns");
+  var KEY = "colleen_intake_v2";
+  var form = document.getElementById("intake");
+  var conns = [];
 
-  function loadConns() {
+  function load() {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveConns(items) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      var d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!d) return;
+      conns = d.conns || [];
+      Object.keys(d.fields || {}).forEach(function (name) {
+        var v = d.fields[name];
+        var els = form.querySelectorAll('[name="' + name + '"]');
+        els.forEach(function (el) {
+          if (el.type === "checkbox") el.checked = Array.isArray(v) ? v.indexOf(el.value) > -1 : !!v;
+          else if (el.type === "radio") el.checked = el.value === v;
+          else el.value = v;
+        });
+      });
     } catch (e) {}
   }
 
-  function formatConnsText(items) {
-    if (!items.length) return "No connections added yet.";
-    return "Colleen's Warm Connections (" + items.length + "):\n\n" + items.map(function (c, i) {
-      var head = (i + 1) + ". " + c.name + (c.company ? " (" + c.company + ")" : "");
-      var parts = [];
-      if (c.role) parts.push("Role/relation: " + c.role);
-      if (c.link) parts.push("Contact/link: " + c.link);
-      if (c.notes) parts.push("Notes: " + c.notes);
-      return parts.length ? head + "\n   " + parts.join(" | ") : head;
-    }).join("\n\n");
+  function collect() {
+    var f = {};
+    form.querySelectorAll("[name]").forEach(function (el) {
+      if (el.type === "checkbox") {
+        if (el.name === "lanes" || el.name === "tools") {
+          f[el.name] = f[el.name] || [];
+          if (el.checked) f[el.name].push(el.value);
+        } else f[el.name] = el.checked;
+      } else if (el.type === "radio") {
+        if (el.checked) f[el.name] = el.value;
+      } else f[el.name] = el.value.trim();
+    });
+    return f;
   }
 
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, function (m) {
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ fields: collect(), conns: conns })); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (m) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
     });
   }
 
-  function render() {
-    var items = loadConns();
-    emailLink.href = "mailto:?subject=" + encodeURIComponent("Colleen - Warm Connections") + "&body=" + encodeURIComponent(formatConnsText(items));
-
-    if (!items.length) {
-      countEl.textContent = "";
-      listEl.innerHTML = '<div class="conn-empty">No connections added yet. Add anyone who comes to mind above; they stay saved on this device until you remove them.</div>';
-      return;
-    }
-
-    countEl.textContent = items.length + (items.length === 1 ? " connection saved on this device" : " connections saved on this device");
-    listEl.innerHTML = '<div class="conn-list">' + items.map(function (c) {
-      var meta = [c.role, c.link, c.notes].filter(Boolean).map(esc).join(" · ");
-      return (
-        '<div class="conn-item">' +
-          '<div>' +
-            '<strong>' + esc(c.name) + '</strong>' +
-            (c.company ? ' <span style="color:var(--accent-2)">@ ' + esc(c.company) + '</span>' : '') +
-            (meta ? '<div class="conn-meta">' + meta + '</div>' : '') +
-          '</div>' +
-          '<button class="btn ghost small" type="button" data-del="' + esc(c.id) + '">Remove</button>' +
-        '</div>'
-      );
-    }).join("") + '</div>';
+  function update() {
+    var f = collect();
+    document.getElementById("applyEmailField").hidden = !!f.sameEmail;
+    document.getElementById("demoField").hidden = f.demo !== "Use her answers";
+    var list = document.getElementById("connList");
+    list.innerHTML = conns.length ? '<div class="conn-list">' + conns.map(function (c, i) {
+      return '<div class="conn-item"><div><strong>' + esc(c.name) + '</strong>' +
+        (c.company ? ' @ ' + esc(c.company) : '') +
+        (c.notes ? '<div class="conn-meta">' + esc(c.notes) + '</div>' : '') +
+        '</div><button class="btn ghost small" type="button" data-del="' + i + '">Remove</button></div>';
+    }).join("") + '</div>' : "";
+    var missing = [];
+    if (!f.email) missing.push("her email");
+    if (!f.sameEmail && !f.applyEmail) missing.push("the applying email");
+    if (!f.codesOk) missing.push("the OK to read sign-up emails");
+    if (!(f.lanes || []).length) missing.push("at least one kind of job");
+    document.getElementById("progress").textContent = missing.length
+      ? "Still needed: " + missing.join(", ") + "."
+      : "Everything needed is filled in. Ready to send.";
+    save();
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = document.getElementById("connName").value.trim();
-    if (!name) return;
-    var items = loadConns();
-    items.unshift({
-      id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
-      name: name,
+  function summary() {
+    var f = collect();
+    var lines = [
+      "Colleen go-live answers",
+      "",
+      "1. Jobs to go after: " + ((f.lanes || []).join(", ") || "none checked"),
+      "2. HR tools: " + ((f.tools || []).join(", ") || "none checked"),
+      "   Wins / additions: " + (f.wins || "none"),
+      "3. Morning email: " + (f.email || "not given"),
+      "   Apply with: " + (f.sameEmail ? "same email" : (f.applyEmail || "not given")),
+      "   OK to read sign-up and verification emails: " + (f.codesOk ? "yes" : "no"),
+      "4. Salary floor: " + (f.floor || "not chosen"),
+      "   Longest commute: " + (f.commute || "not chosen"),
+      "   Days in office: " + (f.office || "not chosen"),
+      "   Companies to skip: " + (f.skip || "none"),
+      "5. Optional background questions: " + (f.demo || "not chosen") + (f.demo === "Use her answers" ? " (" + (f.demoText || "none given") + ")" : "")
+    ];
+    if (conns.length) {
+      lines.push("6. People she knows:");
+      conns.forEach(function (c, i) {
+        lines.push("   " + (i + 1) + ". " + c.name + (c.company ? " (" + c.company + ")" : "") + (c.notes ? " - " + c.notes : ""));
+      });
+    } else lines.push("6. People she knows: none added");
+    return lines.join("\n");
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  document.getElementById("addConn").addEventListener("click", function () {
+    var n = document.getElementById("connName");
+    if (!n.value.trim()) { n.focus(); return; }
+    conns.push({
+      name: n.value.trim(),
       company: document.getElementById("connCompany").value.trim(),
-      role: document.getElementById("connRole").value.trim(),
-      link: document.getElementById("connLink").value.trim(),
       notes: document.getElementById("connNotes").value.trim()
     });
-    saveConns(items);
-    form.reset();
-    document.getElementById("connName").focus();
-    statusEl.textContent = "Saved on this device.";
-    render();
+    n.value = ""; document.getElementById("connCompany").value = ""; document.getElementById("connNotes").value = "";
+    n.focus();
+    update();
   });
 
-  listEl.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-del]");
-    if (!btn) return;
-    var id = btn.getAttribute("data-del");
-    var items = loadConns().filter(function (c) { return c.id !== id; });
-    saveConns(items);
-    statusEl.textContent = "";
-    render();
+  document.getElementById("connList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]");
+    if (!b) return;
+    conns.splice(Number(b.getAttribute("data-del")), 1);
+    update();
   });
 
-  document.getElementById("copyConns").addEventListener("click", function () {
-    var items = loadConns();
-    if (!items.length) {
-      statusEl.textContent = "Add at least one connection first.";
-      return;
-    }
-    var text = formatConnsText(items);
+  document.getElementById("sendBtn").addEventListener("click", function () {
+    window.location.href = "mailto:patrick@iconic.onl?subject=" +
+      encodeURIComponent("Colleen go-live answers") + "&body=" + encodeURIComponent(summary());
+    document.getElementById("sendNote").textContent = "Your email app should open with the answers filled in. Just hit send.";
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var note = document.getElementById("sendNote");
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        statusEl.textContent = "Copied. Paste it into a text or email to Patrick.";
+      navigator.clipboard.writeText(summary()).then(function () {
+        note.textContent = "Copied. Paste it into a text or email to Patrick.";
       });
-    } else {
-      statusEl.textContent = "Copy blocked by browser. Tap Open email draft instead.";
-    }
+    } else note.textContent = "Copy is blocked here. Use Send to Patrick instead.";
   });
 
-  document.getElementById("copyChecklist").addEventListener("click", function () {
-    var items = loadConns();
-    var lines = [
-      "Colleen Go-Live Basics:",
-      "1. Anything missing from your resume (wins, numbers, HR tools):",
-      "2. Email for the morning digest (same one for applying?):",
-      "3. Hard nos (salary floor, max commute/days in office, companies to skip):",
-      "4. Optional demographic questions (your answers, or Prefer not to answer):"
-    ];
-    if (items.length) {
-      lines.push("", formatConnsText(items));
-    }
-    var text = lines.join("\n");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        document.getElementById("copyNote").textContent = "Checklist copied. Paste it straight into a text or email.";
-      });
-    } else {
-      document.getElementById("copyNote").textContent = "Copy blocked by browser. Just reply to items 1 through 4 above.";
-    }
-  });
-
-  render();
+  load();
+  update();
 })();
 </script>
 </body>
