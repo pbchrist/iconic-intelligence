@@ -1,0 +1,37 @@
+# Every 48 hours: search the news for stories about rented AI (price hikes, limits,
+# outages, models pulled, data exposed), add new ones to data/ai-news.json, and republish.
+# The news strips (news-strip.js) read that file. Patrick, 2026-12-18: "every 48 hours is fine".
+name: Refresh AI news strip
+on:
+  schedule:
+    - cron: '23 14 */2 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ai-news
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Search the news and add new articles
+        run: node scripts/update-ai-news.mjs
+      - name: Commit and republish if anything was added
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/ai-news.json; then echo "No new articles."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/ai-news.json
+          git commit -m "News strip: add new articles"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with this token doesn't trigger other workflows, so start the publish by hand.
+          gh workflow run pages.yml --ref main
