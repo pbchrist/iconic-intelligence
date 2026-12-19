@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:16:35.687Z",
+ "updated": "2026-12-19T00:17:49.103Z",
  "items": [
   {
    "strip": "rules",
@@ -51,6 +51,57 @@
    "wide": false,
    "curated": false,
    "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "Anthropic",
+   "title": "Anthropic addresses Cloud outage and monitors stability of AI services",
+   "summary": "",
+   "sources": [
+    {
+     "name": "المتداول العربي",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQR1lMYkhybk5zOHRJQVRUOXlfREJ0QVZBNC0tYUlJdzNwWTlrazlwbXI0YTh0VlZMLTE0Sk5VR1UtckdqaXpFT3JrUWh2Qkp6VjNadFJKbVNJRjMtby1qeDdnZG5pZDNGVTlEX0h0cHhaV2x5UzVrd2dwYTNIb1dpaUIxbzRBa3pZUk9ES214QW84aUc2bzBiN0JYeU1ZeHlUdmNwQ1c4UFljazQ2QW8zbW5UYmdSY1BRWmFGay1BRTBMVzUzamc?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:17:49.103Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "OpenAI",
+   "title": "OpenAI banned nearly 10,000 accounts over election interference attempts",
+   "summary": "",
+   "sources": [
+    {
+     "name": "The Next Web",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPd3ZzYVRoaVFiYXhZZXIwMWFYRjVrakJ6bVdETUNEdkw4amxTUmhiMnFuTUl1MmtXN252ODBObjVwYjdDaHNoQVZvNlpQelRiZE1wSFhJRXdlRlpvU1BuYXBuV014ZEZaNlM2Zllidm4wTWxuMktkQy1mc3RSbm1SV0FvN0V1ckpy?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:17:49.103Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "Microsoft",
+   "title": "Microsoft 365 is down again, preventing users from signing in to apps (Update: Recovery underway)",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Android Authority",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRUNpSDRZOGZ6NlhtWVhNLXNLNURoNXc0YVlVSE1yVXR0NWZKb0JWMWNuZkhFMV9LYWl5SHBFdTdWWGZYZktoRnhZRXJPTjdTRy12Q3U0ZnIxdkMwWXAwd1U5TG5HYXBlc0tmeVpZMEtqWm1ramc0bmJoN0dkZnpYUUd3?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:17:49.103Z"
   },
   {
    "strip": "cost",
