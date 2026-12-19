@@ -206,6 +206,18 @@
     color: var(--muted);
     margin: 0;
   }
+  .lane-odds {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  .lane-odds.high { background: rgba(185, 255, 210, 0.14); color: var(--success); }
+  .lane-odds.mid { background: rgba(146, 156, 255, 0.16); color: var(--accent-2); }
+  .lane-odds.long { background: rgba(255, 159, 186, 0.14); color: var(--danger); }
   .lane-why {
     margin-top: auto;
     padding-top: 10px;
@@ -614,13 +626,15 @@
         <div class="lane-tile">
           <span class="lane-num">Lane 1</span>
           <h3>HR &amp; People Ops</h3>
+          <span class="lane-odds mid">Solid shot (local) / Hail Mary (remote)</span>
           <p class="lane-roles">HR Generalist, HR Specialist, HR Partner, People Operations.</p>
-          <div class="lane-why">Best fit at mid-size local companies that want hands-on people support, not corporate red tape.</div>
+          <div class="lane-why">Best at mid-size local companies. Remote corporate listings are Hail Marys (hundreds of applicants in hours).</div>
         </div>
 
         <div class="lane-tile">
           <span class="lane-num">Lane 2</span>
           <h3>Training &amp; L&amp;D</h3>
+          <span class="lane-odds high">Strong shot</span>
           <p class="lane-roles">Learning &amp; Development, Training Coordinator, Onboarding, Employee Experience.</p>
           <div class="lane-why">Directly uses her teaching background and experience coaching a team of 14.</div>
         </div>
@@ -628,13 +642,15 @@
         <div class="lane-tile">
           <span class="lane-num">Lane 3</span>
           <h3>Parks &amp; Rec / Cities</h3>
+          <span class="lane-odds high">Strong shot</span>
           <p class="lane-roles">City &amp; county HR, recreation programs, training, and public operations.</p>
-          <div class="lane-why">Seattle, Bellevue, Tacoma, Bellingham, and county agencies offer strong benefits and far less competition.</div>
+          <div class="lane-why">Seattle, Bellevue, Tacoma, Bellingham, and county agencies: strong benefits and far less competition.</div>
         </div>
 
         <div class="lane-tile">
           <span class="lane-num">Lane 4</span>
           <h3>Hospitality &amp; Ops</h3>
+          <span class="lane-odds high">Best shot</span>
           <p class="lane-roles">Operations, Events, and People leadership in resorts, hospitality, or multi-site teams.</p>
           <div class="lane-why">Running a 14-person team in hospitality translates immediately to service-business operations.</div>
         </div>
@@ -854,69 +870,34 @@
 
   <section class="block" id="needed">
     <div class="wrap">
-      <h2>What Patrick needs from Colleen to go live</h2>
-      <p>The scanning and email side is already built. Send these five items over (messy bullet points or a voice note are fine) and we will run the first live test to her inbox.</p>
+      <h2>What we need to turn it on</h2>
+      <p>Patrick already has your resume and standard defaults are set (US work authorized, available ASAP, "Prefer not to answer" on optional disclosures). Just confirm these three things:</p>
 
       <div class="checklist">
         <div class="need">
           <div class="need-head">
-            <h3>1. Final resume + real numbers</h3>
-            <span class="need-req">Required</span>
+            <h3>1. Anything missing from your resume</h3>
           </div>
-          <ul>
-            <li><strong>Latest resume file</strong> (PDF or Word doc) to use as the source of truth.</li>
-            <li><strong>Concrete wins &amp; numbers</strong> we can safely use when tailoring: managing the team of 14, hiring/onboarding volume, training programs built, scheduling/ops scope, and any HR tools used (Workday, ADP, Gusto, BambooHR, UKG, etc.).</li>
-          </ul>
+          <p style="margin-bottom: 0;">Any wins, numbers, or HR tools (Workday, ADP, Gusto, BambooHR, etc.) that aren't already on it.</p>
         </div>
 
         <div class="need">
           <div class="need-head">
-            <h3>2. Email address for the morning digest</h3>
-            <span class="need-req">Required</span>
+            <h3>2. Email for the morning digest</h3>
           </div>
-          <ul>
-            <li>The exact email address where she wants the morning 3-button digest delivered.</li>
-            <li>Confirm whether she wants applications submitted under that same email or a separate job-search email so employer replies stay clean.</li>
-          </ul>
+          <p style="margin-bottom: 0;">Which email gets the morning buttons, and whether to use that same one when applying.</p>
         </div>
 
         <div class="need">
           <div class="need-head">
-            <h3>3. Guardrails &amp; do-not-apply list</h3>
-            <span class="need-req">Required</span>
+            <h3>3. Hard nos</h3>
           </div>
-          <ul>
-            <li><strong>Salary floor &amp; target:</strong> Confirm $80k target (and whether $75k is the hard floor).</li>
-            <li><strong>Commute &amp; hybrid comfort:</strong> Max drive time and max days in office for Seattle, Eastside, Bothell to Tacoma, and Bellingham.</li>
-            <li><strong>Blocked companies:</strong> Current employer, past employers, or any industries she wants skipped automatically.</li>
-            <li><strong>Exclusions check:</strong> Confirm hard skips on HRBP and Payroll-only roles, and flag any other titles to drop.</li>
-          </ul>
-        </div>
-
-        <div class="need">
-          <div class="need-head">
-            <h3>4. Standard application form answers</h3>
-            <span class="need-req">Required for auto-apply</span>
-          </div>
-          <ul>
-            <li>Full legal name, phone number, city/state/ZIP, and LinkedIn URL.</li>
-            <li>US work authorization (yes/no) and sponsorship needed (yes/no).</li>
-            <li>Earliest start date / notice period (e.g., 2 weeks).</li>
-            <li>Standard voluntary disclosures preference (most people pick "Prefer not to answer" across gender, race, veteran, and disability).</li>
-          </ul>
-        </div>
-
-        <div class="need">
-          <div class="need-head">
-            <h3>5. Quick live test &amp; green light</h3>
-            <span class="need-req">Final step</span>
-          </div>
-          <p style="margin-bottom: 0;">Once items 1 to 4 are in, Patrick sends one live test digest to Colleen's inbox. She taps one test link on her phone to confirm it works, reviews the shared Google Sheet tracker, and gives the word to turn on the 2-hour schedule.</p>
+          <p style="margin-bottom: 0;">Salary floor ($75k–$80k+), max commute / days in office, and any companies to skip.</p>
         </div>
       </div>
 
       <div class="btn-row">
-        <button class="btn" type="button" id="copyChecklist">Copy checklist to reply</button>
+        <button class="btn" type="button" id="copyChecklist">Copy questions to reply</button>
         <span class="copy-note" id="copyNote" aria-live="polite"></span>
       </div>
     </div>
@@ -1045,12 +1026,10 @@
   document.getElementById("copyChecklist").addEventListener("click", function () {
     var items = loadConns();
     var lines = [
-      "Colleen Job Search Go-Live Inputs:",
-      "1. Resume PDF/Word + key numbers & HR tools used:",
-      "2. Email for morning digest (and application email if different):",
-      "3. Salary floor/target, commute/hybrid limits, and any blocked companies:",
-      "4. Standard form info (phone, city/ZIP, LinkedIn URL, work auth, notice period, EEOC preference):",
-      "5. Good to run the first live test digest? (Yes/No):"
+      "Colleen Go-Live Basics:",
+      "1. Anything missing from your resume (wins, numbers, HR tools):",
+      "2. Email for the morning digest (same one for applying?):",
+      "3. Hard nos (salary floor, max commute/days in office, companies to skip):"
     ];
     if (items.length) {
       lines.push("", formatConnsText(items));
