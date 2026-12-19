@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-19T00:19:02.834Z",
+ "updated": "2026-12-19T18:38:35.780Z",
  "items": [
+  {
+   "strip": "cost",
+   "date": "2026-12-19",
+   "when": "Dec 19, 2026",
+   "org": "xAI",
+   "title": "Grok Bot users burn through weekly limits in days and roast xAI on X",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Startup Fortune",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSlVkQzNEYjZSb2tkb1pxbnFrNmFCd05oLUk3M1pUTWxSLXp2Z3VDU3RQdzNtcWVidjgtYUIxc29Gc2tocmxiNlMzcWtIZnZNbF9vY3pIa0lsMFRzQlRuX3R2ZUttSnNUUTc4aVRnLWZZNnNFdkVfenRnWEh6QTM3LXhBZzZ3TkI5VEJwVXNHYzJ3eVhBV0JCTkpMOEI?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T18:38:35.780Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-19",
+   "when": "Dec 19, 2026",
+   "org": "OpenAI",
+   "title": "Chinese researcher uses OpenAI to crack encryption maths before being banned",
+   "summary": "",
+   "sources": [
+    {
+     "name": "South China Morning Post",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQcDhQd2tZd2ZrMEtpTVN0bmFGUF9JUzVQUEtmTzEyMy1DeV9nSnJpRkJJLWdDM3QteE9MaHdJdjc5TW53Wm9sZWJ2d0xVQ1ZuOVAydXdLUU8zV3pVWW1LeFNHcUF0SU1HQ3pIejhJSnJ0XzY4a2hyZ1dVZXV5QXItMDU3WjNhN0NGY0dwZ3ZfTGdBLU4wcW1UTlFrSE1RNHVDNEk0TWRIOXNxU0IzTXgxX0hib1ZRdWt1ODJ0X9IBvAFBVV95cUxPb09rYkNaWkhGdElHTFNYMXpsa21XaXdRbDQ2WFJuTGZaWENFN2dheDJBcVFzcVZiZXlpVURIbHdIZEhSdmJwd2oySWxTUU5IcFFxVXdIUEZGQTFXNmtwUVlqZGlKSlpRMGZ6UjBFdXIxcFFQX1Z2M3dIYWRvUFZscmM5azViRnYtbUVxcnF3MkFZYnJCaERBMlA1bkhXb1BFQmR4WnpISkc1U08tR3NnV3Eza0hSbkt5UEZmbQ?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T18:38:35.780Z"
+  },
   {
    "strip": "rules",
    "date": "2026-12-18",
@@ -51,6 +85,23 @@
    "wide": false,
    "curated": false,
    "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "Google",
+   "title": "Google Adjusts Gemini Usage Limits After User Backlash",
+   "summary": "",
+   "sources": [
+    {
+     "name": "TechJuice",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVEJUcEw0QWw3THVnMC04NVQ5Q1NzQUdYQ3JVVldVdTRRNkV6WTZvVDRFX3dhbXlpbnFVN2ZWLWI5N19IVEZld2lSWUpUcGlueDlDbVc5RzdxQk44NVFVNno3b2thWTVIYy15OU9GSENaUkN5TkhUZFlJX2dPM2pGaVdxUDdWakNzUVE?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T18:38:35.780Z"
   },
   {
    "strip": "rules",
