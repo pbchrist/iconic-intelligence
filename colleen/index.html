@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Colleen's Job Search System | ICONIC</title>
-<meta name="description" content="Private system brief for Colleen Bjurstrom and Jordan Welch: how the automated job search runs, how often it checks, and what is needed to go live.">
+<meta name="description" content="Private system brief for Colleen Bjurstrom and Jordan Welch: target lanes, how the automated job search runs, and what is needed to go live.">
 <meta name="theme-color" content="#070813">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
 
   .wrap {
     width: 100%;
-    max-width: 920px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 0 20px;
   }
@@ -171,6 +171,87 @@
   }
   p { margin: 0 0 14px; color: var(--muted); }
   p strong { color: var(--pearl); font-weight: 600; }
+
+  /* 4-column lanes tiles */
+  .lane-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .lane-tile {
+    background: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lane-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+  .lane-tile h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--pearl);
+  }
+  .lane-roles {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+  }
+  .lane-why {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--pearl);
+  }
+
+  .exclude-box {
+    margin-top: 16px;
+    background: var(--ink-3);
+    border: 1px solid rgba(255, 159, 186, 0.28);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .exclude-box h3 {
+    color: var(--danger);
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .exclude-intro {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .exclude-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .exclude-item {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .exclude-item strong {
+    display: block;
+    color: var(--pearl);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
 
   .grid-2 {
     display: grid;
@@ -451,14 +532,17 @@
     gap: 12px;
   }
 
-  @media (max-width: 780px) {
+  @media (max-width: 820px) {
     .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lane-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .exclude-grid { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: 1fr; }
     .field-grid { grid-template-columns: 1fr; }
     table.spec th { width: 34%; }
   }
   @media (max-width: 480px) {
     .glance { grid-template-columns: 1fr; }
+    .lane-grid { grid-template-columns: 1fr; }
     .step { grid-template-columns: 1fr; gap: 10px; }
     table.spec, table.spec tbody, table.spec tr, table.spec th, table.spec td {
       display: block;
@@ -478,10 +562,11 @@
   <div class="wrap bar-in">
     <div class="mark">ICONIC <span>Colleen Bjurstrom</span></div>
     <nav class="chips" aria-label="Sections">
+      <a href="#lanes">4 Lanes</a>
       <a href="#schedule">Polling</a>
       <a href="#flow">How it runs</a>
       <a href="#machine">On Patrick's box</a>
-      <a href="#market">Market reality</a>
+      <a href="#market">Local vs. Remote</a>
       <a href="#connections">Connections</a>
       <a href="#needed">What's needed</a>
     </nav>
@@ -502,7 +587,7 @@
       <div class="glance">
         <div class="stat-card">
           <b>Every 2 hours</b>
-          <span>Scans HiringCafe 12 times a day, around the clock.</span>
+          <span>Scans HiringCafe and local city boards 12 times a day.</span>
         </div>
         <div class="stat-card">
           <b>1 morning email</b>
@@ -520,10 +605,66 @@
     </div>
   </section>
 
+  <section class="block" id="lanes">
+    <div class="wrap">
+      <h2>The 4 job lanes we hunt</h2>
+      <p>Instead of pushing one generic resume everywhere, the system focuses on four clear lanes where Colleen's real background (managing a team of 14, teaching, and hospitality operations) actually stands out.</p>
+
+      <div class="lane-grid">
+        <div class="lane-tile">
+          <span class="lane-num">Lane 1</span>
+          <h3>HR &amp; People Ops</h3>
+          <p class="lane-roles">HR Generalist, HR Specialist, HR Partner, People Operations.</p>
+          <div class="lane-why">Best fit at mid-size local companies that want hands-on people support, not corporate red tape.</div>
+        </div>
+
+        <div class="lane-tile">
+          <span class="lane-num">Lane 2</span>
+          <h3>Training &amp; L&amp;D</h3>
+          <p class="lane-roles">Learning &amp; Development, Training Coordinator, Onboarding, Employee Experience.</p>
+          <div class="lane-why">Directly uses her teaching background and experience coaching a team of 14.</div>
+        </div>
+
+        <div class="lane-tile">
+          <span class="lane-num">Lane 3</span>
+          <h3>Parks &amp; Rec / Cities</h3>
+          <p class="lane-roles">City &amp; county HR, recreation programs, training, and public operations.</p>
+          <div class="lane-why">Seattle, Bellevue, Tacoma, Bellingham, and county agencies offer strong benefits and far less competition.</div>
+        </div>
+
+        <div class="lane-tile">
+          <span class="lane-num">Lane 4</span>
+          <h3>Hospitality &amp; Ops</h3>
+          <p class="lane-roles">Operations, Events, and People leadership in resorts, hospitality, or multi-site teams.</p>
+          <div class="lane-why">Running a 14-person team in hospitality translates immediately to service-business operations.</div>
+        </div>
+      </div>
+
+      <div class="exclude-box">
+        <h3>What we automatically skip (and why)</h3>
+        <p class="exclude-intro">Filtering these out up front keeps Colleen's morning email clean and avoids wasting time on roles that auto-reject.</p>
+        <div class="exclude-grid">
+          <div class="exclude-item">
+            <strong>HR Business Partner (HRBP)</strong>
+            Usually demands 7+ years of corporate HR advising executives. Almost always auto-screens out 0 to 4 year candidates.
+          </div>
+          <div class="exclude-item">
+            <strong>Payroll-only roles</strong>
+            Narrow accounting and tax compliance work that doesn't use her leadership, training, or people strengths.
+          </div>
+          <div class="exclude-item">
+            <strong>Senior / Director tracks</strong>
+            Executive roles outside the 0 to 4 years HR / ~$80k target band.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="schedule">
     <div class="wrap">
-      <h2>Polling schedule and filters</h2>
-      <p>Good jobs in Seattle and remote HR roles fill with applicants within the first few hours. Checking once a week misses the window. The scanner runs continuously so fresh postings land in Colleen's morning digest while they are still open.</p>
+      <h2>Polling schedule and sources</h2>
+      <p>Good local and remote openings fill with applicants within the first few hours. Checking once a week misses the window. The scanner runs continuously so fresh postings land in Colleen's morning digest while they are still open.</p>
 
       <table class="spec">
         <tbody>
@@ -532,8 +673,8 @@
             <td><strong>Every 2 hours</strong> (12 sweeps per day). Each sweep pulls newly posted roles, checks how many hours ago they went live, and skips anything already seen or dismissed.</td>
           </tr>
           <tr>
-            <th>Source &amp; links</th>
-            <td>Scans HiringCafe plus <strong>municipal and Parks &amp; Rec boards</strong> (GovernmentJobs / NEOGOV and local city/county portals), following each listing straight to the <strong>real employer application page</strong> (Workday, Greenhouse, Lever, NEOGOV, company career portals) instead of dead aggregator links.</td>
+            <th>Sources &amp; links</th>
+            <td>Scans HiringCafe plus <strong>municipal and Parks &amp; Rec boards</strong> (GovernmentJobs / NEOGOV and local city/county portals), following each listing straight to the <strong>real employer application page</strong> (Workday, Greenhouse, Lever, NEOGOV, company portals) instead of dead aggregator links.</td>
           </tr>
           <tr>
             <th>Geography</th>
@@ -541,11 +682,11 @@
           </tr>
           <tr>
             <th>Target lanes</th>
-            <td>HR Generalist, HR Specialist, HR Partner, People Operations, Learning &amp; Development / Training, Employee Experience, <strong>Parks &amp; Rec and municipal roles</strong> (city/county HR, recreation/program coordination, training, operations), and hospitality/events operations where managing a team of 14 carries weight.</td>
+            <td>The 4 lanes above: <strong>HR &amp; People Ops</strong>, <strong>Training &amp; L&amp;D</strong>, <strong>Parks &amp; Rec / Cities</strong>, and <strong>Hospitality &amp; Ops</strong>.</td>
           </tr>
           <tr>
             <th>Hard exclusions</th>
-            <td>Automatically drops <strong>HR Business Partner (HRBP)</strong> roles, <strong>Payroll-only</strong> roles, and senior executive tracks outside the 0 to 4 years HR / ~$80k band.</td>
+            <td>Automatically drops <strong>HRBP</strong>, <strong>Payroll-only</strong>, and <strong>Senior / Director</strong> tracks.</td>
           </tr>
         </tbody>
       </table>
@@ -562,7 +703,7 @@
           <div class="step-num">1</div>
           <div>
             <h3>Background sweep logs new matches</h3>
-            <p>Every 2 hours the scanner pulls fresh listings matching her titles, locations, and exclusions, removes duplicates, and writes them to Colleen's private ledger.</p>
+            <p>Every 2 hours the scanner pulls fresh listings matching her 4 lanes, locations, and exclusions, removes duplicates, and writes them to Colleen's private ledger.</p>
           </div>
         </div>
 
@@ -646,27 +787,24 @@
 
   <section class="block" id="market">
     <div class="wrap">
-      <h2>Honest Seattle &amp; Tacoma market reality</h2>
+      <h2>Local vs. Remote: honest market reality</h2>
       <p>The HR job market right now rewards precision, not volume. Setting expectations straight up front saves weeks of wasted effort.</p>
 
       <div class="grid-2">
         <div class="card highlight">
-          <h3>Primary lane: Local &amp; hybrid ($75k to $85k)</h3>
-          <p><strong>Seattle, Eastside, Bothell to Tacoma, and Bellingham.</strong> Local employers get a fraction of the noise that remote postings get. Colleen's real differentiators (managing a team of 14, teaching and training, hospitality and resort operations, people coordination) line up strongly for:</p>
+          <h3>Primary focus: Local &amp; hybrid ($75k to $85k)</h3>
+          <p><strong>Seattle, Eastside, Bothell to Tacoma, and Bellingham.</strong> Local employers and cities get a fraction of the applicant noise that remote postings get.</p>
           <ul>
-            <li><strong>HR Generalist &amp; HR Specialist</strong> at mid-size local companies</li>
-            <li><strong>Learning &amp; Development / Training</strong> and onboarding roles</li>
-            <li><strong>Employee Experience, People Ops &amp; Operations</strong> in hospitality, multi-site, or service businesses</li>
-            <li><strong>Parks &amp; Rec and Municipalities</strong> (Seattle, Bellevue, Tacoma, Bellingham, King/Snohomish/Pierce counties) where managing a team of 14, teaching, and public-facing operations fit cleanly with strong public-sector benefits</li>
+            <li><strong>Less crowded:</strong> Local and municipal postings don't get flooded by 500 national applicants in an hour.</li>
+            <li><strong>Speed advantage:</strong> Catching a posting inside 2 hours puts Colleen near the top of the recruiter's pile.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Secondary lane: Remote HR Generalist (reach)</h3>
+          <h3>Reach lane: Remote HR Generalist</h3>
           <p>Remote corporate HR Generalist listings draw hundreds of applicants within hours, including laid-off senior HR managers. We still scan and surface the freshest ones as <strong>long-shot swings</strong>, but we do not build the whole plan around them.</p>
           <ul>
             <li><strong>Multi-lane resumes:</strong> Instead of forcing one resume into every posting, we keep 2 to 3 focused base versions and tailor from the closest lane per role.</li>
-            <li><strong>Speed advantage:</strong> Catching a local posting inside 2 hours puts Colleen near the top of the recruiter's pile before it gets buried.</li>
           </ul>
         </div>
       </div>
