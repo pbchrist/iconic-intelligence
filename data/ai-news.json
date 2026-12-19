@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:04:20.844Z",
+ "updated": "2026-12-19T00:16:35.687Z",
  "items": [
   {
    "strip": "rules",
@@ -34,6 +34,176 @@
    "wide": false,
    "curated": false,
    "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "OpenAI",
+   "title": "ChatGPT Usage Limits Merge With Codex",
+   "summary": "",
+   "sources": [
+    {
+     "name": "App Developer Magazine",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9LcjJ2VGFSYks2djh6Ym1DRmtMQk9NSk9BeVNwZUJHVThwNGNvSHJpWVVhQTV6MmZPNU0xQ2JYM05VTVNwY3VqYjZkWFVUUUFOSk1DSnhlTjJFUkxjQXNIOWl1a0U0MjRBUHZhcl9ENWQ3VlVTaXNpek56WQ?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "OpenAI",
+   "title": "ChatGPT Plus Backlash Erupts As Even Casual Chats Drain Usage Limits",
+   "summary": "",
+   "sources": [
+    {
+     "name": "HotHardware",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOHc0Zy1mY1FQZFl5U2Y3aUhXRXVOMVhaaW43TzdDOVJJdmhUN2FzaGFhbWRxRXZSbjE0SWpMc0d6c3dkM3QtV1pOd28zV2pfa0F0eTY1R2NVRWtZNEVOV1NQUzFYZTk5ZU1wZFFaUXBJTHNkZERycDRWU2gwcFJTM05GMkRNTEZ3Y1hMa3V3U1d3QjFJZzhNRmdSLUFBdw?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "OpenAI",
+   "title": "Users bemoan changes to usage limits after massive ChatGPT update",
+   "summary": "",
+   "sources": [
+    {
+     "name": "TheStreet",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNDJzSjBScGtDdFZMTFBRMHJVck9kMVhCYlFyY2Nlc2ZoSWY3aGgwQzV4Vzl3aG1HZWE4bXBFUUs4clJBdmhfYk5MakVOYXhTbWFsRzFRWVY3RW9TSWtDX3BzM0FtbUIyUDFwLWJzSFlCOVB6WTdETEJaUjhyaXp5b2E3Zm1tSXpGS0oxQ2JJRzMzbG9P?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "Microsoft",
+   "title": "Microsoft Says Security Scan Triggered 11-hour Azure Outage",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Dataconomy",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMjZvc0ZucFRPVTViN19rZ3l5a05xaFlzdURGLUsyekJpTjdSRXd1VVA0WTVIYmt6SEhMREFlbnlhWXdMRWVIdjltRzg2SUFITllLMXJ1c3k2NkhzT0hYRzV0RTRzZ0tXZ0xtMnZBaHRSN291cGNtOXRjeFk5WFJPMjJLY09aWXJCV2JSLU1CMXFMajRWQ1o1RzVB?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "OpenAI",
+   "title": "OpenAI Adds Spreadsheet Tool to ChatGPT as Usage Limits Tighten",
+   "summary": "",
+   "sources": [
+    {
+     "name": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBmaUR6R2R6WmtlOGNVZnkxN0phM0NWaW5kalNKbDJuVnJEdkV4ZDlOXzVwZ3htQno3MlB5Y2hpbEdFYklBLTFuaFJSelRtdmF4M3EtQy1seDlBX19Qc0FRSEJoSVJaS01iNTkyYmQ3cTBUeGlBLWc?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "OpenAI",
+   "title": "ChatGPT shared usage limits spark backlash among paying Plus subscribers",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Adgully",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZmJMUmFBejIwVDJab2p1U00tNGdVdkl2R1p4TzNoLVZwMzBHcXNodjVaNGlMeF9fUnA0MU0zOWk3OGxkU3MxUzdqYi1HMzdiNzBuM3ZYWFVzSWppaUZTTzlwbnZ1YXNrODFudWNNOU01TjdOMFVoTHdQTjk2R3F6QmNFS3Qzc19lUmZCa2tJOEtoZTVRWVZIbWFCUjNqUFZlWTl0OTdsNFZ2czA?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "Anthropic",
+   "title": "‘Late stage’: Anthropic hunger striker is down 28 pounds, and weaker",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Mission Local",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWm5FQVhRdnhZYjR1bWxVdmZuWW9IMFdsZlliOXlvNU5kNDFLM3pIa0ZKT2dTeVRReE5Fd0xBWmtmWjZJU1B2WGRBaHgtak5ETFV1dWRkSjNPY2JDUUd0a2tOQzZJdy0xVUdpQmlSdURyOG9iQXZpZExTeEFqTG8zSXpVOA?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "Anthropic",
+   "title": "Anthropic Also Suspended Work With Mercor After Data Labeler Was Hacked",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Forbes",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA4enJjLXRrdHBOZ204dmQ4dFJYLWE0MTFkTUpxN0trdURYSlZVNm5OV29Ed1Fwdm9KME9NTUZaNW50SGpRMXNQM3ZzZ3k5UzZ6QW9kU0UzS2FpcVhYeTd1Z1ZBdjVRbGhleWk4bkJNTDRyUUszZW5lV29B?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-17",
+   "when": "Dec 17, 2026",
+   "org": "Microsoft",
+   "title": "Microsoft explains what caused weekend Azure outage",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Mashable",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB2VE51R0RLWGNfenJ2TzhvNzVJUzk4N0l1WC1xLUl0bUdIWDBzZFRKdTBscWdJZGM3ZUd0Rzl3S1psQzY0VG8tVUZGX0F1bjA1UERBc0Zqa3RJTElCWlFNXzJJbVhjcDZzdC1IQU9SUHhGemxB?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-16",
+   "when": "Dec 16, 2026",
+   "org": "xAI",
+   "title": "With the 2026 Holiday Update, Tesla Retires Legacy Voice Commands While Grok Reigns Supreme",
+   "summary": "",
+   "sources": [
+    {
+     "name": "autoevolution",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMDJJa18yUEVjbjdyRGRyMlZEcmI0bFpxVVA2U2x0bU9Ia2hzSEYwUldENEphTUExa2pRckxMMTNhdTF5OFlsV05Vak1QY3JUSnRrMm16SGdWYlFoalJhcm5uU1R3djBxMDZKTnM0ZVVsZ1JDYlVIRktYNWUzTW1CWm43MFNBWEVIVF9rU2ZtbGRKeVdYa0YwVGZ6QmItbVdEenpwRE12V2pTT0RFaERaWWhMd2h4M1Q2a2VXdWl0ajNMV0lwNDlkYjlEcTdnV09Bd21F?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:16:35.687Z"
   },
   {
    "strip": "cost",
