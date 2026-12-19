@@ -22,7 +22,7 @@ const MAX_FRESH_DAYS = 4;       // Google sometimes ignores when:, so check the 
 const VENDORS = [
   ['OpenAI', /\b(openai|chatgpt|gpt-\d|sora|codex)\b/i],
   ['Anthropic', /\b(anthropic|claude)\b/i],
-  ['Google', /\b(gemini|google cloud|google ai|bard|vertex ai|workspace)\b/i],
+  ['Google', /\b(antigravity|gemini cli|gemini|google cloud|google ai|bard|vertex ai|workspace)\b/i],
   ['Microsoft', /\b(copilot|azure|microsoft 365|outlook|teams|linkedin)\b/i],
   ['xAI', /\b(xai|grok)\b/i],
   ['Cursor', /\bcursor\b/i],
@@ -36,7 +36,7 @@ const VENDORS = [
 
 const TRIGGERS = {
   cost: /\b(price (hike|increase|rise)s?|(raise[sd]?|hike[sd]?|increase[sd]?|doubles?|jacks? up)\b[^.]{0,40}\b(prices?|cost|fees?)|more expensive|price jump|pay[- ]as[- ]you[- ]go|usage[- ]based (billing|pricing)|pay[- ]per[- ]use|usage (limits?|caps?)|rate[- ]limit(s|ed|ing)?|weekly limits?|message limits?|throttl\w+|credits? (system|model)|burn(ed|s|ing)? \$?\d|losing money|loses? \$\d|subscription (price|cost)|cuts? (the )?free (tier|plan)|free tier)\b/i,
-  rules: /\b(outages?|went down|goes down|is down|are down|down for (hours|users)|service disruption|disrupted|errors? for users|crash(ed|es)?|deprecat\w+|retir(e|es|ed|ing)\b|shut(s|ting)? down|pull(s|ed)? (the )?(model|access)|cuts? off access|revok\w+ access|banned|suspend(s|ed)? (access|accounts?)|data (leak|breach|exposure)|leak(ed|s)?|exposed|train(s|ing)? (ai |its models )?on (your|user|users'|customer|member)s?'? (data|chats|content)|privacy (change|policy)|terms of service change|export controls?)\b/i,
+  rules: /\b(outages?|went down|goes down|is down|are down|down for (hours|users)|service disruption|disrupted|errors? for users|crash(ed|es)?|deprecat\w+|retir(e|es|ed|ing)\b|shut(s|ting)? down|pull(s|ed)? (the )?(model|access)|cuts? off access|revok\w+ access|bann?(ed|ing|s)|suspen(d|ds|ded|ding|sion)|locked out|account (ban|lock)\w*|data (leak|breach|exposure)|leak(ed|s)?|exposed|train(s|ing)? (ai |its models )?on (your|user|users'|customer|member)s?'? (data|chats|content)|privacy (change|policy)|terms of service change|export controls?)\b/i,
 };
 
 // Headlines that match the words but aren't news about the product.
@@ -51,6 +51,7 @@ const QUERIES = {
     '(ChatGPT OR Claude OR Gemini OR Copilot OR Grok OR "Microsoft 365" OR AWS OR Azure OR "Google Cloud" OR Cloudflare) (outage OR "went down" OR "is down")',
     '(OpenAI OR Anthropic OR Gemini OR Copilot OR Grok) (deprecated OR retires OR "shut down" OR "cuts off access" OR "pulls model")',
     '(ChatGPT OR Claude OR Gemini OR Copilot OR Grok OR LinkedIn OR Meta) ("train on" OR "data exposed" OR "data leak" OR "privacy policy")',
+    '(Antigravity OR Gemini OR ChatGPT OR Claude OR Grok OR Copilot OR Cursor) (banned OR suspended OR "locked out") accounts',
   ],
 };
 
