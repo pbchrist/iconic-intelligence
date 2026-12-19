@@ -36,11 +36,11 @@ const VENDORS = [
 
 const TRIGGERS = {
   cost: /\b(price (hike|increase|rise)s?|(raise[sd]?|hike[sd]?|increase[sd]?|doubles?|jacks? up)\b[^.]{0,40}\b(prices?|cost|fees?)|more expensive|price jump|pay[- ]as[- ]you[- ]go|usage[- ]based (billing|pricing)|pay[- ]per[- ]use|usage (limits?|caps?)|rate[- ]limit(s|ed|ing)?|weekly limits?|message limits?|throttl\w+|credits? (system|model)|burn(ed|s|ing)? \$?\d|losing money|loses? \$\d|subscription (price|cost)|cuts? (the )?free (tier|plan)|free tier)\b/i,
-  rules: /\b(outages?|went down|goes down|is down|are down|down for (hours|users)|service disruption|disrupted|errors? for users|crash(ed|es)?|deprecat\w+|retir(e|es|ed|ing)\b|shut(s|ting)? down|pull(s|ed)? (the )?(model|access)|cuts? off\b|breach(es|ed)?|revok\w+ access|bann?(ed|ing|s)|suspen(d|ds|ded|ding|sion)|locked out|account (ban|lock)\w*|data (leak|breach|exposure)|leak(ed|s)?|exposed|train(s|ing)? (ai |its models )?on (your|user|users'|customer|member)s?'? (data|chats|content)|privacy (change|policy)|terms of service change|export controls?)\b/i,
+  rules: /\b(outages?|went down|goes down|is down|are down|down for (hours|users)|service disruption|disrupted|errors? for users|crash(ed|es)?|deprecat\w+ (model|models|api|gpt|claude|gemini|grok)\w*|(retir\w+|shut(s|ting)? down|kill(s|ed)?|sunset\w*) (the |its |older |legacy )?(model|models|gpt\S*|claude \S+|gemini \S+|grok \S+|api|access|plans?)|pull(s|ed)? (the )?(model|access)|cuts? off\b|breach(es|ed)?|revok\w+ access|bann?(ed|ing|s)|suspen(d|ds|ded|ding|sion)|locked out|account (ban|lock)\w*|data (leak|breach|exposure)|leak(ed|s)?|exposed|train(s|ing)? (ai |its models )?on (your|user|users'|customer|member)s?'? (data|chats|content)|privacy (change|policy)|terms of service change|export controls?)\b/i,
 };
 
 // Headlines that match the words but aren't news about the product.
-const EXCLUDE = /\b(stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may|plans and|pricing 20\d\d|habit|tricks?|hacks?|ways to|here's|heres|everything you need|avoid|workaround)\b|^(is|are|why|how|what|when|i|my|we)\b|\bi (stopped|tried|switched|used)\b|\?/i;
+const EXCLUDE = /\b(hunger|strik(e|er|ers)|protest\w*|lawsuit filed by|suspended work|is down \d|down \d+ (pounds|percent|%)|tesla|stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may|plans and|pricing 20\d\d|habit|tricks?|hacks?|ways to|here's|heres|everything you need|avoid|workaround)\b|^(is|are|why|how|what|when|i|my|we)\b|\bi (stopped|tried|switched|used)\b|\?/i;
 
 // The big four, searched one by one every run (Patrick, 2026-12-19: "at the very least it should
 // know the names of the 4 bigs ... and crawl based on that"). Each gets its own search per strip.
@@ -103,9 +103,12 @@ function similar(a, b) {
   return n / Math.min(A.size, B.size) >= 0.6;
 }
 
-async function fetchQuery(q) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function fetchQuery(q, retry = true) {
+  await sleep(2500);
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} ${LOOKBACK}`)}&hl=en-US&gl=US&ceid=US:en`;
   const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; iconic.onl news strip)' } });
+  if (res.status === 429 && retry) { await sleep(20000); return fetchQuery(q, false); }
   if (!res.ok) throw new Error(`${res.status} for ${q}`);
   return parseRss(await res.text());
 }
@@ -138,6 +141,14 @@ async function main() {
       // Same story from another outlet: skip.
       if (data.items.some((i) => i.sources?.some((s) => s.url === f.url) || similar(i.title, f.title))) continue;
       if (added.some((i) => similar(i.title, f.title))) continue;
+      // One story per company per strip each run, and not the same company + same kind of story
+      // again within 5 days (five outlets covering one ChatGPT limit change is one story).
+      const lead = org.split(' · ')[0];
+      const kind = (f.title.match(TRIGGERS[strip]) || [''])[0].toLowerCase().split(' ')[0];
+      if (added.some((i) => i.strip === strip && i.org.split(' · ')[0] === lead)) continue;
+      const near = (i) => Math.abs(new Date(i.date) - d) < 5 * 864e5;
+      if (data.items.some((i) => !i.curated && i.strip === strip && i.org.split(' · ')[0] === lead && near(i)
+        && (i.title.match(TRIGGERS[strip]) || [''])[0].toLowerCase().split(' ')[0] === kind)) continue;
       const item = {
         strip,
         date: d.toISOString().slice(0, 10),
