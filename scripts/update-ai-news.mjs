@@ -17,6 +17,7 @@ const MAX_NEW_PER_STRIP = 3;      // per run, so one busy news day can't flood t
 const MAX_AUTO_PER_STRIP = 14;    // newest auto items kept per strip
 const MAX_AGE_DAYS = 120;         // auto items older than this drop off
 const LOOKBACK = 'when:3d';
+const MAX_FRESH_DAYS = 4;       // Google sometimes ignores when:, so check the date too
 
 const VENDORS = [
   ['OpenAI', /\b(openai|chatgpt|gpt-\d|sora|codex)\b/i],
@@ -39,7 +40,7 @@ const TRIGGERS = {
 };
 
 // Headlines that match the words but aren't news about the product.
-const EXCLUDE = /\b(stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may)\b|\?$/i;
+const EXCLUDE = /\b(stock|shares|investors?|ipo|valuation|earnings call|how to|tips|best \w+ (for|to)|vs\.?|review|deal|coupon|discount|black friday|cyber monday|horoscope|quiz|podcast|webinar|opinion|op-ed|explained|what is|guide|rumou?r|could|might|may|plans and|pricing 20\d\d|habit|tricks?|hacks?|ways to|here's|heres|everything you need|avoid|workaround)\b|^(is|are|why|how|what|when|i|my|we)\b|\bi (stopped|tried|switched|used)\b|\?/i;
 
 const QUERIES = {
   cost: [
@@ -120,7 +121,7 @@ async function main() {
       const org = classify(strip, f.title);
       if (!org || !f.url) continue;
       const d = new Date(f.pubDate);
-      if (isNaN(d)) continue;
+      if (isNaN(d) || now - d > MAX_FRESH_DAYS * 864e5) continue;
       // Same story from another outlet: skip.
       if (data.items.some((i) => i.sources?.some((s) => s.url === f.url) || similar(i.title, f.title))) continue;
       if (added.some((i) => similar(i.title, f.title))) continue;
