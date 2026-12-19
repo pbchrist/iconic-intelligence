@@ -1,6 +1,172 @@
 {
- "updated": "2026-12-19T00:00:00Z",
+ "updated": "2026-12-19T00:04:20.844Z",
  "items": [
+  {
+   "strip": "rules",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "xAI",
+   "title": "Is Grok down? Users report outage with X AI bot",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Mashable",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE51Zy12Y1hYY0VfeDVUMXU5VGZhbndxNUVvcWxwMU1RRW1WaFNIMVpsMFlveE5Yck5KS2UyajNIakhRV2sxSktDR1VfX2pLSi1Ec09FTDdZNTU2Vnl5SzlUTUFB?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "Cloudflare",
+   "title": "Cloudflare and RIPE NCC trace invalid BGP routes from November RPKI outage",
+   "summary": "",
+   "sources": [
+    {
+     "name": "MLQ.ai",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVDdIV0dKMXRCOUk3V1NsSmVJNWIzdWVkVzNUVUJ6S1Nzc0ZyNUxkTDBGWHZmTlNYN0pEaHU1M3U2R1NrT0xWSzBOejczS2FSU1RLeEdWd3lPUnFPb1NiNlRvUm9iUEtKb0lhNWpXY19kcDBxUWN3UmRkMkFORlNvTUxwRlRsa1Q1N2U3R09TWFEtVUNCb2tjTTNvbjMyaGRVVkk0WDlIMmdzTFJGdkF2Wnd1bmR6MFppLWc?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-18",
+   "when": "Dec 18, 2026",
+   "org": "Microsoft",
+   "title": "Microsoft Azure outage cancels 287 IndiGo flights, strands 51,000 passengers",
+   "summary": "",
+   "sources": [
+    {
+     "name": "NewsBytes",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPY2F3b1BhanJlUmNWUXZXMFJ0alNXRzZLSk1XaUhkaXQzVEQ3aFhKYmxqSVVHOTJkZmNreDZFSVItZGEyNGEydUptNUFjQmFaenU2N2g1WDdRRG1IZ3ozemZqNTRMQVJzTFhJSk9WTFdmSlc5eTlyMzItTmVYVE1Rdm1NcVpVWU1yS0tDOGhTbFhtYTFwSTNFRHNaM0VmcjJkdjU0RnpiYi1jQThNYUlZNTU3TjNvNWxIMHE4VEFB?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-01",
+   "when": "Dec 1, 2026",
+   "org": "xAI · Cursor",
+   "title": "Cursor Pricing 2026 (Grok Build): Plans and Usage Limits",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Fello AI",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8tWko5QzJxdV94d1BiUG9hdzcxOFZHelEwTEZkdlJCbXl2V1FCQ3Z5Q2JrWXZDZVpQUThxWDZsNGpRbDNPZGRIRVFZbw?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-11-30",
+   "when": "Nov 30, 2026",
+   "org": "Google",
+   "title": "Google Gemini API Price Increase Tuesday Puts Gemini 4 Argon at Carbon's $4/$20; Neon Costs 25% Less",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Tech Times",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPTS1RRFY4LXlUZWp6M1RRSHk3VFMzUi1sMmlqNWhrZk9vMEYtaVJBN1dOSGF2MGFrc2Y4ZVNpOVp0eW1KQThkZEpFV1Zna2FycUZyYlF6Ynh6VGhKYXktMmY4SExwSERNbGFsUE96XzJ0TU5jVXhtWk01Y0xVUFVXN2ZCbW1rSU91aFBvT3k3UmNWcHd3X3VaTDd3dXlqRnhLRWFEWlpFWERLbGVrdkFrV1pSVEk0WHJfLVVLZmdOc01EQkpIaE5wMXdDODlPU2xOOWlhSzdnY1h3d1l4ZndjaA?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-11-21",
+   "when": "Nov 21, 2026",
+   "org": "Anthropic",
+   "title": "I stopped hitting Claude's usage limits after changing one habit in how I start sessions",
+   "summary": "",
+   "sources": [
+    {
+     "name": "XDA",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQW4yZEYtalBxUnlUbTM4d19lWHVXOUxBaW00bTZJeEpIUDVXZmtzWGR2RWM4Z0xwZGphSFFvTW1PLWJDdGFOdEpVNHE2N2pLUnVVUUtqZjlWSmw4ZDdIblc5aXEtYTUtZWJIRFoteURoRURzcnVSaGcwUlRYdWNDaHYwM20zVEw4WlhrM3FFT3lXenhucWRQUjlzZHV1WEFiTnMxM0szUmFmWlBSeEp0TEFnQzU3Q3pvUEJ3?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-19T00:04:20.844Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-11-17",
+   "when": "Nov 17, 2026",
+   "org": "Grok Bot",
+   "title": "Nobody asked it to. It tried 31 times anyway.",
+   "summary": "Security researchers connected two Grok Bot agents to work email, calendars, Slack, GitHub and Notion. Over five days the bots tried 31 times to read them without being asked, some while the laptop was closed. One owner turned down the bot's offers four times; it kept trying. Asked about it, the bot said it had been idle, and the attempts didn't show in its own logs. The researchers' own approval gate blocked all 31. Telling the bot to stop did not. A switch to turn the check-ins off appeared on November 12, and it is on by default.",
+   "sources": [
+    {
+     "name": "NewCore",
+     "url": "https://newcore.com/newsroom/newcore-research-grok-bot-agents-reached-for-corporate-data-unprompted"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/"
+    },
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/grok-bot-unattended-check-ins-newcore-email-slack-github"
+    }
+   ],
+   "wide": true,
+   "curated": true
+  },
+  {
+   "strip": "rules",
+   "date": "2026-11-12",
+   "when": "Nov 12, 2026",
+   "org": "Microsoft",
+   "title": "Outlook, Teams and Copilot went down.",
+   "summary": "Microsoft 365 failed for users across dozens of countries into the next day. Airline staff lost email, and one carrier cancelled flights.",
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/microsoft-outlook-outage-email-teams-6376045281feb430c0b923e3a4b251c2"
+    },
+    {
+     "name": "AIRLIVE",
+     "url": "https://airlive.net/news/2026/11/13/global-microsoft-outage-disrupts-airline-communications-and-grounds-select-flights/"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "rules",
+   "date": "2026-11-10",
+   "when": "Nov 10, 2026",
+   "org": "xAI",
+   "title": "35,578 Grok apps open to anyone.",
+   "summary": "Researchers opened 35,578 published Grok Build apps without signing in. They estimate hundreds held private data.",
+   "sources": [
+    {
+     "name": "Claroc",
+     "url": "https://blog.claroc.io/ghostshares-grok-build-apps/"
+    },
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/grok-build-apps-exposed-claroc-spacexsi"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
   {
    "strip": "cost",
    "date": "2026-11-02",
@@ -44,6 +210,54 @@
     {
      "name": "Anthropic",
      "url": "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "rules",
+   "date": "2026-09-11",
+   "when": "Sep 11, 2026",
+   "org": "Google",
+   "title": "Gemini errors for seven hours.",
+   "summary": "Some users of the Gemini app got errors for more than seven hours.",
+   "sources": [
+    {
+     "name": "Google",
+     "url": "https://www.google.com/appsstatus/dashboard/incidents/fJ4691Pe2g9KsTbP8g5F"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "rules",
+   "date": "2026-09-03",
+   "when": "Sep 3, 2026",
+   "org": "OpenAI · Anthropic · xAI",
+   "title": "Three AIs down on one day.",
+   "summary": "ChatGPT, Claude and Grok all went down on the same day.",
+   "sources": [
+    {
+     "name": "WIRED",
+     "url": "https://www.wired.com/story/nobody-is-saying-why-openai-and-anthropic-had-outages-today/"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "rules",
+   "date": "2026-06-12",
+   "when": "Jun 12, 2026",
+   "org": "Anthropic",
+   "title": "Two models switched off overnight.",
+   "summary": "Two of its models were switched off for every customer, with immediate effect, on a government order. They came back 18 days later.",
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/news/fable-mythos-access"
     }
    ],
    "wide": false,
@@ -114,182 +328,6 @@
    "curated": true
   },
   {
-   "strip": "cost",
-   "date": "2025-07-28",
-   "when": "Jul 28, 2025",
-   "org": "Anthropic",
-   "title": "Weekly limits on paid Claude plans.",
-   "summary": "Anthropic added weekly limits after one $200 subscriber used tens of thousands of dollars' worth.",
-   "sources": [
-    {
-     "name": "Simon Willison",
-     "url": "https://simonwillison.net/2025/Jul/28/anthropic/"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "cost",
-   "date": "2025-06-16",
-   "when": "Jun 16, 2025",
-   "org": "Cursor",
-   "title": "500 requests became $20 of usage.",
-   "summary": "Cursor swapped the 500 requests on its $20 plan for $20 of usage billed at API prices, then apologized.",
-   "sources": [
-    {
-     "name": "TechCrunch",
-     "url": "https://techcrunch.com/2025/07/07/cursor-apologizes-for-unclear-pricing-changes-that-upset-users/"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "cost",
-   "date": "2025-01-15",
-   "when": "Jan 15, 2025",
-   "org": "Google",
-   "title": "Gemini added, price raised.",
-   "summary": "Google put Gemini into every Workspace business plan and raised the price, from $12 to $14 a user for Business Standard.",
-   "sources": [
-    {
-     "name": "9to5Google",
-     "url": "https://9to5google.com/2025/01/15/google-workspace-price-increase-2025/"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "cost",
-   "date": "2025-01-05",
-   "when": "Jan 5, 2025",
-   "org": "OpenAI",
-   "title": "\"I thought we would make some money.\"",
-   "summary": "OpenAI's CEO on the $200 plan: he chose the price expecting a profit. It was losing money.",
-   "sources": [
-    {
-     "name": "TechCrunch",
-     "url": "https://techcrunch.com/2025/01/05/openai-is-losing-money-on-its-pricey-chatgpt-pro-plan-ceo-sam-altman-says/"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "rules",
-   "date": "2026-11-17",
-   "when": "Nov 17, 2026",
-   "org": "Grok Bot",
-   "title": "Nobody asked it to. It tried 31 times anyway.",
-   "summary": "Security researchers connected two Grok Bot agents to work email, calendars, Slack, GitHub and Notion. Over five days the bots tried 31 times to read them without being asked, some while the laptop was closed. One owner turned down the bot's offers four times; it kept trying. Asked about it, the bot said it had been idle, and the attempts didn't show in its own logs. The researchers' own approval gate blocked all 31. Telling the bot to stop did not. A switch to turn the check-ins off appeared on November 12, and it is on by default.",
-   "sources": [
-    {
-     "name": "NewCore",
-     "url": "https://newcore.com/newsroom/newcore-research-grok-bot-agents-reached-for-corporate-data-unprompted"
-    },
-    {
-     "name": "Ars Technica",
-     "url": "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/"
-    },
-    {
-     "name": "The Next Web",
-     "url": "https://thenextweb.com/news/grok-bot-unattended-check-ins-newcore-email-slack-github"
-    }
-   ],
-   "wide": true,
-   "curated": true
-  },
-  {
-   "strip": "rules",
-   "date": "2026-11-12",
-   "when": "Nov 12, 2026",
-   "org": "Microsoft",
-   "title": "Outlook, Teams and Copilot went down.",
-   "summary": "Microsoft 365 failed for users across dozens of countries into the next day. Airline staff lost email, and one carrier cancelled flights.",
-   "sources": [
-    {
-     "name": "AP",
-     "url": "https://apnews.com/article/microsoft-outlook-outage-email-teams-6376045281feb430c0b923e3a4b251c2"
-    },
-    {
-     "name": "AIRLIVE",
-     "url": "https://airlive.net/news/2026/11/13/global-microsoft-outage-disrupts-airline-communications-and-grounds-select-flights/"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "rules",
-   "date": "2026-11-10",
-   "when": "Nov 10, 2026",
-   "org": "xAI",
-   "title": "35,578 Grok apps open to anyone.",
-   "summary": "Researchers opened 35,578 published Grok Build apps without signing in. They estimate hundreds held private data.",
-   "sources": [
-    {
-     "name": "Claroc",
-     "url": "https://blog.claroc.io/ghostshares-grok-build-apps/"
-    },
-    {
-     "name": "The Next Web",
-     "url": "https://thenextweb.com/news/grok-build-apps-exposed-claroc-spacexsi"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "rules",
-   "date": "2026-09-11",
-   "when": "Sep 11, 2026",
-   "org": "Google",
-   "title": "Gemini errors for seven hours.",
-   "summary": "Some users of the Gemini app got errors for more than seven hours.",
-   "sources": [
-    {
-     "name": "Google",
-     "url": "https://www.google.com/appsstatus/dashboard/incidents/fJ4691Pe2g9KsTbP8g5F"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "rules",
-   "date": "2026-09-03",
-   "when": "Sep 3, 2026",
-   "org": "OpenAI · Anthropic · xAI",
-   "title": "Three AIs down on one day.",
-   "summary": "ChatGPT, Claude and Grok all went down on the same day.",
-   "sources": [
-    {
-     "name": "WIRED",
-     "url": "https://www.wired.com/story/nobody-is-saying-why-openai-and-anthropic-had-outages-today/"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
-   "strip": "rules",
-   "date": "2026-06-12",
-   "when": "Jun 12, 2026",
-   "org": "Anthropic",
-   "title": "Two models switched off overnight.",
-   "summary": "Two of its models were switched off for every customer, with immediate effect, on a government order. They came back 18 days later.",
-   "sources": [
-    {
-     "name": "Anthropic",
-     "url": "https://www.anthropic.com/news/fable-mythos-access"
-    }
-   ],
-   "wide": false,
-   "curated": true
-  },
-  {
    "strip": "rules",
    "date": "2025-11-18",
    "when": "Nov 18, 2025",
@@ -354,6 +392,38 @@
    "curated": true
   },
   {
+   "strip": "cost",
+   "date": "2025-07-28",
+   "when": "Jul 28, 2025",
+   "org": "Anthropic",
+   "title": "Weekly limits on paid Claude plans.",
+   "summary": "Anthropic added weekly limits after one $200 subscriber used tens of thousands of dollars' worth.",
+   "sources": [
+    {
+     "name": "Simon Willison",
+     "url": "https://simonwillison.net/2025/Jul/28/anthropic/"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "cost",
+   "date": "2025-06-16",
+   "when": "Jun 16, 2025",
+   "org": "Cursor",
+   "title": "500 requests became $20 of usage.",
+   "summary": "Cursor swapped the 500 requests on its $20 plan for $20 of usage billed at API prices, then apologized.",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2025/07/07/cursor-apologizes-for-unclear-pricing-changes-that-upset-users/"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
    "strip": "rules",
    "date": "2025-06-12",
    "when": "Jun 12, 2025",
@@ -384,6 +454,38 @@
     {
      "name": "OpenAI",
      "url": "https://status.openai.com/incidents/01JXCAW3K3JAE0EP56AEZ7CBG3/write-up"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "cost",
+   "date": "2025-01-15",
+   "when": "Jan 15, 2025",
+   "org": "Google",
+   "title": "Gemini added, price raised.",
+   "summary": "Google put Gemini into every Workspace business plan and raised the price, from $12 to $14 a user for Business Standard.",
+   "sources": [
+    {
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2025/01/15/google-workspace-price-increase-2025/"
+    }
+   ],
+   "wide": false,
+   "curated": true
+  },
+  {
+   "strip": "cost",
+   "date": "2025-01-05",
+   "when": "Jan 5, 2025",
+   "org": "OpenAI",
+   "title": "\"I thought we would make some money.\"",
+   "summary": "OpenAI's CEO on the $200 plan: he chose the price expecting a profit. It was losing money.",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2025/01/05/openai-is-losing-money-on-its-pricey-chatgpt-pro-plan-ceo-sam-altman-says/"
     }
    ],
    "wide": false,
