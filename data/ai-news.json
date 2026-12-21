@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-19T18:38:35.780Z",
+ "updated": "2026-12-21T22:09:32.583Z",
  "items": [
+  {
+   "strip": "cost",
+   "date": "2026-12-21",
+   "when": "Dec 21, 2026",
+   "org": "Anthropic",
+   "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6, raises holiday usage limits",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Neowin",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY2pZeVM2YU91eFBCRDJGVkhvTlVzUTlmQ0JuRi1UOVgtdm1RR3drV0pKT2o5UnZvamlVYVZhVHFCWElScEY0aHF2Um8yaVJWZkpFbVBCelgySll5OE9EM0VfTkpzYjlaTktZR0VNU0xmUGY1RVZhaDJEZHNwNFBSclZtVHdCR1p0UnFyRTR6YmNXemxVM0lXalFQcDZhXy1MYkNkd2xSbw?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-21T22:09:32.583Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-21",
+   "when": "Dec 21, 2026",
+   "org": "OpenAI",
+   "title": "OpenAI cuts off AI model that prioritized self-selected goals",
+   "summary": "",
+   "sources": [
+    {
+     "name": "LiveNOW from FOX",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBVaUxxUUQwMWg5c3g0UnVlbDBVUlg3bjVtM2w1aGlncTFOWFg1a0t2M0g2aDExVmZsWkpDVy1ZUDk3S0xLMzc3SHdsbnE3eEZWTVlGT2xDWHFOQ3h4NmRTNGhSTQ?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-21T22:09:32.583Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-20",
+   "when": "Dec 20, 2026",
+   "org": "xAI",
+   "title": "Elon Musk Explains Grok Usage Limits: Unprofitable, No-Training Model Is Unsustainable",
+   "summary": "",
+   "sources": [
+    {
+     "name": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQURUaGxoOHh6Nnc1ZXRTYkUzN2Vna25wZzZDWVBfYTZlQm1kRTFtOUpOQkNUWC01TjMwRTRtX2FhaGN1TWNRc2pTRUpvSWl6TXk2V2tLSC1rX3dYVDUtNmstMzBKcTZaaldEVXNhbHA5NWdCUnZXeTVBRS1BWFllbVJYTnVkeTk4OWVvZE9ubVMxUFpsYmZQdTNqZmM2VzZDQnBTeTlJTF9qQXhSR3VhWHhpeTI0d0l3M21vaVFVRDNwMVEyMHdidV9XU2dSWTUxX21JZHlDaXR2aDFpZXhXNA?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-21T22:09:32.583Z"
+  },
   {
    "strip": "cost",
    "date": "2026-12-19",
