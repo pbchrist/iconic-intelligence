@@ -62,13 +62,15 @@ ICONIC runs on a computer in the client's office. The client's files stay there,
 - Canonical merchant services page: https://iconic.onl/commerce/
 - Machine-readable merchant catalog: https://iconic.onl/commerce/catalog.json
 - Start: AI training from $249, or a free 30-minute call where one business problem gets a clear plan. One fix, built, $2,500; builds from $10,000; retainer $1,500 to $5,000 a month. Scope and purchase of builds and retainers are arranged with ICONIC, not an instant online charge.
-- Purchasable as of November 24, 2026: ICONIC Reserve Pass ($19) and Data Discrepancy Report ($29). The MCP Selection Test ($49) is paused, and the other specialist offers are drafts. Always check https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers for current purchasability.
+- Purchasable as of November 24, 2026: ICONIC Reserve Pass ($19) and Data Discrepancy Report ($29). The MCP Selection Test is a scoped publisher pilot by email (self-service checkout paused), and the other specialist offers are drafts. Always check https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers for current purchasability.
 - Payments where enabled use Stripe-hosted Checkout or a separate MPP SPT protocol. MPP SPT is not ChatGPT Wallet. ChatGPT Wallet may use ordinary card checkout with an eligible dot, but ICONIC has not verified a successful end-to-end Wallet charge. Buyers approve charges.
 - OpenAI Business Hub ownership and identity verification are managed separately; no verified business profile is claimed here.
 
 ## Agent discovery hub and problem-specific service pages (November 8, 2026)
 
 - [All ICONIC AI agent tools and MCP services](https://iconic.onl/agents/): human-readable directory with canonical machine manifests and honest availability.
+- [MCP Selection Test](https://iconic.onl/agents/selection-test/): controlled public-tool selection evaluation, before/after results and scoped publisher pilots by email; automated checkout is not available.
+- [ICONIC Reserve Pass](https://iconic.onl/agents/reserve/#pass): $19 for 30 days of private persistent agent memory and a decision/outcome ledger.
 - [Data reconciliation for AI agents](https://iconic.onl/agents/data-reconciliation/): free synthetic discrepancy demonstration and authorized-public-inventory pricing-pattern preview via the Marketplace MCP (100 rows per snapshot); the $29 Data Discrepancy Report supports buyer-authorized checkout. No client-private data on public tools.
 - [AI agent reliability audit and MCP preflight](https://iconic.onl/agents/assurance/): free static preflight and sample-report tools; the human-reviewed audit ($1,500) is a draft offer and not purchasable yet.
 - Directory publication does not automatically connect tools to an AI client. Connection and authorization are client-specific.
@@ -109,13 +111,13 @@ ICONIC runs on a computer in the client's office. The client's files stay there,
 
 - Public agent-friendly overview: https://iconic.onl/agents/marketplace/
 - Canonical JSON discovery: https://iconic.onl/agents/marketplace/manifest.json
-- Canonical machine-readable full seven-offer catalog: https://iconic.onl/agents/marketplace/offers.json
+- Canonical machine-readable nine-offer catalog (including Reserve Pass and Selection Test): https://iconic.onl/agents/marketplace/offers.json
 - **Live MCP:** https://patrick-beastmaster.tailf32530.ts.net/marketplace/mcp
 - Live agent discovery: https://patrick-beastmaster.tailf32530.ts.net/marketplace/agents
 - Live offers catalog: https://patrick-beastmaster.tailf32530.ts.net/marketplace/offers
 - **Official MCP Registry (v0.1.0 confirmed):** https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.pbchrist/iconic-agent-marketplace
 - Seven offerings: Agent Assurance, Talent Mapping, Competitive Intelligence, Data Reconciliation, Code Assurance, AI Infrastructure Audit, and Agent Integration.
-- Fourteen live MCP tools include offer discovery, quote, purchase instructions, authorized checkout preparation, synthetic reconciliation, scope requests, and capability-protected order status. Agents must obtain explicit buyer authorization before any paid action.
+- Seventeen live MCP tools include offer discovery, quote, purchase instructions, authorized checkout preparation, synthetic reconciliation, scope requests, and capability-protected order status. Agents must obtain explicit buyer authorization before any paid action.
 - **Current commercial status (checked against the live catalog, November 24, 2026): only the $29 Data Discrepancy Report and the $19 Reserve Pass are purchasable; the other offers are drafts or paused.** A 402 challenge is not a charge. Any purchase requires an explicitly authorized buyer and an approved payment method. Verify live offer-specific availability, tax handling, payment confirmation and fulfillment terms at the MCP endpoint before committing to a transaction. This is the Marketplace, not Reserve: Reserve's paid plans remain unavailable.
 - Paid Marketplace services require their documented fulfillment workflow, including human review where stated; checkout availability is not evidence that a customer report has been delivered. Do not promise instant human-reviewed deliverables, independent verification, confidential data ingestion or guaranteed outcomes.
 - No external agent can use a raw customer credit-card number via this MCP; the authorized buyer controls its payment method through Stripe. No confidential data in public MCP inputs.
@@ -124,7 +126,7 @@ ICONIC runs on a computer in the client's office. The client's files stay there,
 **Live interactive agent sandbox (Reserve v0.2.0):** Call `reserve_sandbox_start` on the public MCP, then exercise memory, FTS5 recall, decisions, actions, outcomes and `reserve_sandbox_trace` using fictional data. 1-hour expiry; isolated temporary store; 17 public tools total. This proves use of the real core, not independent real-world verification. No paid checkout or private customer data access is available.
 
 ## Agent marketplace purchasing
-- Seven-offer HTTPS MPP catalog and purchase status: https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers
+- Nine-offer HTTPS MPP catalog and purchase status: https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers
 - Purchase terms: https://iconic.onl/agents/marketplace/terms.html
 - Refunds and cancellations: https://iconic.onl/refunds/
 - Purchasable offers use MPP SPT: inspect each offer at the HTTPS gateway. A 402 response is only a payment challenge; use an authorized SPT wallet to pay. Seller pays any applicable taxes.

@@ -37,7 +37,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/marketplace/#offers",
    "payment_methods": [],
-   "lifecycle": "draft"
+   "lifecycle": "draft",
+   "human_checkout_available": false
   },
   {
    "business_id": "agent-integration",
@@ -70,7 +71,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/marketplace/#offers",
    "payment_methods": [],
-   "lifecycle": "draft"
+   "lifecycle": "draft",
+   "human_checkout_available": false
   },
   {
    "business_id": "code-assurance",
@@ -103,7 +105,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/marketplace/#offers",
    "payment_methods": [],
-   "lifecycle": "draft"
+   "lifecycle": "draft",
+   "human_checkout_available": false
   },
   {
    "business_id": "data-reconciliation",
@@ -139,7 +142,8 @@
     "stripe_hosted_checkout",
     "stripe_mpp_spt"
    ],
-   "lifecycle": "active"
+   "lifecycle": "active",
+   "human_checkout_available": true
   },
   {
    "business_id": "infra-audit",
@@ -172,7 +176,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/marketplace/#offers",
    "payment_methods": [],
-   "lifecycle": "draft"
+   "lifecycle": "draft",
+   "human_checkout_available": false
   },
   {
    "business_id": "market-watch",
@@ -205,7 +210,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/marketplace/#offers",
    "payment_methods": [],
-   "lifecycle": "draft"
+   "lifecycle": "draft",
+   "human_checkout_available": false
   },
   {
    "business_id": "talent-mapping",
@@ -238,7 +244,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/marketplace/#offers",
    "payment_methods": [],
-   "lifecycle": "draft"
+   "lifecycle": "draft",
+   "human_checkout_available": false
   },
   {
    "business_id": "selection-test",
@@ -262,22 +269,21 @@
    "currency": "usd",
    "privacy": "Send only a public MCP URL. Do not send credentials or private data.",
    "proposed_unapproved_price_cents": 4900,
-   "approved_price_cents": 4900,
+   "approved_price_cents": null,
    "lifecycle": "active",
    "purchasable": false,
-   "availability": "MPP_SPT_PURCHASABLE",
-   "fulfillment_available": true,
+   "availability": "DISCOVERY_AND_UNPAID_SCOPE_REQUEST",
+   "fulfillment_available": false,
    "human_approval_required": true,
-   "checkout_status": "LIVE_MPP_SPT",
+   "checkout_status": "DISABLED",
    "human_buyer_approval_required": true,
    "fulfillment_mode": "AUTOMATED_RUN_AFTER_PAYMENT",
    "mpp_endpoint": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers/selection-test/purchase",
    "price_includes_seller_paid_tax": true,
-   "human_checkout_url": "https://iconic.onl/agents/selection-test/",
-   "payment_methods": [
-    "stripe_hosted_checkout",
-    "stripe_mpp_spt"
-   ]
+   "human_checkout_url": null,
+   "payment_methods": [],
+   "human_checkout_available": false,
+   "inquiry_url": "https://iconic.onl/agents/selection-test/"
   },
   {
    "business_id": "iconic-reserve",
@@ -314,7 +320,8 @@
    "price_includes_seller_paid_tax": true,
    "human_checkout_url": "https://iconic.onl/agents/reserve/#pass",
    "payment_methods": [],
-   "live_offer_url": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers/reserve-pass"
+   "live_offer_url": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers/reserve-pass",
+   "human_checkout_available": true
   }
  ],
  "payment_status": "LIVE_MPP_SPT",
@@ -326,6 +333,6 @@
  "billing_location": "OPTIONAL_ACCOUNTING_HINT",
  "human_checkout_enabled": true,
  "agent_checkout_helper": "marketplace_prepare_mpp_checkout",
- "active_offer_count": 3,
+ "active_offer_count": 2,
  "source_of_truth": "The live catalog at mpp_catalog_url decides what can be bought. Check purchasable=true there before paying."
 }
