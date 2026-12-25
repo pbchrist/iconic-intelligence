@@ -37,7 +37,7 @@
     "marketplace_begin_checkout",
     "marketplace_machine_test_pay"
   ],
-  "commercial_disclosure": "Seven fixed-price specialist offers listed; only Data Discrepancy Report is currently purchasable among them. Two separate services, MCP Selection Test and Reserve Pass, are also purchasable in the nine-offer live catalog. Verify purchasable=true before payment. Stripe hosted Checkout and Stripe MPP SPT are separate methods; ChatGPT Wallet is not MPP SPT. The six draft specialist offers cannot currently be purchased.",
+  "commercial_disclosure": "Seven specialist offers are defined; only the $29 Data Discrepancy Report is purchasable among them. The $19 Reserve Pass is separately purchasable. MCP Selection Test is a scoped publisher pilot by email, with no self-service checkout. Six specialist offers are drafts. Verify the live catalog before any payment. Stripe hosted Checkout and Stripe MPP SPT are separate methods; ChatGPT Wallet is not MPP SPT.",
   "purchasing_authority": "The agent must act under a human/business-approved spending authorization; no raw card data is accepted.",
   "privacy": "Public tools accept fictional micro-fixtures, authorized public stock IDs and prices, or nonconfidential scope descriptions only; free pricing preview does not retain records.",
   "mpp_catalog_url": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers",
@@ -76,5 +76,11 @@
   "active_specialist_offer_count": 1,
   "live_offer_source_of_truth": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers",
   "chatgpt_wallet_compatibility": "Existing Stripe checkout route; no end-to-end ChatGPT Wallet charge verified",
-  "last_reviewed": "2026-11-16"
+  "last_reviewed": "2026-12-24",
+  "total_catalog_offer_count": 9,
+  "purchasable_offer_count": 2,
+  "purchasable_offer_ids": [
+    "dataset-diff-report",
+    "reserve-pass"
+  ]
 }
