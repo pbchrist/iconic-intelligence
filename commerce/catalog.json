@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_reviewed": "2026-11-16",
+  "last_reviewed": "2026-12-24",
   "merchant": {
     "name": "ICONIC",
     "website": "https://iconic.onl/",
@@ -56,11 +56,12 @@
     {
       "id": "selection-test",
       "name": "MCP Selection Test",
-      "price_usd": 49,
-      "availability": "reported_purchasable_at_review",
+      "price_usd": null,
+      "availability": "publisher_pilot_by_email_no_self_service_checkout",
       "type": "digital_service",
       "url": "https://iconic.onl/agents/selection-test/",
-      "verify_live_url": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers/selection-test"
+      "verify_live_url": "https://patrick-beastmaster.tailf32530.ts.net/mpp-catalog/offers/selection-test",
+      "next_step": "mailto:patrick@iconic.onl?subject=ICONIC%20MCP%20Selection%20Test"
     }
   ],
   "other_agent_offers": "Six specialist offers are currently draft/unavailable; inspect live offer catalog before payment.",
