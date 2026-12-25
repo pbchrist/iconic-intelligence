@@ -1,26 +1,38 @@
-"""Verify published marketplace discovery matches its static seven-offer contract."""
+"""Verify static marketplace discovery, current checkout and scoped-pilot truth."""
 import json
 from pathlib import Path
-from html.parser import HTMLParser
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 root=Path(__file__).resolve().parents[2]
-manifest=json.loads((root/"agents/marketplace/manifest.json").read_text())
-offers=json.loads((root/"agents/marketplace/offers.json").read_text())
-assert manifest["offer_count"]==7 and len(manifest["offer_ids"])==7
-assert len(manifest["tools"])==9
-assert {o["offer_id"] for o in offers["offers"]}==set(manifest["offer_ids"])
-assert all(o["approved_price_cents"] is None and not o["purchasable"]
-           for o in offers["offers"]), "Static catalog must not invent payable prices"
-assert manifest["checkout_enabled"] is False
-assert manifest["canonical_manifest"]=="https://iconic.onl/agents/marketplace/manifest.json"
-assert manifest["remote_mcp_url"]=="https://patrick-beastmaster.tailf32530.ts.net/marketplace/mcp"
-page=(root/"agents/marketplace/index.html").read_text()
-HTMLParser().feed(page)
-for name in ("Talent Mapping","Market Watch","Data Reconciliation","Code Assurance",
-             "Agent Assurance","Infrastructure Audit","Agent Integration"):
-    assert name in page,name
-assert "Paid checkout is not yet enabled" in page
-for path in ("llms.txt","llms-full.txt","ai/agent-evaluation.md"):
-    text=(root/path).read_text()
-    assert "https://iconic.onl/agents/marketplace/" in text,path
-    assert manifest["remote_mcp_url"] in text,path
-print("MARKETPLACE_SITE_CONSISTENCY_OK",manifest["offer_count"],"offers",len(manifest["tools"]),"MCP tools, checkout OFF")
+def read(path): return json.loads((root/path).read_text())
+manifest=read("agents/marketplace/manifest.json")
+catalog=read("agents/marketplace/offers.json")
+commerce=read("commerce/catalog.json")
+offers={o["offer_id"]:o for o in catalog["offers"]}
+assert len(offers)==catalog["offer_count"]==manifest["total_catalog_offer_count"]==9
+assert len(manifest["tools"])==manifest["tool_count"]==17
+assert len(manifest["offer_ids"])==manifest["offer_count"]==7
+assert set(manifest["offer_ids"]) <= set(offers)
+purchasable={key for key,o in offers.items() if o["purchasable"]}
+assert purchasable=={"dataset-diff-report","reserve-pass"}==set(manifest["purchasable_offer_ids"])
+assert len(purchasable)==catalog["active_offer_count"]==manifest["purchasable_offer_count"]
+assert manifest["checkout_enabled"] is True
+assert offers["dataset-diff-report"]["approved_price_cents"]==2900
+assert offers["reserve-pass"]["approved_price_cents"]==1900
+for key,o in offers.items():
+    assert o["human_checkout_available"] == (key in purchasable), key
+    if key not in purchasable:
+        assert o["checkout_status"]=="DISABLED" and not o["fulfillment_available"], key
+selection=offers["selection-test"]
+assert selection["approved_price_cents"] is None and not selection["payment_methods"]
+assert selection["human_checkout_url"] is None and "selection-test" in selection["inquiry_url"]
+c={o["id"]:o for o in commerce["offerings"]}
+assert c["selection-test"]["price_usd"] is None
+assert c["selection-test"]["availability"]=="publisher_pilot_by_email_no_self_service_checkout"
+assert c["reserve-pass"]["price_usd"]==19 and c["dataset-diff-report"]["price_usd"]==29
+sitemap=ET.parse(root/"sitemap.xml")
+locs={x.text for x in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+assert "https://iconic.onl/agents/selection-test/" in locs
+for f in ("llms.txt","llms-full.txt","agents/marketplace/index.html"):
+    assert "three offers purchasable" not in (root/f).read_text()
+print("MARKETPLACE_SITE_CONSISTENCY_OK: 9 defined, 2 purchasable, 17 MCP tools, Selection Test pilot only")

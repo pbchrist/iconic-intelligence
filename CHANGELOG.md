@@ -1,3 +1,6 @@
+## 2026-12-24 — Align MCP discovery, purchase availability and commercial metadata
+- Add Selection Test to sitemap, restore the MCP explainer link, correct paused Selection Test labels and machine-readable availability, and reconcile public descriptions with the two currently purchasable products. No price, payment route or backend changes.
+
 ## 2026-12-19 — News crawl fills itself (preview)
 
 - The two news strips ("what rented AI really costs" and "Their servers, their rules") now read from data/ai-news.json through news-strip.js. The articles written in the page stay as the fallback.

@@ -14,6 +14,9 @@ PAGES = {
     "/agents/": "agents/index.html",
     "/agents/data-reconciliation/": "agents/data-reconciliation/index.html",
     "/agents/assurance/": "agents/assurance/index.html",
+    "/agents/selection-test/": "agents/selection-test/index.html",
+    "/agents/reserve/": "agents/reserve/index.html",
+    "/agents/marketplace/": "agents/marketplace/index.html",
 }
 
 class Links(HTMLParser):
@@ -44,9 +47,9 @@ def check() -> None:
         html = page.read_text(encoding="utf-8")
         canonical = f"https://iconic.onl{url_path}"
         assert canonical in locs, f"Missing sitemap entry: {canonical}"
-        assert f'<link rel="canonical" href="{canonical}">' in html, f"Missing canonical: {relative_file}"
+        assert re.search(r'<link\b[^>]*rel="canonical"[^>]*href="'+re.escape(canonical)+r'"[^>]*>', html), f"Missing canonical: {relative_file}"
         assert '<meta name="description"' in html, f"Missing description: {relative_file}"
-        assert '<h1>' in html, f"Missing H1: {relative_file}"
+        assert re.search(r'<h1(?:\s|>)', html), f"Missing H1: {relative_file}"
         scripts = re.findall(r'<script type="application/ld[+]json">(.*?)</script>', html, re.S)
         assert scripts, f"Missing JSON-LD: {relative_file}"
         for script in scripts:
@@ -60,12 +63,11 @@ def check() -> None:
                 assert local.is_file(), f"Broken local link {url} in {relative_file}"
     hub = (ROOT / "agents/index.html").read_text(encoding="utf-8")
     assert "Paid checkout for the seven-service marketplace is not enabled" not in hub, "Stale Marketplace checkout claim in hub"
-    assert "Seven Marketplace offers now support authorized checkout" in hub, "Marketplace checkout status missing from hub"
+    assert "$19 Reserve Pass" in hub and "$29 Data Discrepancy Report" in hub, "Current purchasable products missing from hub"
     for path in PAGES:
         assert f'href="{path}"' in hub or path == "/agents/", f"Hub missing {path}"
-    for page in ("agents/data-reconciliation/index.html", "agents/assurance/index.html"):
-        text = (ROOT / page).read_text(encoding="utf-8").lower()
-        assert "not yet" in text or "not currently" in text, f"Missing payment disclaimer: {page}"
+    assert "$29" in (ROOT / "agents/data-reconciliation/index.html").read_text()
+    assert "pilot" in (ROOT / "agents/selection-test/index.html").read_text().lower()
     for path in PAGES:
         assert f"https://iconic.onl{path}" in (ROOT / "llms.txt").read_text(encoding="utf-8")
     manifest = json.loads((ROOT / "agents/marketplace/manifest.json").read_text(encoding="utf-8"))
@@ -75,6 +77,8 @@ def check() -> None:
     marketplace_section = llms.split("## ICONIC Agent-Native Marketplace", 1)[1].split("\\n## ", 1)[0]
     assert "NOT yet purchasable" not in marketplace_section, "Marketplace llms.txt incorrectly says not purchasable"
     assert "Paid Stripe checkout is disabled" not in marketplace_section, "Marketplace llms.txt incorrectly says checkout disabled"
+    import runpy
+    runpy.run_path(str(ROOT / ".github/scripts/check_marketplace_catalog.py"))
     print("Agent discovery checks passed: sitemap, canonical, JSON-LD, links, claims, llms.")
 
 if __name__ == "__main__":
