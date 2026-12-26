@@ -29,6 +29,18 @@ class RouteRegression(unittest.TestCase):
             self.assertTrue(m.detect())
             self.assertEqual(m.model, 'qwen4-35b-a3b-uncensored')
 
+    def test_identity_questions_and_business_model_questions(self):
+        for q in ("What exact AI model are you running right now?", "What model are you using?", "Are you still running Qwen3.8-27B?", "What model are you?", "What's your current model?"):
+            self.assertTrue(server.is_model_identity_question(q), q)
+        for q in ("What model are you recommending?", "Which model has the highest gross?", "What is the Sierra model?", "What AI model should my business deploy?"):
+            self.assertFalse(server.is_model_identity_question(q), q)
+
+    def test_runtime_identity_is_not_inferred_from_history(self):
+        answer = server.runtime_model_identity({"online": True, "private": True, "model": "Qwen4 35B-A3B"})
+        self.assertIn("Qwen4 35B-A3B", answer)
+        self.assertNotIn("Qwen3.8", answer)
+        self.assertIn("not currently reachable", server.runtime_model_identity({"online": False, "model": "Qwen4"}))
+
     def test_cloud_is_hermes_codex_and_tool_free(self):
         from subprocess import CompletedProcess
         with patch.object(server.subprocess, 'run', return_value=CompletedProcess([], 0, 'OK\n', '')) as call:

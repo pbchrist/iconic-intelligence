@@ -577,7 +577,30 @@ def save_convo(ws, session, q, answer, sources=None, status="done", ms=0):
         log("conversation save failed", e)
 
 
+def is_model_identity_question(q):
+    """Only explicit questions about the assistant's own model, not business products."""
+    q = q.lower().strip().replace("’", "'")
+    return bool(re.fullmatch(
+        r"(?:please\s+)?(?:"
+        r"(?:what|which)\s+(?:(?:exact|current|ai|language|underlying|llm|local)\s+)*(?:model|llm|version)(?:\s+(?:exactly|specifically))?\s+(?:are you(?:\s+(?:currently|actually))?(?:\s+(?:running|using|on|powered by))?|do you (?:use|run)|powers you|is (?:running|powering you))(?:\s+(?:right now|now|currently|today|exactly))?"
+        r"|what\s+(?:ai|llm|model)\s+are\s+you"
+        r"|what(?:'s| is) your\s+(?:(?:current|exact|ai|language|underlying)\s+)*(?:model|llm)(?:\s+(?:name|version))?"
+        r"|(?:are you|do you use)\s+(?:(?:running|using|still|currently|on)\s+)*(?:qwen[\w .-]*|gpt[\w .-]*)"
+        r"|what\s+model(?:\s+(?:right now|now|currently|today))?"
+        r"|what\s+powers\s+you"
+        r")[?!\.]*", q))
+
+
+def runtime_model_identity(status):
+    name = status.get("model") or "the configured model"
+    if not status.get("online"):
+        return f"The configured inference model is {name}, but it is not currently reachable."
+    location = f"locally on {OWNER}'s hardware ({LOCATION})" if status.get("private") else "on the configured inference endpoint"
+    return f"I'm ICONIC, using {name}, running {location}. This model identity is verified against the live inference endpoint."
+
+
 SYSTEM_PROMPT = """You are ICONIC, a private AI running on {location}, on {owner}'s own hardware ({model}).
+The model name in this system message is current runtime metadata. Older model names in conversation history or source documents are historical and must never override it.
 Today is {today}. You are answering from the files of {name}, {kind}: {sample}.
 Be accurate, concise, and direct. Answer in the language of the visitor. Ordinary questions get direct answers, harmless creative requests get creative answers, and greetings get greetings.
 
@@ -1383,6 +1406,25 @@ class Handler(BaseHTTPRequestHandler):
             job = JOBS.start("QUESTION", q[:90], w.id)
             t0 = time.time()
             try:
+                if is_model_identity_question(q):
+                    status = MODEL.status()
+                    answer = runtime_model_identity(status)
+                    done = {"ms": int((time.time() - t0) * 1000), "tokens": 0, "tps": 0,
+                            "model": status["model"], "private": status["private"], "cost": 0,
+                            "location": LOCATION, "cloud_fallback": False, "web": None,
+                            "answer_method": "runtime_metadata", "retrieval_method": "none",
+                            "evidence_status": "verified" if status["online"] else "unavailable",
+                            "evidence_check": "runtime_metadata",
+                            "learned": dict(LEARNED.totals(w.id), new=[], added=0)}
+                    session = str(body.get("session", ""))[:64]
+                    self.sse("sources", [])
+                    self.sse("token", answer)
+                    save_convo(w.id, session, q, answer, [], "done", done["ms"])
+                    self.sse("done", done)
+                    audit_event("response.completed", **audit_base, result="runtime_metadata",
+                                duration_ms=done["ms"], answer_ref=audit_ref(answer))
+                    JOBS.finish(job, "done", "Runtime model identity")
+                    return
                 sources = find_sources(w, q, body.get("history") or [])
                 audit_event("evidence.retrieved", **audit_base,
                             retrieval="hybrid_local" if HYBRID_RETRIEVAL_ENABLED else "bm25",
