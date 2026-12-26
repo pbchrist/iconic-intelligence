@@ -286,6 +286,7 @@
         <h2>TRY IT ON A<br><em>SAMPLE BUSINESS.</em></h2>
         <p>Two sample businesses: a law firm and a supply company. Pretend you own one of them. Ask ICONIC the question that keeps you up at night.</p>
       </div>
+      <p class="compound-note" data-reveal><strong id="liveModel">Live model status: checking…</strong><br>Tested on my RTX 3090: Qwen4 35B-A3B, a 256K-token context, and 217.9 output tokens per second after processing 256,585 tokens of source code. Speed varies by workload; inference runs on my own machine.</p>
       <div class="live-frame" id="liveFrame" data-reveal>
         <div class="live-wait" id="liveWait"><span class="live-dot"></span> Waking up the demo…</div>
       </div>
@@ -444,6 +445,8 @@
       var url = sec && (sec.getAttribute('data-demo-url') || '').replace(/\/$/, ''); if (!url || !out) return;
       function poll() {
         fetch(url + '/api/status', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
+          var m = s.model || {}, modelLabel = document.getElementById('liveModel');
+          if (modelLabel) modelLabel.textContent = m.online && m.model ? 'Live model: ' + (m.model === 'qwen4-35b-a3b-uncensored' ? 'Qwen4 35B-A3B (local)' : m.model) : 'Live model: unavailable';
           var l = s.learned || {}; if (typeof l.connections !== 'number') return;
           document.getElementById('liveConn').textContent = l.connections.toLocaleString('en-US');
           document.getElementById('liveConv').textContent = (l.conversations || 0).toLocaleString('en-US');
