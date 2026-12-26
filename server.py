@@ -439,8 +439,10 @@ class Model:
                     j = json.load(r)
             except Exception:
                 continue
-            ids = [m.get("id") or m.get("name") for m in (j.get("data") or j.get("models") or [])]
-            ids = [i for i in ids if i]
+            ids = []
+            for entry in (j.get("data") or j.get("models") or []):
+                model_names = [entry.get("id") or entry.get("name"), *(entry.get("aliases") or [])]
+                ids.extend(i for i in model_names if isinstance(i, str) and i and i not in ids)
             chat = [i for i in ids if not self.EMBED.search(i)]
             if ids and not chat:
                 skipped.append("%s (embeddings only)" % urlparse(base).netloc)
