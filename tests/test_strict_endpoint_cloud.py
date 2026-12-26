@@ -21,6 +21,14 @@ class RouteRegression(unittest.TestCase):
             self.assertFalse(m.detect())
             self.assertFalse(m.online)
 
+    def test_configured_alias_is_discovered(self):
+        import io, json
+        payload = {"data": [{"id": "legacy-model", "aliases": ["legacy-model", "qwen4-35b-a3b-uncensored"]}]}
+        with patch.object(server, 'LLM_URL', 'http://127.0.0.1:8082/v1'), patch.object(server, 'LLM_MODEL', 'qwen4-35b-a3b-uncensored'), patch.object(server.urllib.request, 'urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
+            m = server.Model()
+            self.assertTrue(m.detect())
+            self.assertEqual(m.model, 'qwen4-35b-a3b-uncensored')
+
     def test_cloud_is_hermes_codex_and_tool_free(self):
         from subprocess import CompletedProcess
         with patch.object(server.subprocess, 'run', return_value=CompletedProcess([], 0, 'OK\n', '')) as call:
