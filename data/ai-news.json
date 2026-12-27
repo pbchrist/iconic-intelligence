@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-23T20:02:01.914Z",
+ "updated": "2026-12-27T18:59:07.314Z",
  "items": [
+  {
+   "strip": "rules",
+   "date": "2026-12-27",
+   "when": "Dec 27, 2026",
+   "org": "Anthropic",
+   "title": "Claude is back up: Anthropic confirms outage over after 1 hour and 55 minutes",
+   "summary": "",
+   "sources": [
+    {
+     "name": "PC Guide",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObHY0bVctSWlDM3V1ZG5qR2dTUUF3SUlhOUZTbkxhSE5VRVJHR2I4eTFSaVl0d2xfT3FqSzFhSlZTMXNyMnNKZkFTSHBsRHRNZ1JHREVqWGZOaXNqcDdEbTN5WS1na3RlVmgyRUlQMmF2azM5V1BZV3cybmRjamcxd1VzMlNMZXR0NnRSY0cyT09GQkE?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-27T18:59:07.314Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-24",
+   "when": "Dec 24, 2026",
+   "org": "Microsoft",
+   "title": "Azure Outage Cause: Microsoft Blames Its Own Security Scan",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Digital Boom",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwNkJFWlJUcklqNEFuZXZRcDRWcEM1NGhZelBPeUVJeXh5eHlkNXJEUi1ITG1fdTdVUjVnd0M3Z3RnT2JNTmxlZTJWM0pBUXFmdjFaYzZ3?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-27T18:59:07.314Z"
+  },
   {
    "strip": "cost",
    "date": "2026-12-23",
