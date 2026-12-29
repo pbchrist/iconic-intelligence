@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-27T18:59:07.314Z",
+ "updated": "2026-12-29T21:24:56.608Z",
  "items": [
+  {
+   "strip": "rules",
+   "date": "2026-12-29",
+   "when": "Dec 29, 2026",
+   "org": "Amazon · Cloudflare",
+   "title": "Outage Postmortem Tracker: How AWS and Cloudflare Responded",
+   "summary": "",
+   "sources": [
+    {
+     "name": "Everything-PR",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oS2R2bDQzY2hnaURTeGZiNFJQWVpGMUF4MFhZX0cyYUQzV2ZJajJxM1h2NURRQU5DZjJQZW5CS3VldlRrTERtT2RzbDhPXzFBakRsclV2Yks0TzFBTERMSQ?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-29T21:24:56.608Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2026-12-28",
+   "when": "Dec 28, 2026",
+   "org": "Anthropic",
+   "title": "AI Is “Cheaper to Catch Up and More Expensive to Stay Ahead,” per SemiAnalysis. That’s Anthropic’s Problem",
+   "summary": "",
+   "sources": [
+    {
+     "name": "TIKR.com",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWXpSUnh1YXBFXzlMRDlqMUI1UE5tVVZUTktpRFozSkc2VUplaTZmRXZJOWswM0JtQzFXZzlGSjVmMGhGRnB3WW45VlNSQWhYVjFLRUZZdGVPd1hlUW9Icjc4MWZXMy1yeENJekEtMkRJSThPZVQwYzRWemFHRWZUSlUyeHhCa0tFdkFUakJVN25ram4wbTlPdEZXSktWNjR2NmNYeXZOVHFtUjRVOXhVY25ZbHhkQy15eklCVzlQdUFDQ2w3ZkRlVmVnN2MzQnFWVnRaNDJR?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-29T21:24:56.608Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2026-12-28",
+   "when": "Dec 28, 2026",
+   "org": "xAI · Cursor",
+   "title": "Cursor suffers major outage across 6 IDE and Grok Build services",
+   "summary": "",
+   "sources": [
+    {
+     "name": "MLQ.ai",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPREF5T2JSZG9FZ2xON3NtazFHQktweHBqVkFxNEFDX0NwVG9DY1VUNkRISnFxRGhqYV9VTWIxTVJBcmg2OEVmUWFUVzlfelZ3VkQyNWJBblV5emdXYjVIYXJlRlNHMmw1SDh3elFWZVFQTkxnV3NFMEwxb0Z2X3p6d24wSWZBOWdhcjdONFVB?oc=5"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2026-12-29T21:24:56.608Z"
+  },
   {
    "strip": "rules",
    "date": "2026-12-27",
