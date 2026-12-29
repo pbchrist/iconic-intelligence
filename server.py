@@ -542,6 +542,13 @@ class Model:
         if buf and not in_think:
             yield ("token", buf)
 
+    def health_probe(self, expected):
+        """Semantic canary: require the requested word, not just nonempty tokens."""
+        tokens = [value for kind, value in self.stream(
+            [{"role": "user", "content": "Reply with exactly the word %s and nothing else." % expected}],
+            max_tokens=12, temperature=0.0) if kind == "token"]
+        return "".join(tokens).strip() == expected
+
     def complete(self, messages, max_tokens=1200, temperature=0.3):
         text, n, t0 = "", 0, time.time()
         for kind, val in self.stream(messages, max_tokens, temperature):
@@ -1259,12 +1266,11 @@ class Handler(BaseHTTPRequestHandler):
                 if self.client_ip() not in ("127.0.0.1", "::1"):
                     return self.send_json({"error": "not found"}, 404)
                 try:
-                    tokens = [val for kind, val in MODEL.stream(
-                        [{"role": "user", "content": "Respond with OK."}],
-                        max_tokens=12) if kind == "token"]
-                    return self.send_json({"ok": bool("".join(tokens).strip()),
+                    expected = secrets.choice(("OK", "PEACH", "GREEN", "RIVER"))
+                    ok = MODEL.health_probe(expected)
+                    return self.send_json({"ok": ok,
                                            "endpoint": MODEL.url,
-                                           "model": MODEL.model}, 200 if tokens else 503)
+                                           "model": MODEL.model}, 200 if ok else 503)
                 except Exception as e:
                     return self.send_json({"ok": False, "error_class": type(e).__name__}, 503)
             if u.path == "/api/workspace":
