@@ -177,3 +177,4 @@ Live: https://iconic.onl/ · Test version: Railway staging (branch `staging`).
 - `v1.1`: the live ICONIC 1.1 frozen as the starting point.
 - 2026-12-30: AIpocalypse crawl: add Anthropic Umber Finch, Glistening Summit/Sift, safety-flag training loophole, and Fireworks AI/Notion breach + auto-feed markers.
 - 2026-12-30: Speed up AIpocalypse crawl (140s -> 55s) and add AIpocalypse link to homepage top bar and mobile nav.
+- 2026-12-30: Unify AI news crawls onto data/ai-news.json + news-strip.js across both homepage (#box) and /aipocalypse/; remove junk RSS entries; disable duplicate GitHub Actions schedule in favor of Beastmaster SearXNG+Qwen autoposter.

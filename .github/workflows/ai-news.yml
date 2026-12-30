@@ -1,10 +1,8 @@
-# Every 48 hours: search the news for stories about rented AI (price hikes, limits,
-# outages, models pulled, data exposed), add new ones to data/ai-news.json, and republish.
-# The news strips (news-strip.js) read that file. Patrick, 2026-12-18: "every 48 hours is fine".
+# Manual fallback only: automatic updates to data/ai-news.json now run every 6 hours
+# on Beastmaster (iconic-aipocalypse-feed.timer) using SearXNG + local Qwen 27B so
+# junk/hype headlines are filtered out and both homepage + /aipocalypse/ stay in sync.
 name: Refresh AI news strip
 on:
-  schedule:
-    - cron: '23 14 */2 * *'
   workflow_dispatch:
 permissions:
   contents: write
