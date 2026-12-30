@@ -45,8 +45,8 @@
           t.textContent = '';
           items.forEach(function (i) { t.appendChild(card(i)); });
         });
-        // Same speed per card however long the strip grows (140s for 11 cards before).
-        var secs = Math.round(items.length * 140 / 11);
+        // Same speed per card however long the strip grows (55s for 11 cards).
+        var secs = Math.round(items.length * 55 / 11);
         strip.style.setProperty('--ev-duration', secs + 's');
       });
     })
