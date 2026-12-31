@@ -7,17 +7,6 @@
 - .github/workflows/ai-news.yml runs every 48 hours (Patrick: "every 48 hours is fine"): scripts/update-ai-news.mjs searches Google News for price hikes, usage limits, outages, models pulled and data exposed at the big AI vendors, adds at most 3 new articles per strip per run with the outlet's own headline, date and link, then republishes. Hand-written articles are never changed; automatic ones drop off after 120 days or past 14 per strip.
 - Preview at /preview/crawl/: the live homepage with both strips back right after #own. The live homepage and /aipocalypse/ are unchanged until Patrick says go live.
 
-## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
-
-- 2026-12-07: Added /conscience/ (Conscience / Code site, Patrick asked for iconic.onl/conscience). New folder only; no ICONIC page changed.
-- Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
-
-## 2026-12-02 — /mom/ redesigned
-- Patrick asked for more style: portrait hero, chapter menu, book covers, the WAC ad art. Still standalone, noindex, unlisted.
-
-## 2026-12-02 — Unlisted personal page at /mom/
-- Patrick asked for a real website for his mother. Standalone page with its own stylesheet (not part of the ICONIC design system), noindex, not linked from the site, not in the sitemap. Remove the mom/ folder to take it down.
-
 ## 2026-11-24 — Homepage proof: Patrick's final wording for four clients
 - Dealership (not named): market intelligence that compounds every day, 46-day research findings, owner asks it questions from his phone.
 - Recruiting (name under NDA), Big Shack Entertainment (named), a relationship coach (unnamed): wording approved by Patrick in chat.
