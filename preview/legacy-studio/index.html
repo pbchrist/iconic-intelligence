@@ -10,7 +10,7 @@ const cards=parsed.querySelector('#vision .service-paths');if(cards)cards.insert
 const help=parsed.querySelector('#fees .support-grid');if(help)help.insertAdjacentHTML('afterend','<div class="panel-note"><h3>When you need help, you reach me.</h3><p>No call center and no phone queue. Before any support begins, we agree in writing on how quickly I’ll get back to you.</p></div>');else missed.push('help');
 const book='mailto:patrick@iconic.onl?subject='+encodeURIComponent('Book our working session')+'&body='+encodeURIComponent('Hi Patrick,\n\nI’d like to book the introductory working session ($225, up to two hours).\n\nTimes that work for me:\n1. \n2. \n3. \n\nWhere I’d like to meet:\n\nMy archivist will join us (yes / no / not sure):\n');
 for(const q of ['.hero-side a','.ending a.btn']){const e=parsed.querySelector(q);if(!e){missed.push(q);continue}e.href=book;e.textContent='Book the working session';e.removeAttribute('target')}
-put('.ending p','Two hours, $225. The button opens an email to me. Add a few times that suit you, and I’ll confirm one.');
+put('.ending p','Up to two hours, $225. The button opens an email to me. Add a few times that suit you, and I’ll confirm one.');
 const main=parsed.querySelector('main'),ending=parsed.querySelector('.ending'),team=parsed.querySelector('#team'),fees=parsed.querySelector('#fees');
 fees.after(team);main.append(ending);
 const more=parsed.createElement('div');more.id='more';more.innerHTML='<div class="shell"><h2>Details, if you want them</h2><p>You don’t need any of this to get started.</p></div>';
