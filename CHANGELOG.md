@@ -2,15 +2,6 @@
 - The research pages (including the dealership white paper the homepage sends people to) and /commerce/ had no analytics, and their booking links opened Calendly in a new tab, so bookings from them were never counted. They now carry GA and open the same Calendly popup as the rest of the site, which reports `calendly_booking`.
 - /training-booked/ (where Stripe sends people after paying for training) had no analytics, so paid training never showed up. It now records `training_paid` with the format, once per visit, plus the booking made on that page.
 
-## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
-- Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
-
-## 2026-12-02 — /mom/ redesigned
-- Patrick asked for more style: portrait hero, chapter menu, book covers, the WAC ad art. Still standalone, noindex, unlisted.
-
-## 2026-12-02 — Unlisted personal page at /mom/
-- Patrick asked for a real website for his mother. Standalone page with its own stylesheet (not part of the ICONIC design system), noindex, not linked from the site, not in the sitemap. Remove the mom/ folder to take it down.
-
 ## 2026-11-24 — Homepage proof: Patrick's final wording for four clients
 - Dealership (not named): market intelligence that compounds every day, 46-day research findings, owner asks it questions from his phone.
 - Recruiting (name under NDA), Big Shack Entertainment (named), a relationship coach (unnamed): wording approved by Patrick in chat.
