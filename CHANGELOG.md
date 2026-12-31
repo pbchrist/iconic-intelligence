@@ -1,15 +1,6 @@
 ## 2026-12-03 — Hero headline is the question
 - Patrick asked: "Move first." is gone from the hero. "You know AI could change your business. But what should it actually do?" is now the headline, the same size as the "CLIENT WORK. INTELLIGENCE THAT COMPOUNDS." header on every screen size (the hero h1 joins the section-heading size rules). Page title and share text unchanged.
 
-## 2026-12-02 — /mom/ rebuilt in the ICONIC night look
-- Patrick asked for a real redesign with everything clickable: sticky chapter bar, link cards with site previews, clickable book covers, sources and quotes. Still standalone, noindex, unlisted.
-
-## 2026-12-02 — /mom/ redesigned
-- Patrick asked for more style: portrait hero, chapter menu, book covers, the WAC ad art. Still standalone, noindex, unlisted.
-
-## 2026-12-02 — Unlisted personal page at /mom/
-- Patrick asked for a real website for his mother. Standalone page with its own stylesheet (not part of the ICONIC design system), noindex, not linked from the site, not in the sitemap. Remove the mom/ folder to take it down.
-
 ## 2026-11-24 — Homepage proof: Patrick's final wording for four clients
 - Dealership (not named): market intelligence that compounds every day, 46-day research findings, owner asks it questions from his phone.
 - Recruiting (name under NDA), Big Shack Entertainment (named), a relationship coach (unnamed): wording approved by Patrick in chat.
