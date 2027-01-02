@@ -1,6 +1,74 @@
 {
- "updated": "2026-12-30T17:34:49.628145Z",
+ "updated": "2027-01-02T14:16:58.243878Z",
  "items": [
+  {
+   "strip": "rules",
+   "date": "2027-01-02",
+   "when": "Jan 2, 2027",
+   "org": "Anthropic",
+   "title": "Anthropic admits device fingerprinting in Claude mobile apps.",
+   "summary": "Anthropic disclosed it ran a fraud-detection test on less than 10% of Claude accounts, including mobile app users, collecting device-identifying data.",
+   "sources": [
+    {
+     "name": "Businessinsider",
+     "url": "https://www.businessinsider.com/anthropic-collected-data-mobile-apps-controversial-claude-fraud-test-2026-12?op=1"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2027-01-02T14:16:58.243878Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2027-01-02",
+   "when": "Jan 2, 2027",
+   "org": "Anthropic",
+   "title": "Anthropic drops zero data retention on Opus 5.6.",
+   "summary": "Anthropic will retain Opus 5.6 API usage data for 30 days by default, ending the zero data retention guarantee it widely offered on its most powerful Claude models. Customers are pushing back.",
+   "sources": [
+    {
+     "name": "Dealroom",
+     "url": "https://dealroom.co/news/185664-anthropic-ends-zero-data-retention-for-opus-5-6-drawing-customer-backlas/"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2027-01-02T14:16:58.243878Z"
+  },
+  {
+   "strip": "cost",
+   "date": "2027-01-02",
+   "when": "Jan 2, 2027",
+   "org": "OpenAI",
+   "title": "OpenAI fixes discount bug; limits hit 40% faster.",
+   "summary": "OpenAI launched GPT-6.2 with misconfigured usage discounts, letting users consume allowances longer than planned. After correcting it, an OpenAI engineer said limits now run out 40% faster on Astra and 25% faster on Sol than the prior week.",
+   "sources": [
+    {
+     "name": "Buildaiq",
+     "url": "https://www.buildaiq.com/ai-news/openai-corrects-gpt-6-2-astra-and-sol-usage-discounts/"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2027-01-02T14:16:58.243878Z"
+  },
+  {
+   "strip": "rules",
+   "date": "2027-01-02",
+   "when": "Jan 2, 2027",
+   "org": "Microsoft",
+   "title": "Copilot read emails marked confidential, Microsoft confirms.",
+   "summary": "Microsoft confirmed a bug in Microsoft 365 Copilot Chat let the AI bypass privacy safeguards and access and summarise emails explicitly labelled confidential.",
+   "sources": [
+    {
+     "name": "Lawfuel",
+     "url": "https://www.lawfuel.com/microsofts-copilot-ai-read-your-confidential-emails-and-lawyers-should-be-paying-attention/"
+    }
+   ],
+   "wide": false,
+   "curated": false,
+   "added": "2027-01-02T14:16:58.243878Z"
+  },
   {
    "strip": "rules",
    "date": "2026-12-30",
