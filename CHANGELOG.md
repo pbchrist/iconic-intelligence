@@ -167,3 +167,4 @@ Live: https://iconic.onl/ · Test version: Railway staging (branch `staging`).
 - 2026-12-30: AIpocalypse crawl: add Anthropic Umber Finch, Glistening Summit/Sift, safety-flag training loophole, and Fireworks AI/Notion breach + auto-feed markers.
 - 2026-12-30: Speed up AIpocalypse crawl (140s -> 55s) and add AIpocalypse link to homepage top bar and mobile nav.
 - 2026-12-30: Unify AI news crawls onto data/ai-news.json + news-strip.js across both homepage (#box) and /aipocalypse/; remove junk RSS entries; disable duplicate GitHub Actions schedule in favor of Beastmaster SearXNG+Qwen autoposter.
+- 2027-01-02: Live AI news feed auto-update (4 new): Anthropic admits device fingerprinting in Claude mobile apps.; Anthropic drops zero data retention on Opus 5.6.; OpenAI fixes discount bug; limits hit 40% faster.; Copilot read emails marked confidential, Microsoft confirms.
